@@ -4,36 +4,16 @@ package gralloc
 
 import (
 	"encoding/binary"
-	"errors"
 	"fmt"
-	"math"
 	"runtime"
 	"sync"
 	"unsafe"
 
-	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/go-webgpu/goffi/ffi"
 	"github.com/go-webgpu/goffi/types"
-	"golang.org/x/sys/unix"
 )
 
 const (
-	// ahbRGBA8888 identifies one supported CPU readback pixel per four bytes.
-	//
-	// Example: validate a buffer before reading packed RGBA rows.
-	ahbRGBA8888 uint32 = 1
-	// ahbCPUReadMask isolates the CPU read usage class.
-	//
-	// Example: retain the usage class the producer selected when locking pixels.
-	ahbCPUReadMask uint64 = 0xf
-	// ahbCPUReadRarely requests infrequent CPU read access.
-	//
-	// Example: lock a snapshot allocated for occasional CPU readback.
-	ahbCPUReadRarely uint64 = 2
-	// ahbCPUReadOften requests frequent CPU read access.
-	//
-	// Example: lock reusable frame buffers for streaming.
-	ahbCPUReadOften uint64 = 3
 	// ahbCloneHandle selects AHardwareBuffer_createFromHandle's clone method.
 	//
 	// Example: the imported buffer must not take ownership of the supplied FDs.
@@ -60,6 +40,14 @@ type ahbDesc struct {
 type ahbFunction struct {
 	symbol unsafe.Pointer
 	cif    types.CallInterface
+}
+
+// ahbHandle is an ARM64 native allocation and its FFI entry points.
+//
+// Example: keep the allocation valid across a failed release dispatch.
+type ahbHandle struct {
+	lib *ahbLibrary
+	ptr unsafe.Pointer
 }
 
 // ahbLibrary holds native buffer entry points.
@@ -160,281 +148,140 @@ var ahbCloneFunction = sync.OnceValues(
 	},
 )
 
-// importNativeGraphicBuffer attaches an Android mapper import to a freshly
-// decoded buffer that already owns its transported descriptors.
+// importAHB clones the platform handle while leaving caller FDs owned by Go.
 //
-// Example: read a modern capture without decoding the allocator's private words.
-func importNativeGraphicBuffer(
-	b *Buffer,
+// Example: import a received GraphicBuffer without private vendor knowledge.
+func importAHB(
+	d ahbMetadata,
 	raw []byte,
-) error {
-	layers := binary.LittleEndian.Uint32(raw[20:24])
-	usage := b.Usage & ahbCPUReadMask
-	if b.Width == 0 || b.Height == 0 || b.Stride < 0 || uint32(b.Stride) < b.Width ||
-		layers != 1 || uint32(b.Format) != ahbRGBA8888 ||
-		(usage != ahbCPUReadRarely && usage != ahbCPUReadOften) || len(b.Handle.Fds) == 0 {
-		return fmt.Errorf("GraphicBuffer cannot be imported for RGBA readback: %dx%d stride=%d layers=%d format=%d usage=%#x",
-			b.Width, b.Height, b.Stride, layers, b.Format, b.Usage)
-	}
+	fds []int32,
+) (ahbHandle, error) {
 	clone, err := ahbCloneFunction()
 	if err != nil {
-		return err
+		return ahbHandle{}, err
 	}
-	desc := ahbDesc{
-		Width: b.Width, Height: b.Height, Layers: layers, Format: uint32(b.Format),
-		Usage: b.Usage, Stride: uint32(b.Stride),
+
+	desc := ffiAHBDesc(d)
+	intCount := (len(raw) - ahbMetadataHeaderSize) / 4
+	handle := make([]int32, 3+len(fds)+intCount)
+	handle[0], handle[1], handle[2] = nativeHandleHeaderBytes, int32(len(fds)), int32(intCount)
+	copy(handle[3:], fds)
+	for i := range intCount {
+		handle[3+len(fds)+i] = int32(binary.LittleEndian.Uint32(raw[ahbMetadataHeaderSize+i*4:]))
 	}
-	handle := make([]int32, 0, 3+len(b.Handle.Fds)+len(b.Handle.Ints))
-	handle = append(handle, nativeHandleHeaderBytes, int32(len(b.Handle.Fds)), int32(len(b.Handle.Ints)))
-	handle = append(handle, b.Handle.Fds...)
-	handle = append(handle, b.Handle.Ints...)
 
 	var ptr unsafe.Pointer
 	var status int32
-	d, h, out := unsafe.Pointer(&desc), unsafe.Pointer(&handle[0]), unsafe.Pointer(&ptr)
+	dp, h, out := unsafe.Pointer(&desc), unsafe.Pointer(&handle[0]), unsafe.Pointer(&ptr)
 	method := ahbCloneHandle
-	err = clone.call(unsafe.Pointer(&status), unsafe.Pointer(&d), unsafe.Pointer(&h), unsafe.Pointer(&method), unsafe.Pointer(&out))
+	err = clone.call(unsafe.Pointer(&status), unsafe.Pointer(&dp), unsafe.Pointer(&h), unsafe.Pointer(&method), unsafe.Pointer(&out))
 	runtime.KeepAlive(handle)
 	runtime.KeepAlive(&desc)
-	if err != nil {
-		return err
+	if err := ahbCallError("AHardwareBuffer_createFromHandle", status, err); err != nil {
+		return ahbHandle{}, err
 	}
-	if status != 0 || ptr == nil {
-		return fmt.Errorf("AHardwareBuffer_createFromHandle: %d", status)
+	if ptr == nil {
+		return ahbHandle{}, fmt.Errorf("AHardwareBuffer_createFromHandle returned no buffer")
 	}
-	b.native = &ahbOwner{
-		lib: ahbLib, ptr: ptr, desc: desc, raw: append([]byte(nil), raw...),
-		fds: b.owner.fds, view: b.Handle.Fds,
-	}
-	b.owner.fds = nil
-	return nil
+	return ahbHandle{lib: ahbLib, ptr: ptr}, nil
 }
 
 // call invokes a prepared function and returns FFI errors.
 //
 // Example: interpret an Android status separately from FFI errors.
-func (f *ahbFunction) call(result unsafe.Pointer, args ...unsafe.Pointer) error {
+func (f *ahbFunction) call(
+	result unsafe.Pointer,
+	args ...unsafe.Pointer,
+) error {
 	_, err := ffi.CallFunction(&f.cif, f.symbol, result, args)
 	return err
 }
 
-// ahbOwner owns an allocation, transported descriptors, and CPU lock state.
+// ffiAHBDesc converts Go metadata to the ARM64 native descriptor layout.
 //
-// Example: retain an allocation until every frame lease ends.
-type ahbOwner struct {
-	mu     sync.Mutex
-	lib    *ahbLibrary
-	ptr    unsafe.Pointer
-	desc   ahbDesc
-	raw    []byte
-	fds    []int32
-	view   []int32
-	locked bool
+// Example: pass a description to the allocation function without assuming Go field order.
+func ffiAHBDesc(d ahbMetadata) ahbDesc {
+	return ahbDesc{
+		Width: d.width, Height: d.height, Layers: d.layers,
+		Format: d.format, Usage: d.usage, Stride: d.stride,
+	}
 }
 
-// flattened copies the original serialized GraphicBuffer metadata.
+// allocateAHB creates a native allocation and records its prepared entry points.
 //
-// Example: preserve the native identity during Binder transport.
-func (o *ahbOwner) flattened() []byte { return append([]byte(nil), o.raw...) }
+// Example: allocate an RGBA buffer through libnativewindow.
+func allocateAHB(d ahbMetadata) (ahbHandle, error) {
+	lib, err := loadAHB()
+	if err != nil {
+		return ahbHandle{}, fmt.Errorf("load AHardwareBuffer: %w", err)
+	}
 
-// unlock finishes CPU access while the owner mutex is held.
-//
-// Example: keep the allocation quarantined if unlocking fails.
-func (o *ahbOwner) unlock() error {
+	desc := ffiAHBDesc(d)
+	var ptr unsafe.Pointer
 	var status int32
-	var null unsafe.Pointer
-	if err := o.lib.unlock.call(unsafe.Pointer(&status), unsafe.Pointer(&o.ptr), unsafe.Pointer(&null)); err != nil {
-		return err
+	dp, out := unsafe.Pointer(&desc), unsafe.Pointer(&ptr)
+	err = lib.allocate.call(unsafe.Pointer(&status), unsafe.Pointer(&dp), unsafe.Pointer(&out))
+	runtime.KeepAlive(&desc)
+	if err := ahbCallError("AHardwareBuffer_allocate", status, err); err != nil {
+		return ahbHandle{}, err
 	}
-	if status != 0 {
-		return fmt.Errorf("AHardwareBuffer_unlock: %d", status)
+	if ptr == nil {
+		return ahbHandle{}, fmt.Errorf("AHardwareBuffer_allocate returned no buffer")
 	}
-	o.locked = false
-	return nil
+	return ahbHandle{lib: lib, ptr: ptr}, nil
 }
 
-// finish retries outstanding CPU unlock before buffer reuse.
+// describe returns the native allocation's actual geometry and usage.
 //
-// Example: refuse to release a frame when unlock still fails.
-func (o *ahbOwner) finish() error {
-	o.mu.Lock()
-	defer o.mu.Unlock()
-	if o.locked {
-		return o.unlock()
+// Example: use the allocator's padded stride rather than the requested width.
+func (h *ahbHandle) describe() (ahbMetadata, error) {
+	var d ahbDesc
+	dp := unsafe.Pointer(&d)
+	if err := h.lib.describe.call(nil, unsafe.Pointer(&h.ptr), unsafe.Pointer(&dp)); err != nil {
+		return ahbMetadata{}, fmt.Errorf("AHardwareBuffer_describe: %w", err)
 	}
-	return nil
+	return ahbMetadata{width: d.Width, height: d.Height, layers: d.Layers, format: d.Format, stride: d.Stride, usage: d.Usage}, nil
 }
 
-// close releases native and descriptor resources once CPU access ends.
+// sendHandle writes the native buffer export and its descriptors to a socket.
 //
-// Example: preserve a locked buffer for a later cleanup attempt.
-func (o *ahbOwner) close() (bool, error) {
-	o.mu.Lock()
-	defer o.mu.Unlock()
-	if o.ptr == nil {
-		return true, nil
-	}
-	if o.locked {
-		if err := o.unlock(); err != nil {
-			return false, err
-		}
-	}
-	if err := o.lib.release.call(nil, unsafe.Pointer(&o.ptr)); err != nil {
-		return false, err
-	}
-	o.ptr = nil
-	var errs []error
-	for i, fd := range o.fds {
-		if err := unix.Close(int(fd)); err != nil {
-			errs = append(errs, err)
-		}
-		o.fds[i] = -1
-		if i < len(o.view) {
-			o.view[i] = -1
-		}
-	}
-	o.fds = nil
-	return true, errors.Join(errs...)
+// Example: obtain verified GraphicBuffer metadata for sending over Binder.
+func (h *ahbHandle) sendHandle(fd int) error {
+	fd32 := int32(fd)
+	var status int32
+	err := h.lib.send.call(unsafe.Pointer(&status), unsafe.Pointer(&h.ptr), unsafe.Pointer(&fd32))
+	return ahbCallError("AHardwareBuffer_sendHandleToUnixSocket", status, err)
 }
 
-// copyInto locks, copies packed RGBA rows, and unlocks the allocation.
+// lockRead opens CPU access after the caller has waited for the producer fence.
 //
-// Example: remove padding between native buffer rows.
-func (o *ahbOwner) copyInto(dst []byte) (result error) {
-	o.mu.Lock()
-	defer o.mu.Unlock()
-	if o.ptr == nil {
-		return errors.New("buffer closed")
-	}
-	if o.locked {
-		return errors.New("buffer CPU access remains locked")
-	}
-	if err := validateRGBASize(o.desc.Width, o.desc.Height, dst); err != nil {
-		return err
-	}
-	if o.desc.Stride < o.desc.Width || uint64(o.desc.Stride)*uint64(o.desc.Height) > uint64(math.MaxInt)/4 {
-		return errors.New("invalid buffer stride")
-	}
-	usage := o.desc.Usage & ahbCPUReadMask
+// Example: lock a screenshot for copying visible rows.
+func (h *ahbHandle) lockRead(usage uint64) (unsafe.Pointer, error) {
 	fence := int32(-1)
 	var null, pixels unsafe.Pointer
 	out := unsafe.Pointer(&pixels)
 	var status int32
-	if err := o.lib.lock.call(unsafe.Pointer(&status), unsafe.Pointer(&o.ptr), unsafe.Pointer(&usage), unsafe.Pointer(&fence), unsafe.Pointer(&null), unsafe.Pointer(&out)); err != nil {
-		return err
-	}
-	if status != 0 {
-		return fmt.Errorf("AHardwareBuffer_lock: %d", status)
-	}
-	o.locked = true
-	defer // Preserve an unlock error even when copying also fails.
-	//
-	// Example: quarantine the allocation after a failed unlock.
-	func() { result = errors.Join(result, o.unlock()) }()
-	if pixels == nil {
-		return errors.New("AHardwareBuffer_lock returned nil pixels")
-	}
-	src := unsafe.Slice((*byte)(pixels), int(uint64(o.desc.Stride)*uint64(o.desc.Height)*4))
-	row := int(o.desc.Width) * 4
-	stride := int(o.desc.Stride) * 4
-	for y := 0; y < int(o.desc.Height); y++ {
-		copy(dst[y*row:(y+1)*row], src[y*stride:y*stride+row])
-	}
-	runtime.KeepAlive(o)
-	return nil
+	err := h.lib.lock.call(unsafe.Pointer(&status), unsafe.Pointer(&h.ptr), unsafe.Pointer(&usage), unsafe.Pointer(&fence), unsafe.Pointer(&null), unsafe.Pointer(&out))
+	return pixels, ahbCallError("AHardwareBuffer_lock", status, err)
 }
 
-// allocateNativeRGBA allocates CPU-readable display buffers through Android.
+// unlock finishes CPU access synchronously instead of returning a release fence.
 //
-// Example: return a batch whose native handles survive Binder transport.
-func allocateNativeRGBA(width, height int32, count int) (_ []*Buffer, result error) {
-	if width <= 0 || height <= 0 || count < 1 || count > 64 {
-		return nil, errors.New("invalid buffer allocation dimensions or count")
+// Example: safely reuse the buffer after all readback operations finish.
+func (h *ahbHandle) unlock() error {
+	var status int32
+	var noFence unsafe.Pointer
+	err := h.lib.unlock.call(unsafe.Pointer(&status), unsafe.Pointer(&h.ptr), unsafe.Pointer(&noFence))
+	return ahbCallError("AHardwareBuffer_unlock", status, err)
+}
+
+// release drops the native reference once CPU access has finished.
+//
+// Example: retry if FFI could not dispatch the function.
+func (h *ahbHandle) release() error {
+	if err := h.lib.release.call(nil, unsafe.Pointer(&h.ptr)); err != nil {
+		return fmt.Errorf("AHardwareBuffer_release: %w", err)
 	}
-	lib, err := loadAHB()
-	if err != nil {
-		return nil, err
-	}
-	var buffers []*Buffer
-	defer // Release the whole partial batch on allocation failure.
-	//
-	// Example: close earlier buffers if a later allocation fails.
-	func() {
-		if result != nil {
-			result = errors.Join(result, CloseBuffers(buffers))
-		}
-	}()
-	for range count {
-		d := ahbDesc{Width: uint32(width), Height: uint32(height), Layers: 1, Format: 1, Usage: 0xb03}
-		var ptr unsafe.Pointer
-		dp, out := unsafe.Pointer(&d), unsafe.Pointer(&ptr)
-		var status int32
-		if err := lib.allocate.call(unsafe.Pointer(&status), unsafe.Pointer(&dp), unsafe.Pointer(&out)); err != nil {
-			return nil, err
-		}
-		runtime.KeepAlive(&d)
-		if status != 0 || ptr == nil {
-			return nil, fmt.Errorf("AHardwareBuffer_allocate: %d", status)
-		}
-		o := &ahbOwner{lib: lib, ptr: ptr}
-		b := &Buffer{native: o, owner: &bufferOwner{}}
-		buffers = append(buffers, b)
-		dp = unsafe.Pointer(&o.desc)
-		if err := lib.describe.call(nil, unsafe.Pointer(&ptr), unsafe.Pointer(&dp)); err != nil {
-			return nil, err
-		}
-		d = o.desc
-		if d.Width != uint32(width) || d.Height != uint32(height) || d.Layers != 1 || d.Format != 1 || d.Stride < d.Width || d.Stride > math.MaxInt32 || d.Usage&3 == 0 {
-			return nil, fmt.Errorf("unexpected AHardwareBuffer description: %+v", d)
-		}
-		pair, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_SEQPACKET|unix.SOCK_CLOEXEC, 0)
-		if err != nil {
-			return nil, err
-		}
-		fd := int32(pair[0])
-		err = lib.send.call(unsafe.Pointer(&status), unsafe.Pointer(&ptr), unsafe.Pointer(&fd))
-		if err == nil && status != 0 {
-			err = fmt.Errorf("AHardwareBuffer_sendHandleToUnixSocket: %d", status)
-		}
-		if err != nil {
-			unix.Close(pair[0])
-			unix.Close(pair[1])
-			return nil, err
-		}
-		data := make([]byte, 65536)
-		control := make([]byte, 65536)
-		n, on, flags, _, recvErr := unix.Recvmsg(pair[1], data, control, unix.MSG_CMSG_CLOEXEC)
-		unix.Close(pair[0])
-		unix.Close(pair[1])
-		msgs, parseErr := unix.ParseSocketControlMessage(control[:on])
-		for _, m := range msgs {
-			rights, e := unix.ParseUnixRights(&m)
-			if e != nil {
-				parseErr = errors.Join(parseErr, e)
-				continue
-			}
-			for _, f := range rights {
-				o.fds = append(o.fds, int32(f))
-			}
-		}
-		if recvErr != nil || parseErr != nil || flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 {
-			return nil, fmt.Errorf("receive AHardwareBuffer handle: %w", errors.Join(recvErr, parseErr, errors.New("truncated or invalid message")))
-		}
-		data = data[:n]
-		ints, err := validateAHBMetadata(data, ahbMetadata{width: d.Width, height: d.Height, layers: d.Layers, format: d.Format, stride: d.Stride, usage: d.Usage}, len(o.fds))
-		if err != nil {
-			return nil, err
-		}
-		o.raw = append([]byte(nil), data...)
-		o.view = o.fds
-		o.fds = append([]int32(nil), o.fds...)
-		b.Handle = common.NativeHandle{Fds: o.view, Ints: ints}
-		b.owner.handleFDs = append([]int32(nil), o.fds...)
-		b.Width = d.Width
-		b.Height = d.Height
-		b.Stride = int32(d.Stride)
-		b.Format = int32(d.Format)
-		b.Usage = d.Usage
-	}
-	return buffers, nil
+	h.ptr = nil
+	return nil
 }

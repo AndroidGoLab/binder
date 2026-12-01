@@ -22,9 +22,11 @@ func TestAHBOwnerUnlockFailureRetainsResources(t *testing.T) {
 	}
 	b := buffers[0]
 	o := b.native.(*ahbOwner)
-	originalLib := o.lib
+	native := &o.handle
+	originalLib := native.lib
+	ptr := native.ptr
 	defer func() {
-		o.lib = originalLib
+		native.lib = originalLib
 		if err := b.Close(); err != nil {
 			t.Errorf("cleanup: %v", err)
 		}
@@ -44,11 +46,11 @@ func TestAHBOwnerUnlockFailureRetainsResources(t *testing.T) {
 	}
 	fakeLib := *originalLib
 	fakeLib.unlock.symbol = getpid
-	o.lib = &fakeLib
+	native.lib = &fakeLib
 	if err := o.copyInto(make([]byte, 8*8*4)); err == nil {
 		t.Fatal("copy accepted failed unlock")
 	}
-	if !o.locked || o.ptr == nil {
+	if !o.locked || o.closed || native.ptr != ptr {
 		t.Fatal("failed unlock did not retain the locked allocation")
 	}
 	if err := b.Close(); err == nil {
@@ -60,7 +62,7 @@ func TestAHBOwnerUnlockFailureRetainsResources(t *testing.T) {
 		}
 	}
 
-	o.lib = originalLib
+	native.lib = originalLib
 	if err := b.FinishCPUAccess(); err != nil {
 		t.Fatalf("retry unlock: %v", err)
 	}
@@ -178,30 +180,31 @@ func TestAHBOwnerReleaseDispatchFailureRetainsResources(t *testing.T) {
 	require.NoError(t, err)
 	b := buffers[0]
 	o := b.native.(*ahbOwner)
-	originalLib := o.lib
+	native := &o.handle
+	originalLib := native.lib
 	defer // Restore the native entry point and release any retained allocation.
 	//
 	// Example: clean up even if a retry assertion fails.
 	func() {
-		o.lib = originalLib
+		native.lib = originalLib
 		if err := b.Close(); err != nil {
 			t.Errorf("cleanup buffer: %v", err)
 		}
 	}()
-	ptr := o.ptr
+	ptr := native.ptr
 	fds := append([]int32(nil), o.fds...)
 	require.NotEmpty(t, fds)
 	fakeLib := *originalLib
 	fakeLib.release.symbol = nil
-	o.lib = &fakeLib
+	native.lib = &fakeLib
 	require.Error(t, b.Close())
-	require.Equal(t, ptr, o.ptr)
+	require.Equal(t, ptr, native.ptr)
 	require.Equal(t, fds, o.fds)
 	require.Equal(t, fds, b.Handle.Fds)
 	for _, fd := range fds {
 		_, err := unix.FcntlInt(uintptr(fd), unix.F_GETFD, 0)
 		require.NoError(t, err)
 	}
-	o.lib = originalLib
+	native.lib = originalLib
 	require.NoError(t, b.Close())
 }
