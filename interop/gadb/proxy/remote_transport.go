@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"slices"
 	"sync"
 	"time"
 
@@ -30,7 +31,7 @@ type RemoteTransport struct {
 	// mu serializes all exchanges and guards the negotiated target metadata caches.
 	mu             sync.Mutex
 	featureAnswers map[string]wireFeatureState
-	methodMetadata map[methodName]MethodMetadata
+	methodMetadata map[methodName]binder.MethodMetadata
 	capabilities   binder.ProtocolCapabilities
 }
 
@@ -110,25 +111,26 @@ func (rt *RemoteTransport) Transact(
 }
 
 // ResolveMethod asks the daemon for the target's code and optional signature.
-// The returned signature is immutable for the life of this connection.
+// The caller may retain or modify the returned signature.
 //
 // Example: resolve IServiceManager.listServices without a host revision table.
 func (rt *RemoteTransport) ResolveMethod(
 	ctx context.Context,
-	descriptor string,
-	method string,
-) (MethodMetadata, error) {
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
 	name := methodName{Descriptor: descriptor, Method: method}
 	if !name.valid() {
-		return MethodMetadata{}, fmt.Errorf("invalid method query lengths: descriptor=%d method=%d", len(descriptor), len(method))
+		return binder.MethodMetadata{}, binder.MethodResolutionError{Err: fmt.Errorf("invalid method query lengths: descriptor=%d method=%d", len(descriptor), len(method))}
 	}
 
 	rt.mu.Lock()
 	defer rt.mu.Unlock()
 	if err := ctx.Err(); err != nil {
-		return MethodMetadata{}, err
+		return binder.MethodMetadata{}, err
 	}
 	if metadata, ok := rt.methodMetadata[name]; ok {
+		metadata.Signature = slices.Clone(metadata.Signature)
 		return metadata, nil
 	}
 	deadline := time.Now().Add(methodMetadataTimeout)
@@ -136,28 +138,29 @@ func (rt *RemoteTransport) ResolveMethod(
 		deadline = callerDeadline
 	}
 	if err := rt.conn.SetDeadline(deadline); err != nil {
-		return MethodMetadata{}, fmt.Errorf("setting method lookup deadline: %w", err)
+		return binder.MethodMetadata{}, fmt.Errorf("setting method lookup deadline: %w", err)
 	}
 	if err := writeMethodQuery(rt.conn, name); err != nil {
-		return MethodMetadata{}, errors.Join(fmt.Errorf("sending method query: %w", err), rt.conn.Close())
+		return binder.MethodMetadata{}, errors.Join(fmt.Errorf("sending method query: %w", err), rt.conn.Close())
 	}
 	answer, err := readMethodAnswer(rt.conn)
 	if err != nil {
-		return MethodMetadata{}, errors.Join(fmt.Errorf("reading method answer: %w", err), rt.conn.Close())
+		return binder.MethodMetadata{}, errors.Join(fmt.Errorf("reading method answer: %w", err), rt.conn.Close())
 	}
 	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-		return MethodMetadata{}, errors.Join(fmt.Errorf("clearing method lookup deadline: %w", err), rt.conn.Close())
+		return binder.MethodMetadata{}, errors.Join(fmt.Errorf("clearing method lookup deadline: %w", err), rt.conn.Close())
 	}
 	if err := ctx.Err(); err != nil {
-		return MethodMetadata{}, err
+		return binder.MethodMetadata{}, err
 	}
 	if err := answer.err(name); err != nil {
-		return MethodMetadata{}, err
+		return binder.MethodMetadata{}, err
 	}
 	if rt.methodMetadata == nil {
-		rt.methodMetadata = make(map[methodName]MethodMetadata)
+		rt.methodMetadata = make(map[methodName]binder.MethodMetadata)
 	}
 	rt.methodMetadata[name] = answer.Metadata
+	answer.Metadata.Signature = slices.Clone(answer.Metadata.Signature)
 	return answer.Metadata, nil
 }
 

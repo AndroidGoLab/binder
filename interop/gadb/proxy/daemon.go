@@ -261,11 +261,11 @@ func (d *Daemon) answerMethodQuery(
 	if err != nil {
 		return fmt.Errorf("reading method query: %w", err)
 	}
-	code, err := d.transport.ResolveCode(ctx, name.Descriptor, name.Method)
+	metadata, err := d.transport.ResolveMethod(ctx, name.Descriptor, name.Method)
 	var answer methodAnswer
 	switch {
 	case err == nil:
-		answer.Metadata = MethodMetadata{Code: code, Signature: d.transport.ResolveMethodSignature(ctx, name.Descriptor, name.Method)}
+		answer.Metadata = metadata
 	case errors.Is(err, binder.ErrUnknownDescriptor):
 		answer.Resolution = methodUnknownDescriptor
 	case errors.Is(err, binder.ErrUnknownMethod):

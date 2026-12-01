@@ -131,9 +131,12 @@ func WriteResponse(
 	binary.BigEndian.PutUint32(buf[4:8], statusCode)
 	copy(buf[8:], data)
 
-	_, err := w.Write(buf)
+	n, err := w.Write(buf)
 	if err != nil {
 		return fmt.Errorf("writing response: %w", err)
+	}
+	if n != len(buf) {
+		return fmt.Errorf("writing response: %w", io.ErrShortWrite)
 	}
 	return nil
 }
@@ -142,12 +145,22 @@ func WriteResponse(
 func ReadResponse(
 	r io.Reader,
 ) (statusCode uint32, data []byte, err error) {
+	return readResponse(r, maxMessageLen)
+}
+
+// readResponse reads one response bounded by the operation's frame contract.
+//
+// Example: metadata frames cannot allocate the full raw transaction limit.
+func readResponse(
+	r io.Reader,
+	maxLength uint32,
+) (statusCode uint32, data []byte, err error) {
 	var totalLen uint32
 	if err = binary.Read(r, binary.BigEndian, &totalLen); err != nil {
 		return 0, nil, fmt.Errorf("reading response total_len: %w", err)
 	}
-	if totalLen > maxMessageLen {
-		return 0, nil, fmt.Errorf("response too large: %d bytes (max %d)", totalLen, maxMessageLen)
+	if totalLen > maxLength {
+		return 0, nil, fmt.Errorf("response too large: %d bytes (max %d)", totalLen, maxLength)
 	}
 	if totalLen < 4 {
 		return 0, nil, fmt.Errorf("response payload too short for status_code")

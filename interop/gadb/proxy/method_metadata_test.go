@@ -21,12 +21,12 @@ func TestMethodMetadataDistinguishesAbsenceAndEmptySignature(t *testing.T) {
 		name    string
 		status  uint32
 		payload []byte
-		want    MethodMetadata
+		want    binder.MethodMetadata
 		wantErr error
 	}{
-		{name: "unknown signature", payload: []byte{0, 0, 0, 27, 0xff, 0xff}, want: MethodMetadata{Code: 27}},
-		{name: "known empty signature", payload: []byte{0, 0, 0, 27, 0, 0}, want: MethodMetadata{Code: 27, Signature: []string{}}},
-		{name: "known nonempty signature", payload: []byte{0, 0, 0, 27, 0, 1, 0, 1, 'I'}, want: MethodMetadata{Code: 27, Signature: []string{"I"}}},
+		{name: "unknown signature", payload: []byte{0, 0, 0, 27, 0xff, 0xff}, want: binder.MethodMetadata{Code: 27}},
+		{name: "known empty signature", payload: []byte{0, 0, 0, 27, 0, 0}, want: binder.MethodMetadata{Code: 27, Signature: []string{}}},
+		{name: "known nonempty signature", payload: []byte{0, 0, 0, 27, 0, 1, 0, 1, 'I'}, want: binder.MethodMetadata{Code: 27, Signature: []string{"I"}}},
 		{name: "missing descriptor", status: 1, wantErr: binder.ErrUnknownDescriptor},
 		{name: "missing method", status: 2, wantErr: binder.ErrUnknownMethod},
 	} {
@@ -55,6 +55,26 @@ func TestMethodMetadataDistinguishesAbsenceAndEmptySignature(t *testing.T) {
 	}
 }
 
+func TestMethodResolverRejectionIsNotFramingFailureOrAbsence(t *testing.T) {
+	t.Parallel()
+	var frame bytes.Buffer
+	require.NoError(t, WriteResponse(&frame, uint32(methodRejected), []byte("target source is unreadable")))
+	answer, err := readMethodAnswer(&frame)
+	require.NoError(t, err)
+	err = answer.err(methodName{Descriptor: "test.IDevice", Method: "get"})
+	require.ErrorAs(t, err, new(binder.MethodResolutionError))
+	require.NotErrorIs(t, err, binder.ErrUnknownDescriptor)
+}
+
+func TestMethodAnswerRejectsOversizeBeforeReadingBody(t *testing.T) {
+	t.Parallel()
+	var header [4]byte
+	binary.BigEndian.PutUint32(header[:], 4+6+255*(2+1024)+1)
+	_, err := readMethodAnswer(bytes.NewReader(header[:]))
+	require.ErrorContains(t, err, "response too large")
+	require.NotErrorIs(t, err, io.EOF)
+}
+
 func TestRemoteMethodMetadataInterleavesWireFeaturesAndRawTransactions(t *testing.T) {
 	t.Parallel()
 	client, target := net.Pipe()
@@ -69,7 +89,7 @@ func TestRemoteMethodMetadataInterleavesWireFeaturesAndRawTransactions(t *testin
 	const descriptor = "test.IDevice"
 	first, err := rt.ResolveMethod(t.Context(), descriptor, "get")
 	require.NoError(t, err)
-	require.Equal(t, MethodMetadata{Code: 27, Signature: []string{}}, first)
+	require.Equal(t, binder.MethodMetadata{Code: 27, Signature: []string{}}, first)
 	cached, err := rt.ResolveMethod(t.Context(), descriptor, "get")
 	require.NoError(t, err)
 	require.Equal(t, first, cached)
@@ -142,7 +162,7 @@ func expectMethodMetadataFixtureQuery(conn net.Conn, method string) error {
 		return fmt.Errorf("expected method marker, got %x", marker)
 	}
 	name, err := readMethodQuery(conn)
-	if err != nil || name.Descriptor != "test.IDevice" || name.Method != method {
+	if err != nil || name.Descriptor != "test.IDevice" || name.Method != binder.MethodName(method) {
 		return fmt.Errorf("unexpected method query %+v: %v", name, err)
 	}
 	return nil

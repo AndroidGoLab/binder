@@ -25,14 +25,18 @@ const (
 	//
 	// Example: reject an obviously invalid response parameter count.
 	maxMethodParameters = 255
+	// maxMethodAnswerBytes bounds a response including its status word.
+	//
+	// Example: reject a raw-transaction-sized frame on the method channel.
+	maxMethodAnswerBytes = 4 + 6 + maxMethodParameters*(2+maxMethodNameBytes)
 )
 
 // methodName identifies a transaction method in a target's interface.
 //
 // Example: look up android.os.IServiceManager's listServices method.
 type methodName struct {
-	Descriptor string
-	Method     string
+	Descriptor binder.Descriptor
+	Method     binder.MethodName
 }
 
 // valid reports whether both parts can be represented in a metadata request.
@@ -40,15 +44,6 @@ type methodName struct {
 // Example: reject an empty interface descriptor without sending a frame.
 func (n methodName) valid() bool {
 	return len(n.Descriptor) > 0 && len(n.Descriptor) <= maxMethodNameBytes && len(n.Method) > 0 && len(n.Method) <= maxMethodNameBytes
-}
-
-// MethodMetadata contains the transaction number and optional parameters on the
-// daemon's target. A nil signature is unknown, not a zero-argument method.
-//
-// Example: adapt a compiled proxy's arguments before using the target's code.
-type MethodMetadata struct {
-	Code      binder.TransactionCode
-	Signature []string
 }
 
 // methodResolution describes authoritative outcomes of the daemon's resolver.
@@ -80,7 +75,7 @@ const (
 // Example: cache a positive result or missing descriptor for one connection.
 type methodAnswer struct {
 	Resolution methodResolution
-	Metadata   MethodMetadata
+	Metadata   binder.MethodMetadata
 	Detail     string
 }
 
@@ -95,8 +90,10 @@ func (a methodAnswer) err(name methodName) error {
 		return fmt.Errorf("remote: %s.%s: %w", name.Descriptor, name.Method, binder.ErrUnknownDescriptor)
 	case methodUnknown:
 		return fmt.Errorf("remote: %s.%s: %w", name.Descriptor, name.Method, binder.ErrUnknownMethod)
+	case methodRejected:
+		return binder.MethodResolutionError{Err: fmt.Errorf("remote: resolving %s.%s: %s", name.Descriptor, name.Method, a.Detail)}
 	default:
-		return fmt.Errorf("remote: resolving %s.%s: %s", name.Descriptor, name.Method, a.Detail)
+		return fmt.Errorf("unexpected method outcome %d", a.Resolution)
 	}
 }
 
@@ -139,7 +136,7 @@ func readMethodQuery(r io.Reader) (methodName, error) {
 	if _, err := io.ReadFull(r, names); err != nil {
 		return methodName{}, err
 	}
-	return methodName{Descriptor: string(names[:descriptorLen]), Method: string(names[descriptorLen:])}, nil
+	return methodName{Descriptor: binder.Descriptor(names[:descriptorLen]), Method: binder.MethodName(names[descriptorLen:])}, nil
 }
 
 // writeMethodAnswer serializes a resolution. A success carries a uint32 code,
@@ -173,7 +170,11 @@ func writeMethodAnswer(
 	case methodUnknown, methodUnknownDescriptor:
 		return WriteResponse(w, uint32(answer.Resolution), nil)
 	case methodRejected:
-		return WriteResponse(w, uint32(methodRejected), []byte(answer.Detail))
+		detail := answer.Detail
+		if len(detail) > maxMethodAnswerBytes-4 {
+			detail = detail[:maxMethodAnswerBytes-4]
+		}
+		return WriteResponse(w, uint32(methodRejected), []byte(detail))
 	default:
 		return fmt.Errorf("invalid method outcome %d", answer.Resolution)
 	}
@@ -183,7 +184,7 @@ func writeMethodAnswer(
 //
 // Example: reject an invalid transaction code or extra signature bytes.
 func readMethodAnswer(r io.Reader) (methodAnswer, error) {
-	status, payload, err := ReadResponse(r)
+	status, payload, err := readResponse(r, maxMethodAnswerBytes)
 	if err != nil {
 		return methodAnswer{}, err
 	}
@@ -213,38 +214,38 @@ func readMethodAnswer(r io.Reader) (methodAnswer, error) {
 // decodeMethodMetadata validates the code, parameter count, and descriptor boundaries.
 //
 // Example: a zero count yields a known empty signature, not nil.
-func decodeMethodMetadata(data []byte) (MethodMetadata, error) {
+func decodeMethodMetadata(data []byte) (binder.MethodMetadata, error) {
 	if len(data) < 6 {
-		return MethodMetadata{}, fmt.Errorf("short resolved method metadata")
+		return binder.MethodMetadata{}, fmt.Errorf("short resolved method metadata")
 	}
 	code := binder.TransactionCode(binary.BigEndian.Uint32(data[:4]))
 	if code == 0 {
-		return MethodMetadata{}, fmt.Errorf("resolved method has no transaction code")
+		return binder.MethodMetadata{}, fmt.Errorf("resolved method has no transaction code")
 	}
 	count := binary.BigEndian.Uint16(data[4:6])
 	data = data[6:]
-	metadata := MethodMetadata{Code: code}
+	metadata := binder.MethodMetadata{Code: code}
 	if count == unknownSignature && len(data) == 0 {
 		return metadata, nil
 	}
 	if count > maxMethodParameters || int(count) > len(data)/3 {
-		return MethodMetadata{}, fmt.Errorf("invalid method parameter count %d", count)
+		return binder.MethodMetadata{}, fmt.Errorf("invalid method parameter count %d", count)
 	}
 	metadata.Signature = make([]string, count)
 	for i := range metadata.Signature {
 		if len(data) < 2 {
-			return MethodMetadata{}, fmt.Errorf("missing method parameter length")
+			return binder.MethodMetadata{}, fmt.Errorf("missing method parameter length")
 		}
 		length := int(binary.BigEndian.Uint16(data[:2]))
 		data = data[2:]
 		if length == 0 || length > maxMethodNameBytes || length > len(data) {
-			return MethodMetadata{}, fmt.Errorf("invalid method parameter length %d", length)
+			return binder.MethodMetadata{}, fmt.Errorf("invalid method parameter length %d", length)
 		}
 		metadata.Signature[i] = string(data[:length])
 		data = data[length:]
 	}
 	if len(data) != 0 {
-		return MethodMetadata{}, fmt.Errorf("unexpected method signature trailer")
+		return binder.MethodMetadata{}, fmt.Errorf("unexpected method signature trailer")
 	}
 	return metadata, nil
 }

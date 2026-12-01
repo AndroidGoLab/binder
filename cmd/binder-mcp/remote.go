@@ -399,7 +399,7 @@ func (b *remoteIBinder) ResolveCode(
 	descriptor string,
 	method string,
 ) (binder.TransactionCode, error) {
-	metadata, err := b.rsm.rt.ResolveMethod(ctx, descriptor, method)
+	metadata, err := b.rsm.rt.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(method))
 	return metadata.Code, err
 }
 
