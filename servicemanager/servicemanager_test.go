@@ -25,6 +25,7 @@ type mockTransport struct {
 	replyFunc        func() *parcel.Parcel
 	err              error
 	resolveErr       error
+	signature        []string
 	lastReceiver     binder.TransactionReceiver
 	nextCookie       uintptr
 	resolvedMethod   string
@@ -533,11 +534,12 @@ func TestAddServiceStatusExtentMustFitReply(t *testing.T) {
 	}
 }
 
-func TestAddServiceDistinguishesNativeRefusalFromTransactionFailure(t *testing.T) {
+func TestAddServiceDistinguishesApplicationRefusalFromUnknownStatus(t *testing.T) {
 	t.Parallel()
 	for _, exception := range []aidlerrors.ExceptionCode{
 		aidlerrors.ExceptionParcelable,
 		aidlerrors.ExceptionTransactionFailed,
+		aidlerrors.ExceptionCode(-42),
 	} {
 		t.Run(exception.String(), func(t *testing.T) {
 			receiver := &mockReceiver{}
@@ -557,7 +559,7 @@ func TestAddServiceDistinguishesNativeRefusalFromTransactionFailure(t *testing.T
 			var status *aidlerrors.StatusError
 			require.ErrorAs(t, err, &status)
 			require.Equal(t, exception, status.Exception)
-			if exception == aidlerrors.ExceptionTransactionFailed {
+			if exception != aidlerrors.ExceptionParcelable {
 				require.ErrorIs(t, err, ErrPublicationUnknown)
 			} else {
 				require.NotErrorIs(t, err, ErrPublicationUnknown)
@@ -889,7 +891,7 @@ func (t *mockTransport) ResolveMethod(ctx context.Context, descriptor binder.Des
 	if err != nil {
 		return binder.MethodMetadata{}, err
 	}
-	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
+	return binder.MethodMetadata{Code: code, Signature: t.signature}, nil
 }
 
 func (t *android10Transport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
@@ -898,4 +900,69 @@ func (t *android10Transport) ResolveMethod(ctx context.Context, descriptor binde
 		return binder.MethodMetadata{}, err
 	}
 	return binder.MethodMetadata{Code: code}, nil
+}
+
+func TestServiceManagerPreflightsFixedNamedRequests(t *testing.T) {
+	t.Parallel()
+	ctx := t.Context()
+	name := ServiceName("target.service")
+	for _, tc := range []struct {
+		method    string
+		signature []string
+		call      func(*ServiceManager, *binder.StubBinder) error
+	}{
+		{"getService", []string{"Ljava/lang/String;"}, func(sm *ServiceManager, _ *binder.StubBinder) error { _, err := sm.GetService(ctx, name); return err }},
+		{"checkService", []string{"Ljava/lang/String;"}, func(sm *ServiceManager, _ *binder.StubBinder) error { _, err := sm.CheckService(ctx, name); return err }},
+		{"listServices", []string{"I"}, func(sm *ServiceManager, _ *binder.StubBinder) error { _, err := sm.ListServices(ctx); return err }},
+		{"isDeclared", []string{"Ljava/lang/String;"}, func(sm *ServiceManager, _ *binder.StubBinder) error { _, err := sm.IsDeclared(ctx, name); return err }},
+		{"addService", []string{"Ljava/lang/String;", "Landroid/os/IBinder;", "Z", "I"}, func(sm *ServiceManager, stub *binder.StubBinder) error {
+			return sm.AddService(ctx, name, stub, true, 4)
+		}},
+	} {
+		t.Run(tc.method, func(t *testing.T) {
+			for _, variant := range []struct {
+				name       string
+				signature  []string
+				compatible bool
+			}{
+				{"stock", tc.signature, true},
+				{"explicit unknown", nil, true},
+				{"known empty", []string{}, false},
+				{"different parameter", []string{"[B"}, false},
+			} {
+				t.Run(variant.name, func(t *testing.T) {
+					mt := &mockTransport{signature: variant.signature, err: assert.AnError}
+					stub := binder.NewStubBinder(&mockReceiver{})
+					err := tc.call(New(mt), stub)
+					require.Equal(t, tc.method, mt.resolvedMethod)
+					if !variant.compatible {
+						require.ErrorIs(t, err, binder.ErrSignatureMismatch)
+						require.NotErrorIs(t, err, ErrPublicationUnknown)
+						require.Zero(t, mt.TransactionCount)
+						require.Zero(t, mt.nextCookie)
+						return
+					}
+					require.ErrorIs(t, err, assert.AnError)
+					require.Equal(t, 1, mt.TransactionCount)
+					require.Equal(t, binder.FirstCallTransaction, mt.lastCode)
+					token, err := mt.lastData.ReadInterfaceToken()
+					require.NoError(t, err)
+					require.Equal(t, serviceManagerDescriptor, token)
+					if tc.method == "listServices" {
+						flag, err := mt.lastData.ReadInt32()
+						require.NoError(t, err)
+						require.EqualValues(t, dumpFlagPriorityAll, flag)
+					} else {
+						service, err := mt.lastData.ReadString16()
+						require.NoError(t, err)
+						require.EqualValues(t, name, service)
+					}
+					if tc.method == "addService" {
+						require.NotZero(t, mt.nextCookie)
+						require.NoError(t, stub.Release(ctx))
+					}
+				})
+			}
+		})
+	}
 }

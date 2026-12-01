@@ -96,7 +96,7 @@ func (sm *ServiceManager) GetService(
 func (sm *ServiceManager) lookupService(
 	ctx context.Context,
 	name ServiceName,
-	method string,
+	method binder.MethodName,
 	legacyCode binder.TransactionCode,
 ) (_ binder.IBinder, _err error) {
 	transport, err := sm.transport()
@@ -108,11 +108,10 @@ func (sm *ServiceManager) lookupService(
 	legacy := transport.APILevel() == binder.APILevelAndroid10
 	code := legacyCode
 	if !legacy {
-		metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, binder.MethodName(method))
+		code, err = sm.resolveFixedRequest(ctx, method, "Ljava/lang/String;")
 		if err != nil {
 			return nil, err
 		}
-		code = metadata.Code
 	}
 
 	canonical := parcel.New()
@@ -121,7 +120,7 @@ func (sm *ServiceManager) lookupService(
 	//
 	// Example: preserve a successfully decoded service handle.
 	func() {
-		binder.ReportParcelRecycleError(ctx, &_err, method, "request", canonical.Recycle())
+		binder.ReportParcelRecycleError(ctx, &_err, string(method), "request", canonical.Recycle())
 	}()
 	canonical.WriteInterfaceToken(serviceManagerDescriptor)
 	data := canonical
@@ -133,7 +132,7 @@ func (sm *ServiceManager) lookupService(
 			//
 			// Example: dispose of the handwritten lookup envelope.
 			func() {
-				binder.ReportParcelRecycleError(ctx, &_err, method, "adapted request", data.Recycle())
+				binder.ReportParcelRecycleError(ctx, &_err, string(method), "adapted request", data.Recycle())
 			}()
 		}
 	}
@@ -146,7 +145,7 @@ func (sm *ServiceManager) lookupService(
 		//
 		// Example: discard unread descriptors when the transport rejects a lookup.
 		func() {
-			binder.ReportParcelRecycleError(ctx, &_err, method, "reply", reply.Recycle())
+			binder.ReportParcelRecycleError(ctx, &_err, string(method), "reply", reply.Recycle())
 		}()
 	}
 	if err != nil {
@@ -216,7 +215,7 @@ func (sm *ServiceManager) ListServices(
 		return sm.listServicesAndroid10(ctx)
 	}
 
-	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, "listServices")
+	code, err := sm.resolveFixedRequest(ctx, "listServices", "I")
 	if err != nil {
 		return nil, fmt.Errorf("servicemanager: ListServices: %w", err)
 	}
@@ -232,7 +231,7 @@ func (sm *ServiceManager) ListServices(
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteInt32(dumpFlagPriorityAll)
 
-	reply, err := sm.remote.Transact(ctx, metadata.Code, 0, data)
+	reply, err := sm.remote.Transact(ctx, code, 0, data)
 	if reply != nil && reply != data {
 		defer
 		// Release the owned list reply even on transport failure.
@@ -368,7 +367,7 @@ func (sm *ServiceManager) IsDeclared(
 	logger.Tracef(ctx, "IsDeclared(%q)", name)
 	defer func() { logger.Tracef(ctx, "/IsDeclared(%q): %v, err=%v", name, _declared, _err) }()
 
-	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, "isDeclared")
+	code, err := sm.resolveFixedRequest(ctx, "isDeclared", "Ljava/lang/String;")
 	if err != nil {
 		return false, fmt.Errorf("servicemanager: IsDeclared(%q): %w", name, err)
 	}
@@ -384,7 +383,7 @@ func (sm *ServiceManager) IsDeclared(
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
 
-	reply, err := sm.remote.Transact(ctx, metadata.Code, 0, data)
+	reply, err := sm.remote.Transact(ctx, code, 0, data)
 	if reply != nil && reply != data {
 		defer
 		// Release any owned declaration reply.
@@ -441,7 +440,7 @@ func (sm *ServiceManager) AddService(
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
 
-	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, "addService")
+	code, err := sm.resolveFixedRequest(ctx, "addService", "Ljava/lang/String;", "Landroid/os/IBinder;", "Z", "I")
 	if err != nil {
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
@@ -470,7 +469,7 @@ func (sm *ServiceManager) AddService(
 	data.WriteInt32(allowIsolatedInt)
 	data.WriteInt32(dumpPriority)
 
-	reply, err := sm.remote.Transact(ctx, metadata.Code, 0, data)
+	reply, err := sm.remote.Transact(ctx, code, 0, data)
 	if reply != nil && reply != data {
 		defer
 		// Release any owned publication reply.
@@ -488,14 +487,52 @@ func (sm *ServiceManager) AddService(
 	}
 
 	if err := binder.ReadStatus(reply); err != nil {
-		var status *aidlerrors.StatusError
-		if !errors.As(err, &status) || status.Exception == aidlerrors.ExceptionTransactionFailed {
+		if !isApplicationRefusal(err) {
 			return fmt.Errorf("servicemanager: AddService(%q): %w: %w", name, ErrPublicationUnknown, err)
 		}
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
 
 	return nil
+}
+
+// resolveFixedRequest validates the fixed ServiceManager layout before marshaling.
+//
+// Example: refuse to register a stub when addService lacks its Binder parameter.
+func (sm *ServiceManager) resolveFixedRequest(
+	ctx context.Context,
+	method binder.MethodName,
+	signature ...string,
+) (binder.TransactionCode, error) {
+	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, method)
+	if err != nil {
+		return 0, err
+	}
+	if _, err := binder.PlanMethodParameters(signature, metadata.Signature, true); err != nil {
+		return 0, fmt.Errorf("servicemanager: %s: %w", method, err)
+	}
+	return metadata.Code, nil
+}
+
+// isApplicationRefusal distinguishes an explicit publication rejection from an
+// unknown outcome indicated by a decode error or non-application exception.
+//
+// Example: a Security exception confirms refusal; TransactionFailed does not.
+func isApplicationRefusal(err error) bool {
+	var status *aidlerrors.StatusError
+	if !errors.As(err, &status) {
+		return false
+	}
+	switch status.Exception {
+	case aidlerrors.ExceptionSecurity, aidlerrors.ExceptionBadParcelable,
+		aidlerrors.ExceptionIllegalArgument, aidlerrors.ExceptionNullPointer,
+		aidlerrors.ExceptionIllegalState, aidlerrors.ExceptionNetworkMain,
+		aidlerrors.ExceptionUnsupportedOperation, aidlerrors.ExceptionServiceSpecific,
+		aidlerrors.ExceptionParcelable:
+		return true
+	default:
+		return false
+	}
 }
 
 // ErrNotProxyBinder is returned when the ServiceManager's remote IBinder

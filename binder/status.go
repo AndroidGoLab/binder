@@ -63,6 +63,8 @@ func skipStatusExtent(
 //   - EX_HAS_NOTED_APPOPS_REPLY_HEADER (-127): AppOps header, skip then read
 //     the real exception code.
 //   - EX_HAS_REPLY_HEADER (-128): StrictMode header, skip then treat as success.
+//
+// Example: decode the status before consuming a generated call's return values.
 func ReadStatus(p *parcel.Parcel) error {
 	code, err := p.ReadInt32()
 	if err != nil {
@@ -140,6 +142,8 @@ func ReadStatus(p *parcel.Parcel) error {
 // If err is nil, writes ExceptionNone (success).
 // If err is a *aidlerrors.StatusError, writes its contents.
 // Otherwise, wraps the error as ExceptionIllegalState.
+//
+// Example: write a typed service exception into an AIDL reply.
 func WriteStatus(
 	p *parcel.Parcel,
 	err error,
