@@ -147,7 +147,10 @@ func (l *serializationLease) Release() {
 // registerOrAcquireSerializationLease pins a stub in the destination namespace.
 //
 // Example: register a callback atomically with its first parcel lease.
-func (s *StubBinder) registerOrAcquireSerializationLease(ctx context.Context, t Transport) (*serializationLease, error) {
+func (s *StubBinder) registerOrAcquireSerializationLease(
+	ctx context.Context,
+	t Transport,
+) (*serializationLease, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if err := ctx.Err(); err != nil {
@@ -186,7 +189,10 @@ type BinderTransportUnwrapper interface {
 // sameBinderTransport compares the canonical owners of two Binder namespaces.
 //
 // Example: a driver and its version-aware wrapper share an identity.
-func sameBinderTransport(a, b Transport) bool {
+func sameBinderTransport(
+	a Transport,
+	b Transport,
+) bool {
 	// canonical resolves wrappers to a comparable namespace owner.
 	//
 	// Example: resolve a version-aware transport to its driver.
@@ -469,12 +475,17 @@ func (s *StubBinder) RegisterWithTransport(
 // registerReceiver publishes the local owner when the transport supports it.
 //
 // Example: old transports may still register callbacks without local lookup.
-func (s *StubBinder) registerReceiver(ctx context.Context, t Transport) uintptr {
+func (s *StubBinder) registerReceiver(
+	ctx context.Context,
+	t Transport,
+) uintptr {
 	if registry, ok := t.(LocalBinderRegistry); ok {
 		return registry.RegisterLocalBinder(ctx, LocalBinderRegistration{Stub: s, Receiver: s.Receiver})
 	}
 	return t.RegisterReceiver(ctx, s.Receiver)
 }
 
-// Verify StubBinder implements IBinder.
+// The compile-time assertion keeps StubBinder aligned with the endpoint API.
+//
+// Example: use a local stub wherever an IBinder is accepted.
 var _ IBinder = (*StubBinder)(nil)

@@ -489,7 +489,7 @@ func (sm *ServiceManager) AddService(
 
 	if err := binder.ReadStatus(reply); err != nil {
 		var status *aidlerrors.StatusError
-		if !errors.As(err, &status) {
+		if !errors.As(err, &status) || status.Exception == aidlerrors.ExceptionTransactionFailed {
 			return fmt.Errorf("servicemanager: AddService(%q): %w: %w", name, ErrPublicationUnknown, err)
 		}
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)

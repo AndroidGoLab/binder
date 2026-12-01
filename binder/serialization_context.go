@@ -24,7 +24,10 @@ type binderSerializationContext struct {
 // AcquireLocalBinder pins a registered stub on this context's transport.
 //
 // Example: retain the returned lease until the parcel is recycled.
-func (c binderSerializationContext) AcquireLocalBinder(ctx context.Context, owner parcel.RegisteredLocalBinder) (parcel.LocalBinderIdentity, parcel.BinderLease, error) {
+func (c binderSerializationContext) AcquireLocalBinder(
+	ctx context.Context,
+	owner parcel.RegisteredLocalBinder,
+) (parcel.LocalBinderIdentity, parcel.BinderLease, error) {
 	stub, ok := owner.(*StubBinder)
 	if !ok || stub == nil {
 		return parcel.LocalBinderIdentity{}, nil, fmt.Errorf("binder: unsupported local binder owner")

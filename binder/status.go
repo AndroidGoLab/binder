@@ -35,13 +35,12 @@ func skipFatReplyHeader(p *parcel.Parcel) error {
 func skipStatusExtent(
 	p *parcel.Parcel,
 	field string,
-	allowZero bool,
 ) error {
 	size, err := p.ReadInt32()
 	if err != nil {
 		return fmt.Errorf("binder: reading %s size: %w", field, err)
 	}
-	if size == 0 && allowZero {
+	if size == 0 {
 		return nil
 	}
 	// sizeWidth is the byte width of the inclusive int32 extent.
@@ -109,7 +108,7 @@ func ReadStatus(p *parcel.Parcel) error {
 		return fmt.Errorf("binder: reading status message: %w", err)
 	}
 
-	if err := skipStatusExtent(p, "status trace", true); err != nil {
+	if err := skipStatusExtent(p, "status trace"); err != nil {
 		return err
 	}
 
@@ -129,7 +128,7 @@ func ReadStatus(p *parcel.Parcel) error {
 	}
 
 	if exception == aidlerrors.ExceptionParcelable {
-		if err := skipStatusExtent(p, "parcelable exception", false); err != nil {
+		if err := skipStatusExtent(p, "parcelable exception"); err != nil {
 			return err
 		}
 	}
@@ -160,12 +159,8 @@ func WriteStatus(
 			p.WriteInt32(statusErr.ServiceSpecificCode)
 		}
 
-		// ExceptionParcelable requires a blob size field after the
-		// trace header, even when there is no embedded parcelable.
-		// The size is self-describing: it includes the 4-byte size
-		// field itself, so an empty blob has size 4.
 		if statusErr.Exception == aidlerrors.ExceptionParcelable {
-			p.WriteInt32(4) // self-describing header: 4 bytes for the size field itself
+			p.WriteInt32(0) // Native representation: no parcelable blob is sent.
 		}
 
 		return

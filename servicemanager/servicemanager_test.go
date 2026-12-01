@@ -533,6 +533,41 @@ func TestAddServiceStatusExtentMustFitReply(t *testing.T) {
 	}
 }
 
+func TestAddServiceDistinguishesNativeRefusalFromTransactionFailure(t *testing.T) {
+	t.Parallel()
+	for _, exception := range []aidlerrors.ExceptionCode{
+		aidlerrors.ExceptionParcelable,
+		aidlerrors.ExceptionTransactionFailed,
+	} {
+		t.Run(exception.String(), func(t *testing.T) {
+			receiver := &mockReceiver{}
+			stub := binder.NewStubBinder(receiver)
+			mt := &mockTransport{replyFunc: func() *parcel.Parcel {
+				p := parcel.New()
+				p.WriteInt32(int32(exception))
+				p.WriteString16("publication failed")
+				p.WriteInt32(0)
+				if exception == aidlerrors.ExceptionParcelable {
+					p.WriteInt32(0) // Native writer cannot serialize a blob.
+				}
+				p.SetPosition(0)
+				return p
+			}}
+			err := New(mt).AddService(t.Context(), ServiceName("native.service"), stub, false, 0)
+			var status *aidlerrors.StatusError
+			require.ErrorAs(t, err, &status)
+			require.Equal(t, exception, status.Exception)
+			if exception == aidlerrors.ExceptionTransactionFailed {
+				require.ErrorIs(t, err, ErrPublicationUnknown)
+			} else {
+				require.NotErrorIs(t, err, ErrPublicationUnknown)
+			}
+			require.Same(t, receiver, mt.lastReceiver)
+			require.NoError(t, stub.Release(t.Context()))
+		})
+	}
+}
+
 func TestAddServiceDoesNotRegisterBeforeResolvingMethod(t *testing.T) {
 	t.Parallel()
 

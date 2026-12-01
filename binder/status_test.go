@@ -104,3 +104,23 @@ func TestReadStatus_TruncatedTraceString(t *testing.T) {
 	assert.False(t, errors.As(err, &statusErr),
 		"truncated parcel must not produce a StatusError with garbage fields")
 }
+
+func TestWriteStatusParcelableWithoutBlobUsesNativeZero(t *testing.T) {
+	t.Parallel()
+	p := parcel.New()
+	t.Cleanup(func() { require.NoError(t, p.Recycle()) })
+	WriteStatus(p, &aidlerrors.StatusError{Exception: aidlerrors.ExceptionParcelable, Message: "refused"})
+	p.SetPosition(0)
+	exception, err := p.ReadInt32()
+	require.NoError(t, err)
+	require.EqualValues(t, aidlerrors.ExceptionParcelable, exception)
+	message, err := p.ReadString16()
+	require.NoError(t, err)
+	require.Equal(t, "refused", message)
+	trace, err := p.ReadInt32()
+	require.NoError(t, err)
+	require.Zero(t, trace)
+	blob, err := p.ReadInt32()
+	require.NoError(t, err)
+	require.Zero(t, blob)
+}
