@@ -1,4 +1,4 @@
-//go:build android && arm64
+//go:build android && (arm64 || (arm && cgo && binder_ahb_ndk))
 
 package gralloc
 
@@ -16,6 +16,10 @@ import (
 )
 
 const (
+	// nativeAHBAvailable identifies an Android target with a compiled native binding.
+	//
+	// Example: use the native allocator without falling back after a native error.
+	nativeAHBAvailable = true
 	// ahbDisplayUsage requests compositor-write and CPU-read access.
 	//
 	// Example: allocate a virtual display's CPU-readable output buffer.
