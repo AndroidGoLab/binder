@@ -37,7 +37,7 @@ func TestIncomingTransactionRecyclesCallbackReply(t *testing.T) {
 			reply := parcel.New()
 			reply.WriteInt32(42)
 			receiver := &replyLifetimeReceiver{reply: reply, err: tc.err}
-			d := &Driver{fd: -1, receivers: map[uintptr]*receiverEntry{1: {receiver: receiver}}}
+			d := &Driver{fd: -1, receivers: map[uintptr]binder.LocalBinderRegistration{1: {Receiver: receiver}}}
 			d.handleIncomingTransaction(context.Background(), &binderTransactionData{cookie: 1, code: uint32(binder.FirstCallTransaction), flags: uint32(tc.flags)})
 			require.Empty(t, reply.Data(), "callback reply must be recycled")
 		})

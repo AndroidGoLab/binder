@@ -505,7 +505,7 @@ func (m *android10Transport) ResolveCode(
 func android10BinderReply() *parcel.Parcel {
 	p := parcel.New()
 	p.WriteStrongBinder(42)
-	return parcel.FromBytes(p.Data()[:24])
+	return parcel.FromBytesWithObjects(p.Data()[:24], p.Objects())
 }
 
 // android10MissingReply returns the native absent-service response.

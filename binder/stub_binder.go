@@ -131,7 +131,7 @@ func (s *StubBinder) registerOrAcquireSerializationLease(ctx context.Context, t 
 		return nil, fmt.Errorf("binder: local binder cannot register on this transport")
 	}
 	if s.cookie == 0 {
-		cookie := t.RegisterReceiver(ctx, s.Receiver)
+		cookie := s.registerReceiver(ctx, t)
 		if cookie == 0 {
 			return nil, fmt.Errorf("binder: receiver registration returned zero cookie")
 		}
@@ -215,14 +215,40 @@ func NewStubBinder(
 	}
 }
 
-// Transact is not supported on local stubs; calling it returns an error.
+// Transact dispatches a synchronous call to this node in its owning process.
+//
+// Example: call a service retrieved from ServiceManager by its publisher.
 func (s *StubBinder) Transact(
-	_ context.Context,
-	_ TransactionCode,
-	_ TransactionFlags,
-	_ *parcel.Parcel,
+	ctx context.Context,
+	code TransactionCode,
+	flags TransactionFlags,
+	data *parcel.Parcel,
 ) (*parcel.Parcel, error) {
-	return nil, fmt.Errorf("StubBinder: Transact is not supported on local stubs")
+	if flags&FlagOneway != 0 {
+		return nil, fmt.Errorf("binder: local one-way dispatch is unsupported")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	s.mu.Lock()
+	registry, ok := s.transport.(LocalBinderRegistry)
+	if !ok || s.released || s.cookie == 0 {
+		s.mu.Unlock()
+		return nil, fmt.Errorf("binder: local stub is not available")
+	}
+	reg := registry.LookupLocalBinder(parcel.LocalBinderIdentity{Pointer: s.nodeID, Cookie: s.cookie})
+	if reg.Stub != s || reg.Receiver == nil {
+		s.mu.Unlock()
+		return nil, fmt.Errorf("binder: local stub is not registered")
+	}
+	if s.leases == 0 {
+		s.drained = make(chan struct{})
+	}
+	s.leases++
+	s.mu.Unlock()
+	lease := serializationLease{stub: s}
+	defer lease.Release()
+	return reg.Receiver.OnTransaction(ctx, code, data)
 }
 
 // ResolveCode is not supported on local stubs.
@@ -318,9 +344,19 @@ func (s *StubBinder) RegisterWithTransport(
 		return s.cookie
 	}
 
-	s.cookie = t.RegisterReceiver(ctx, s.Receiver)
+	s.cookie = s.registerReceiver(ctx, t)
 	s.transport = t
 	return s.cookie
+}
+
+// registerReceiver publishes the local owner when the transport supports it.
+//
+// Example: old transports may still register callbacks without local lookup.
+func (s *StubBinder) registerReceiver(ctx context.Context, t Transport) uintptr {
+	if registry, ok := t.(LocalBinderRegistry); ok {
+		return registry.RegisterLocalBinder(ctx, LocalBinderRegistration{Stub: s, Receiver: s.Receiver})
+	}
+	return t.RegisterReceiver(ctx, s.Receiver)
 }
 
 // Verify StubBinder implements IBinder.

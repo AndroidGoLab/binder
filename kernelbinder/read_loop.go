@@ -30,9 +30,32 @@ func (d *Driver) RegisterReceiver(
 	ctx context.Context,
 	receiver binder.TransactionReceiver,
 ) uintptr {
+	return d.registerReceiver(ctx, binder.LocalBinderRegistration{Receiver: receiver})
+}
+
+// RegisterLocalBinder registers a callback with its owner for identity lookup.
+//
+// Example: resolve a node returned to the process that originally published it.
+func (d *Driver) RegisterLocalBinder(
+	ctx context.Context,
+	registration binder.LocalBinderRegistration,
+) uintptr {
+	return d.registerReceiver(ctx, registration)
+}
+
+// registerReceiver installs a receiver and ensures kernel dispatch is running.
+//
+// Example: a first registration starts the thread serving Binder callbacks.
+func (d *Driver) registerReceiver(
+	ctx context.Context,
+	registration binder.LocalBinderRegistration,
+) uintptr {
 	logger.Tracef(ctx, "RegisterReceiver")
 
-	cookie := d.addReceiver(receiver)
+	cookie := d.addReceiver(registration)
+	if cookie == 0 {
+		return 0
+	}
 
 	// readLoopOnce is not reset on Close. A closed Driver must not be
 	// reused — Open always returns a fresh instance. If RegisterReceiver
@@ -58,12 +81,33 @@ func (d *Driver) RegisterReceiver(
 // addReceiver assigns a never-reused cookie and registers the receiver.
 //
 // Example: preserve callback identity after an earlier listener is removed.
-func (d *Driver) addReceiver(receiver binder.TransactionReceiver) uintptr {
+func (d *Driver) addReceiver(registration binder.LocalBinderRegistration) uintptr {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if d.closed {
+		return 0
+	}
 	d.receiversMu.Lock()
 	defer d.receiversMu.Unlock()
 	cookie := binder.NewLocalBinderIdentity()
-	d.receivers[cookie] = &receiverEntry{receiver: receiver}
+	d.receivers[cookie] = registration
 	return cookie
+}
+
+// LookupLocalBinder returns the registration matching the kernel's full local identity.
+//
+// Example: a handle returned to the process that owns the node is not a remote handle.
+func (d *Driver) LookupLocalBinder(identity parcel.LocalBinderIdentity) binder.LocalBinderRegistration {
+	if d.lockedCheckClosed() != nil {
+		return binder.LocalBinderRegistration{}
+	}
+	d.receiversMu.RLock()
+	defer d.receiversMu.RUnlock()
+	entry := d.receivers[identity.Cookie]
+	if entry.Stub == nil || entry.Stub.BinderPtr() != identity.Pointer {
+		return binder.LocalBinderRegistration{}
+	}
+	return entry
 }
 
 // UnregisterReceiver removes a TransactionReceiver by its cookie.
@@ -79,6 +123,15 @@ func (d *Driver) UnregisterReceiver(
 	d.receiversMu.Unlock()
 }
 
+// clearReceivers drops references to registrations after the driver stops.
+//
+// Example: a closed driver must not keep the last local stub alive.
+func (d *Driver) clearReceivers() {
+	d.receiversMu.Lock()
+	defer d.receiversMu.Unlock()
+	clear(d.receivers)
+}
+
 // lookupReceiver returns the TransactionReceiver for the given cookie,
 // or nil if no receiver is registered.
 func (d *Driver) lookupReceiver(
@@ -87,11 +140,7 @@ func (d *Driver) lookupReceiver(
 	d.receiversMu.RLock()
 	defer d.receiversMu.RUnlock()
 
-	entry := d.receivers[cookie]
-	if entry == nil {
-		return nil
-	}
-	return entry.receiver
+	return d.receivers[cookie].Receiver
 }
 
 // runReadLoop is the background goroutine that reads BR_* events

@@ -62,6 +62,29 @@ type ReceiverUnregisterCapability interface {
 	CanUnregisterReceiver() bool
 }
 
+// LocalBinderRegistration keeps the published owner and the receiver that the
+// transport dispatches to, which may wrap the owner's original receiver.
+//
+// Example: local and kernel-dispatched calls use the same target parcel profile.
+type LocalBinderRegistration struct {
+	Stub     *StubBinder
+	Receiver TransactionReceiver
+}
+
+// LocalBinderRegistry registers and resolves local nodes in one transport namespace.
+//
+// Example: resolve a Binder node returned by ServiceManager to its original owner.
+type LocalBinderRegistry interface {
+	// RegisterLocalBinder publishes the owner and receiver under a new cookie.
+	//
+	// Example: the receiver is a target-profile adapter around the owner's implementation.
+	RegisterLocalBinder(context.Context, LocalBinderRegistration) uintptr
+	// LookupLocalBinder checks both words; the zero result denotes an unknown identity.
+	//
+	// Example: reject a stale or mismatched pointer/cookie pair.
+	LookupLocalBinder(parcel.LocalBinderIdentity) LocalBinderRegistration
+}
+
 // Transport is the low-level interface to the Binder kernel driver.
 // It is implemented by kernelbinder.Driver.
 type Transport interface {

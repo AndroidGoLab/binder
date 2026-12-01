@@ -91,7 +91,7 @@ func TestIncomingTransactionPreservesTransferredDescriptors(t *testing.T) {
 		binary.LittleEndian.PutUint64(mapped[len(p.Data())+i*8:], offset)
 	}
 	receiver := &descriptorReceiver{FD: -1}
-	d := &Driver{fd: -1, mapped: mapped, receivers: map[uintptr]*receiverEntry{1: {receiver: receiver}}}
+	d := &Driver{fd: -1, mapped: mapped, receivers: map[uintptr]binder.LocalBinderRegistration{1: {Receiver: receiver}}}
 	txn := binderTransactionData{
 		cookie: 1, code: uint32(binder.FirstCallTransaction), flags: uint32(binder.FlagOneway),
 		dataSize: uint64(len(p.Data())), offsetsSize: 16,

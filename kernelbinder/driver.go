@@ -59,7 +59,7 @@ type Driver struct {
 	acquiredHandles map[uint32]bool // tracks handles acquired via BC_INCREFS + BC_ACQUIRE
 
 	// Receiver cookies are never reused while this driver is open.
-	receivers   map[uintptr]*receiverEntry
+	receivers   map[uintptr]binder.LocalBinderRegistration
 	receiversMu sync.RWMutex
 
 	// deathRecipients maps cookie values (heap addresses of
@@ -153,7 +153,7 @@ func Open(
 		mapped:                mapped,
 		mapSize:               mapSize,
 		acquiredHandles:       make(map[uint32]bool),
-		receivers:             make(map[uintptr]*receiverEntry),
+		receivers:             make(map[uintptr]binder.LocalBinderRegistration),
 		deathRecipients:       make(map[uintptr]*deathRecipientEntry),
 		deathRecipientsByHndl: make(map[uint32]*deathRecipientEntry),
 		readLoopDone:          make(chan struct{}),
@@ -389,6 +389,7 @@ func (d *Driver) Close(
 		}
 	}
 
+	d.clearReceivers()
 	return errors.Join(errs...)
 }
 

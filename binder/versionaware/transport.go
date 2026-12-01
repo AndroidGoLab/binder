@@ -1243,6 +1243,27 @@ func (t *Transport) RegisterReceiver(
 	return t.inner.RegisterReceiver(ctx, &profiledReceiver{receiver: receiver, transport: t})
 }
 
+// RegisterLocalBinder records the owning stub alongside its profiled receiver.
+//
+// Example: local calls observe the same parcel profile as kernel callbacks.
+func (t *Transport) RegisterLocalBinder(ctx context.Context, reg binder.LocalBinderRegistration) uintptr {
+	if registry, ok := t.inner.(binder.LocalBinderRegistry); ok {
+		reg.Receiver = &profiledReceiver{receiver: reg.Receiver, transport: t}
+		return registry.RegisterLocalBinder(ctx, reg)
+	}
+	return t.RegisterReceiver(ctx, reg.Receiver)
+}
+
+// LookupLocalBinder resolves identities only in the underlying driver's namespace.
+//
+// Example: reject a local node belonging to another Binder device.
+func (t *Transport) LookupLocalBinder(identity parcel.LocalBinderIdentity) binder.LocalBinderRegistration {
+	if registry, ok := t.inner.(binder.LocalBinderRegistry); ok {
+		return registry.LookupLocalBinder(identity)
+	}
+	return binder.LocalBinderRegistration{}
+}
+
 // CanUnregisterReceiver reports whether the underlying transport can remove
 // registered receivers.
 //

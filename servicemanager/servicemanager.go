@@ -170,22 +170,12 @@ func (sm *ServiceManager) lookupService(
 		}
 	}
 
-	var handle uint32
-	var ok bool
-	if legacy {
-		handle, ok, err = reply.ReadNullableStrongBinderLegacy()
-	} else {
-		handle, ok, err = reply.ReadNullableStrongBinder()
-	}
+	reply.SetTargetAPILevel(transport.APILevel())
+	service, err := binder.ReadBinderFromParcel(reply, transport, sm.identity)
 	if err != nil {
 		return nil, fmt.Errorf("reading binder: %w", err)
 	}
-
-	if !ok {
-		return nil, nil
-	}
-
-	return binder.NewProxyBinder(transport, sm.identity, handle), nil
+	return service, nil
 }
 
 // CheckService checks if a service is registered without blocking.

@@ -6,6 +6,7 @@ import (
 
 	"github.com/AndroidGoLab/binder/parcel"
 )
+
 // BinderInterface exposes the Binder backing a generated interface.
 //
 // Example: serialize an optional callback interface.
@@ -15,7 +16,6 @@ type BinderInterface interface {
 	// Example: pass a callback to another process.
 	AsBinder() IBinder
 }
-
 
 // InterfaceBinder returns a Binder from a nullable generated interface.
 //
@@ -54,7 +54,7 @@ func WriteBinderToParcel(
 
 // ReadBinderFromParcel decodes a nullable Binder without truncating identities.
 //
-// Example: decode a remote callback, rejecting unresolved local identities.
+// Example: resolve a local Binder only in the transport that owns its node.
 func ReadBinderFromParcel(
 	p *parcel.Parcel,
 	transport VersionAwareTransport,
@@ -70,7 +70,13 @@ func ReadBinderFromParcel(
 	case parcel.BinderReferenceRemote:
 		return NewProxyBinder(transport, identity, ref.Handle), nil
 	case parcel.BinderReferenceLocal:
-		return nil, fmt.Errorf("binder: no local identity resolver for pointer %#x cookie %#x", ref.Pointer, ref.Cookie)
+		if registry, ok := transport.(LocalBinderRegistry); ok {
+			reg := registry.LookupLocalBinder(parcel.LocalBinderIdentity{Pointer: ref.Pointer, Cookie: ref.Cookie})
+			if reg.Stub != nil {
+				return reg.Stub, nil
+			}
+		}
+		return nil, fmt.Errorf("binder: unknown local identity pointer %#x cookie %#x", ref.Pointer, ref.Cookie)
 	default:
 		return nil, fmt.Errorf("binder: unexpected reference kind %d", ref.Kind)
 	}
