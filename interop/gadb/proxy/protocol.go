@@ -37,20 +37,22 @@ const (
 	rawRequestHeaderBytes = 12
 )
 
-// validateRequestSize rejects invalid raw input before writing any frame bytes.
+// requestBodyLength checks the extent before encoding and returns its wire size.
 //
-// Example: an oversized payload leaves the current connection usable.
-func validateRequestSize(
+// Example: admit an API29 request using the sum of its projected byte spans.
+func requestBodyLength(
 	descriptor string,
-	data []byte,
-) error {
-	if len(descriptor) > maxMessageLen-rawRequestHeaderBytes || len(data) > maxMessageLen-rawRequestHeaderBytes-len(descriptor) {
-		return fmt.Errorf("transaction request exceeds %d bytes", maxMessageLen)
+	dataLen int,
+) (int, error) {
+	if len(descriptor) > maxMessageLen-rawRequestHeaderBytes || dataLen > maxMessageLen-rawRequestHeaderBytes-len(descriptor) {
+		return 0, fmt.Errorf("transaction request exceeds %d bytes", maxMessageLen)
 	}
-	return nil
+	return rawRequestHeaderBytes + len(descriptor) + dataLen, nil
 }
 
 // WriteRequest serializes a transaction request onto w.
+//
+// Example: send opaque numeric data without applying interface-token conversion.
 func WriteRequest(
 	w io.Writer,
 	descriptor string,
@@ -58,11 +60,25 @@ func WriteRequest(
 	flags uint32,
 	data []byte,
 ) error {
-	if err := validateRequestSize(descriptor, data); err != nil {
+	totalLen, err := requestBodyLength(descriptor, len(data))
+	if err != nil {
 		return err
 	}
-	totalLen := rawRequestHeaderBytes + len(descriptor) + len(data)
+	return writeRequest(w, descriptor, code, flags, totalLen, data, nil)
+}
 
+// writeRequest assembles an admitted frame directly from the supplied data spans.
+//
+// Example: omit the modern vendor header without copying the Parcel first.
+func writeRequest(
+	w io.Writer,
+	descriptor string,
+	code uint32,
+	flags uint32,
+	totalLen int,
+	first []byte,
+	second []byte,
+) error {
 	buf := make([]byte, 4+totalLen)
 	binary.BigEndian.PutUint32(buf[0:4], uint32(totalLen))
 	off := 4
@@ -74,7 +90,8 @@ func WriteRequest(
 	off += 4
 	binary.BigEndian.PutUint32(buf[off:off+4], flags)
 	off += 4
-	copy(buf[off:], data)
+	off += copy(buf[off:], first)
+	copy(buf[off:], second)
 
 	n, err := w.Write(buf)
 	if err != nil {
@@ -87,6 +104,8 @@ func WriteRequest(
 }
 
 // ReadRequest deserializes a transaction request from r.
+//
+// Example: read one request and leave the next frame in the stream.
 func ReadRequest(
 	r io.Reader,
 ) (descriptor string, code uint32, flags uint32, data []byte, err error) {

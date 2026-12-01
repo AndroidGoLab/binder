@@ -276,11 +276,7 @@ func (t *Transport) resolveCompiledMethod(
 	case agreedDescriptor:
 		return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 	}
-	t.mu.RLock()
-	supplemental, known := t.supplemental[descriptor]
-	code := supplemental[method]
-	inventoryComplete := t.deviceInventoryComplete
-	t.mu.RUnlock()
+	code, known, inventoryComplete := t.supplementalMethod(descriptor, method)
 	switch {
 	case code != 0:
 		return binder.MethodMetadata{Code: code}, nil
@@ -291,6 +287,19 @@ func (t *Transport) resolveCompiledMethod(
 	default:
 		return binder.MethodMetadata{}, binder.MethodResolutionError{Err: fmt.Errorf("no applicable method authority for %s.%s on API %d", descriptor, method, t.apiLevel)}
 	}
+}
+
+// supplementalMethod snapshots the supplemental answer and device inventory authority.
+//
+// Example: distinguish an absent method from an unverified absence.
+func (t *Transport) supplementalMethod(
+	descriptor string,
+	method string,
+) (binder.TransactionCode, bool, bool) {
+	t.mu.RLock()
+	defer t.mu.RUnlock()
+	methods, known := t.supplemental[descriptor]
+	return methods[method], known, t.deviceInventoryComplete
 }
 
 // methodCache persists only complete device declarations, never compiled or

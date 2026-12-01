@@ -3,6 +3,7 @@ package proxy
 import (
 	"bytes"
 	"encoding/binary"
+	"io"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -17,6 +18,7 @@ func TestProtocolRequestRoundtrip(t *testing.T) {
 		flags      uint32
 		data       []byte
 	}{
+		{name: "minimum", data: []byte{}},
 		{
 			name:       "empty_data",
 			descriptor: "android.os.IServiceManager",
@@ -63,6 +65,13 @@ func TestProtocolRequestRoundtrip(t *testing.T) {
 			assert.Equal(t, tt.data, gotData)
 		})
 	}
+}
+
+func TestProtocolOrdinaryRequestTruncation(t *testing.T) {
+	var frame bytes.Buffer
+	require.NoError(t, WriteRequest(&frame, "test.IService", 1, 0, []byte{42}))
+	_, _, _, _, err := ReadRequest(bytes.NewReader(frame.Bytes()[:frame.Len()-1]))
+	require.ErrorIs(t, err, io.ErrUnexpectedEOF)
 }
 
 func TestProtocolResponseRoundtrip(t *testing.T) {

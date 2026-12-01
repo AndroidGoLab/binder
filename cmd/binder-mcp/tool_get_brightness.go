@@ -16,11 +16,16 @@ import (
 )
 
 // BrightnessResult holds the get_brightness response.
+//
+// Example: return the default display's brightness as a JSON response.
 type BrightnessResult struct {
 	Brightness float32 `json:"brightness"`
 	Error      string  `json:"error,omitempty"`
 }
 
+// registerGetBrightness adds the read-only brightness tool to the server.
+//
+// Example: expose the default display brightness to a remote MCP client.
 func (ts *ToolSet) registerGetBrightness(s *server.MCPServer) {
 	tool := mcp.NewTool("get_brightness",
 		mcp.WithDescription(
@@ -35,12 +40,19 @@ func (ts *ToolSet) registerGetBrightness(s *server.MCPServer) {
 	s.AddTool(tool, ts.handleGetBrightness)
 }
 
+// handleGetBrightness queries the default display using the target's AIDL layout.
+//
+// Example: honor a target whose brightness method takes no display argument.
 func (ts *ToolSet) handleGetBrightness(
 	ctx context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleGetBrightness")
-	defer func() { logger.Tracef(ctx, "/handleGetBrightness") }()
+	defer
+	// Trace completion of the brightness tool request.
+	//
+	// Example: correlate the handler entry and exit when Binder returns an error.
+	func() { logger.Tracef(ctx, "/handleGetBrightness") }()
 
 	svc, err := ts.sm.CheckService(ctx, servicemanager.ServiceName("display"))
 	if err != nil || svc == nil {

@@ -95,19 +95,14 @@ func DetectAPILevel() int {
 	return detectAPILevel()
 }
 
-// NewTransport creates a version-aware Transport wrapping inner.
+// NewTransport wraps inner with the target's method resolution and wire
+// capabilities. A nonpositive target API requests platform detection; failure
+// to determine the API or an explicitly incompatible capture profile prevents
+// construction. An unresolved revision or missing compiled tables do not
+// prevent construction; ResolveMethod reports insufficient or conflicting
+// authority when it cannot answer from the target or another applicable source.
 //
-// targetAPI is the Android API level (e.g., 36). If 0, auto-detects
-// from /etc/build_flags.json.
-//
-// Returns an error if:
-//   - the API level cannot be detected (targetAPI==0 and detection fails)
-//   - the API level has no compiled version tables
-//   - revision probing fails (when multiple revisions exist)
-//
-// If multiple AOSP revisions exist for the API level, NewTransport
-// probes the device via binder transactions to determine which
-// revision matches. This requires the binder driver to be open.
+// Example: wrap a kernel transport and look up a method on a DEX-only target.
 func NewTransport(
 	ctx context.Context,
 	inner binder.Transport,

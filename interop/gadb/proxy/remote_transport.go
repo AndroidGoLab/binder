@@ -69,6 +69,8 @@ func NewRemoteTransport(
 
 // Transact sends a binder transaction request to the remote daemon
 // and returns the reply parcel.
+//
+// Example: send a marked API29 request without transferring Binder leases.
 func (rt *RemoteTransport) Transact(
 	ctx context.Context,
 	descriptor string,
@@ -77,28 +79,11 @@ func (rt *RemoteTransport) Transact(
 	data *parcel.Parcel,
 ) (_ *parcel.Parcel, _err error) {
 	logger.Tracef(ctx, "RemoteTransport.Transact(%s, code=%d)", descriptor, code)
-	defer func() { logger.Tracef(ctx, "/RemoteTransport.Transact: %v", _err) }()
-
-	var rawData []byte
-	if data != nil {
-		request := data
-		if rt.capabilities.APILevel == binder.APILevelAndroid10 {
-			request = data.Android10Request()
-			if request != data {
-				defer
-				// Recycle only the token adapter's private request.
-				//
-				// Example: leave caller-owned bytes and leases untouched.
-				func() {
-					binder.ReportParcelRecycleError(ctx, &_err, "RemoteTransport.Transact", "adapted request", request.Recycle())
-				}()
-			}
-		}
-		rawData = request.Data()
-	}
-	if err := validateRequestSize(descriptor, rawData); err != nil {
-		return nil, err
-	}
+	defer
+	// Trace the completed transaction and its final error.
+	//
+	// Example: correlate a remote failure with its request trace.
+	func() { logger.Tracef(ctx, "/RemoteTransport.Transact: %v", _err) }()
 
 	rt.mu.Lock()
 	defer rt.mu.Unlock()
@@ -108,13 +93,25 @@ func (rt *RemoteTransport) Transact(
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
+	var first, second []byte
+	if data != nil {
+		if rt.capabilities.APILevel == binder.APILevelAndroid10 {
+			first, second = data.Android10RequestBytes()
+		} else {
+			first = data.Data()
+		}
+	}
+	totalLen, err := requestBodyLength(descriptor, len(first)+len(second))
+	if err != nil {
+		return nil, err
+	}
 	if deadline, ok := ctx.Deadline(); ok {
 		if err := rt.conn.SetDeadline(deadline); err != nil {
 			return nil, rt.retire(err)
 		}
 	}
 
-	if err := WriteRequest(rt.conn, descriptor, code, flags, rawData); err != nil {
+	if err := writeRequest(rt.conn, descriptor, code, flags, totalLen, first, second); err != nil {
 		return nil, rt.retire(fmt.Errorf("sending request: %w", err))
 	}
 

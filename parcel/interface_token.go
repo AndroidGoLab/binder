@@ -2,13 +2,19 @@ package parcel
 
 const (
 	// strictModePenaltyGather is the strict-mode policy flag with bit 31 set.
+	//
+	// Example: request collection of strict-mode violations in an AIDL call.
 	strictModePenaltyGather = -1 << 31
 
 	// workSourceUIDNone indicates no work-source UID.
+	//
+	// Example: send a call without attributing work to another UID.
 	workSourceUIDNone = int32(-1)
 
 	// headerSYST is the vendor header for system (non-VNDK, non-recovery) builds.
 	// B_PACK_CHARS('S','Y','S','T') = 0x53595354
+	//
+	// Example: mark a modern platform Binder request.
 	headerSYST = int32(0x53595354)
 
 	// vendorHeaderOffset is the byte offset of the vendor header in a token.
@@ -50,23 +56,36 @@ func (p *Parcel) WriteInterfaceToken(
 	}
 }
 
+// Android10RequestBytes returns borrowed spans of the request as encoded for API
+// 29. Unmarked requests are returned unchanged in the first span. Do not modify
+// the spans or retain them after modifying or recycling the Parcel.
+//
+// Example: copy both spans into a byte-only transport's outgoing frame.
+func (p *Parcel) Android10RequestBytes() (first, second []byte) {
+	if p.interfaceTokenEnd < vendorHeaderEnd || p.interfaceTokenEnd > len(p.data) {
+		return p.data, nil
+	}
+	for _, offset := range p.objects {
+		if offset < uint64(p.interfaceTokenEnd) || offset > uint64(len(p.data)) {
+			return p.data, nil
+		}
+	}
+	return p.data[:vendorHeaderOffset:vendorHeaderOffset], p.data[vendorHeaderEnd:]
+}
+
 // Android10Request returns a copy with the marked interface token encoded for
 // Android 10, or p itself if no token was written at the start. Object offsets
 // are adjusted in the copy; the original parcel remains unchanged.
 //
 // Example: adapt a generated AIDL request before sending it to API 29.
 func (p *Parcel) Android10Request() *Parcel {
-	if p.interfaceTokenEnd < vendorHeaderEnd || p.interfaceTokenEnd > len(p.data) {
+	first, second := p.Android10RequestBytes()
+	if second == nil {
 		return p
 	}
-	for _, offset := range p.objects {
-		if offset < uint64(p.interfaceTokenEnd) || offset > uint64(len(p.data)) {
-			return p
-		}
-	}
-	data := make([]byte, 0, len(p.data)-vendorHeaderSize)
-	data = append(data, p.data[:vendorHeaderOffset]...)
-	data = append(data, p.data[vendorHeaderEnd:]...)
+	data := make([]byte, 0, len(first)+len(second))
+	data = append(data, first...)
+	data = append(data, second...)
 	var objects []uint64
 	if p.objects != nil {
 		objects = make([]uint64, len(p.objects))

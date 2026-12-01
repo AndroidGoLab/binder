@@ -1,7 +1,9 @@
 package proxy
 
 import (
+	"bytes"
 	"context"
+	"encoding/binary"
 	"net"
 	"testing"
 	"time"
@@ -100,4 +102,43 @@ func TestGeneratedBinderDefaultAcrossRemoteBytes(t *testing.T) {
 			require.NoError(t, <-done)
 		})
 	}
+}
+
+type requestBudgetConn struct {
+	net.Conn
+	reply      *bytes.Reader
+	writes     int
+	length     int
+	bodyLength uint32
+}
+
+func (c *requestBudgetConn) Read(p []byte) (int, error) { return c.reply.Read(p) }
+
+func (c *requestBudgetConn) Write(p []byte) (int, error) {
+	c.writes++
+	c.length = len(p)
+	c.bodyLength = binary.BigEndian.Uint32(p)
+	return len(p), nil
+}
+
+func TestAPI29RawProjectedRequestBudget(t *testing.T) {
+	const descriptor = "test.IFitXYZ"
+	p := parcel.New()
+	t.Cleanup(func() { require.NoError(t, p.Recycle()) })
+	p.WriteInterfaceToken(descriptor)
+	p.WriteRawBytes(make([]byte, maxMessageLen-rawRequestHeaderBytes-len(descriptor)-len(p.Data())+4))
+	var response bytes.Buffer
+	require.NoError(t, WriteResponse(&response, 0, nil))
+	conn := &requestBudgetConn{reply: bytes.NewReader(response.Bytes())}
+	rt := &RemoteTransport{conn: conn, capabilities: binder.ProtocolCapabilities{APILevel: binder.APILevelAndroid10}}
+	reply, err := rt.Transact(t.Context(), descriptor+"!", 3, 0, p)
+	require.ErrorContains(t, err, "transaction request exceeds")
+	require.Nil(t, reply)
+	require.Zero(t, conn.writes)
+	reply, err = rt.Transact(t.Context(), descriptor, 3, 0, p)
+	require.NoError(t, err)
+	require.NoError(t, reply.Recycle())
+	require.Equal(t, 1, conn.writes)
+	require.Equal(t, maxMessageLen+4, conn.length)
+	require.EqualValues(t, maxMessageLen, conn.bodyLength)
 }
