@@ -31,6 +31,10 @@ const (
 	capabilitiesResponseLen = 20
 	// capabilitiesMagic identifies the capability negotiation protocol.
 	capabilitiesMagic = "BCP1"
+	// rawRequestHeaderBytes counts the descriptor length, code, and flags.
+	//
+	// Example: subtract the fixed fields before validating the descriptor extent.
+	rawRequestHeaderBytes = 12
 )
 
 // validateRequestSize rejects invalid raw input before writing any frame bytes.
@@ -40,8 +44,7 @@ func validateRequestSize(
 	descriptor string,
 	data []byte,
 ) error {
-	const headerBytes = 12
-	if len(descriptor) > maxMessageLen-headerBytes || len(data) > maxMessageLen-headerBytes-len(descriptor) {
+	if len(descriptor) > maxMessageLen-rawRequestHeaderBytes || len(data) > maxMessageLen-rawRequestHeaderBytes-len(descriptor) {
 		return fmt.Errorf("transaction request exceeds %d bytes", maxMessageLen)
 	}
 	return nil
@@ -58,7 +61,7 @@ func WriteRequest(
 	if err := validateRequestSize(descriptor, data); err != nil {
 		return err
 	}
-	totalLen := 12 + len(descriptor) + len(data)
+	totalLen := rawRequestHeaderBytes + len(descriptor) + len(data)
 
 	buf := make([]byte, 4+totalLen)
 	binary.BigEndian.PutUint32(buf[0:4], uint32(totalLen))
@@ -104,28 +107,24 @@ func readRequestBody(
 	if totalLen > maxMessageLen {
 		return "", 0, 0, nil, fmt.Errorf("request too large: %d bytes (max %d)", totalLen, maxMessageLen)
 	}
+	if totalLen < rawRequestHeaderBytes {
+		return "", 0, 0, nil, fmt.Errorf("request payload too short for fixed fields")
+	}
 
 	payload := make([]byte, totalLen)
 	if _, err = io.ReadFull(r, payload); err != nil {
 		return "", 0, 0, nil, fmt.Errorf("reading request payload: %w", err)
 	}
 
-	if len(payload) < 4 {
-		return "", 0, 0, nil, fmt.Errorf("request payload too short for descriptor_len")
-	}
 	descLen := binary.BigEndian.Uint32(payload[0:4])
 	off := uint32(4)
 
-	if off+descLen > uint32(len(payload)) {
-		return "", 0, 0, nil, fmt.Errorf("descriptor length %d exceeds payload", descLen)
+	if descLen > totalLen-rawRequestHeaderBytes {
+		return "", 0, 0, nil, fmt.Errorf("descriptor length %d exceeds request descriptor and data extent", descLen)
 	}
 	descriptor = string(payload[off : off+descLen])
 	off += descLen
 
-	// code(4) + flags(4) = 8 bytes minimum remaining
-	if off+8 > uint32(len(payload)) {
-		return "", 0, 0, nil, fmt.Errorf("request payload too short for code+flags")
-	}
 	code = binary.BigEndian.Uint32(payload[off : off+4])
 	off += 4
 	flags = binary.BigEndian.Uint32(payload[off : off+4])

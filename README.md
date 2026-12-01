@@ -2051,20 +2051,39 @@ func NewActivityManagerProxy(remote binder.IBinder) *ActivityManagerProxy {
 }
 
 func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (_result int32, _err error) {
+    _method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityManager, MethodIActivityManagerGetProcessLimit)
+    if _err != nil {
+        return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityManager, MethodIActivityManagerGetProcessLimit, _err)
+    }
+
+    // Validate the target's parameter layout before writing the request.
+    _paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+    if _err != nil {
+        return _result, _err
+    }
+    _api := 0
+    if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+        _api = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+        if _err := binder.CheckBinderDefaultAPI(_api); _err != nil {
+            return _result, _err
+        }
+    }
     _data := parcel.New()
     defer func() {
         if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
             binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "request", _cleanupErr)
         }
     }()
+    _data.SetTargetAPILevel(_api)
     _data.WriteInterfaceToken(DescriptorIActivityManager)
 
-    _code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityManager, MethodIActivityManagerGetProcessLimit)
-    if _err != nil {
-        return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityManager, MethodIActivityManagerGetProcessLimit, _err)
+    for i := range _paramMap {
+        if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[i]); _err != nil {
+            return _result, _err
+        }
     }
 
-    _reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+    _reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
     _replyOwned := _reply != nil && _reply != _data
     if _replyOwned {
         defer func() {

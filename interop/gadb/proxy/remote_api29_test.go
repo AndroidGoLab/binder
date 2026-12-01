@@ -1,0 +1,103 @@
+package proxy
+
+import (
+	"context"
+	"net"
+	"testing"
+	"time"
+
+	"github.com/AndroidGoLab/binder/android/hardware/power/stats"
+	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/stretchr/testify/require"
+)
+
+type api29Endpoint struct {
+	binder.IBinder
+	rt        *RemoteTransport
+	original  []byte
+	unchanged bool
+}
+
+func (e *api29Endpoint) ProtocolCapabilities() binder.ProtocolCapabilities {
+	return e.rt.ProtocolCapabilities()
+}
+
+func (*api29Endpoint) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{Code: 51, Signature: []string{"Landroid/os/IBinder;"}}, nil
+}
+
+func (e *api29Endpoint) Transact(ctx context.Context, code binder.TransactionCode, flags binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
+	e.original = append([]byte(nil), data.Data()...)
+	reply, err := e.rt.Transact(ctx, stats.DescriptorIPowerStats, uint32(code), uint32(flags), data)
+	e.unchanged = string(e.original) == string(data.Data())
+	return reply, err
+}
+
+func TestGeneratedBinderDefaultAcrossRemoteBytes(t *testing.T) {
+	for _, tc := range []struct {
+		name             string
+		api, binderWidth int
+	}{{"API29", 29, 24}, {"modern", 34, 28}, {"unknown", 0, 0}} {
+		t.Run(tc.name, func(t *testing.T) {
+			client, peer := net.Pipe()
+			defer client.Close()
+			defer peer.Close()
+			require.NoError(t, peer.SetDeadline(time.Now().Add(time.Second)))
+			rt := &RemoteTransport{conn: client, capabilities: binder.ProtocolCapabilities{APILevel: tc.api}}
+			endpoint := &api29Endpoint{rt: rt}
+			call := func() error { _, err := stats.NewPowerStatsProxy(endpoint).GetEnergyMeterInfo(t.Context()); return err }
+			if tc.api == 0 {
+				require.ErrorIs(t, call(), binder.ErrSignatureMismatch)
+				require.Nil(t, endpoint.original)
+				return
+			}
+			done := make(chan error, 1)
+			go func() { done <- call() }()
+			d, code, flags, data, err := ReadRequest(peer)
+			require.NoError(t, err)
+			require.Equal(t, stats.DescriptorIPowerStats, d)
+			require.Equal(t, uint32(51), code)
+			require.Zero(t, flags)
+			tok := parcel.New()
+			tok.WriteInterfaceToken(d)
+			defer tok.Recycle()
+			wantToken := tok.Data()
+			if tc.api == 29 {
+				wantToken = append(append([]byte(nil), wantToken[:8]...), wantToken[12:]...)
+			}
+			require.Len(t, data, len(wantToken)+tc.binderWidth)
+			require.Equal(t, wantToken, data[:len(wantToken)])
+			null := parcel.New()
+			defer null.Recycle()
+			if tc.api == 29 {
+				null.WriteNullStrongBinderLegacy()
+			} else {
+				null.WriteNullStrongBinder()
+			}
+			require.Equal(t, null.Data(), data[len(wantToken):])
+			reply := parcel.New()
+			defer reply.Recycle()
+			binder.WriteStatus(reply, nil)
+			reply.WriteInt32(0)
+			require.NoError(t, WriteResponse(peer, 0, reply.Data()))
+			require.NoError(t, <-done)
+			require.True(t, endpoint.unchanged)
+			require.Equal(t, tok.Data(), endpoint.original[:len(tok.Data())])
+			raw := parcel.FromBytes(tok.Data())
+			defer raw.Recycle()
+			go func() {
+				p, err := rt.Transact(t.Context(), d, 1, 0, raw)
+				if p != nil {
+					err = p.Recycle()
+				}
+				done <- err
+			}()
+			_, _, _, data, err = ReadRequest(peer)
+			require.NoError(t, err)
+			require.Equal(t, tok.Data(), data)
+			require.NoError(t, WriteResponse(peer, 0, reply.Data()))
+			require.NoError(t, <-done)
+		})
+	}
+}

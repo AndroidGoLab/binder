@@ -11,8 +11,7 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 
-	"github.com/AndroidGoLab/binder/binder"
-	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/AndroidGoLab/binder/android/hardware/display"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
 
@@ -48,35 +47,9 @@ func (ts *ToolSet) handleGetBrightness(
 		return mcp.NewToolResultError("display service unavailable"), nil
 	}
 
-	code, err := svc.ResolveCode(ctx, displayManagerDescriptor, "getBrightness")
-	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("resolving getBrightness: %v", err)), nil
-	}
-
-	data := parcel.New()
-	defer recycleToolParcel(ctx, data, "getBrightness", "request", nil)
-	data.WriteInterfaceToken(displayManagerDescriptor)
-	// getBrightness(int displayId) -- use display 0 (default).
-	data.WriteInt32(0)
-
-	reply, err := svc.Transact(ctx, code, 0, data)
-	switch {
-	case reply != nil && reply != data:
-		defer recycleToolParcel(ctx, reply, "getBrightness", "reply", nil)
-	case err == nil:
-		err = errMissingToolReply
-	}
+	brightness, err := display.NewDisplayManagerProxy(svc).GetBrightness(ctx, 0)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getBrightness: %v", err)), nil
-	}
-
-	if err := binder.ReadStatus(reply); err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("getBrightness status: %v", err)), nil
-	}
-
-	brightness, err := reply.ReadFloat32()
-	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("reading brightness: %v", err)), nil
 	}
 
 	out, err := json.Marshal(BrightnessResult{Brightness: brightness})

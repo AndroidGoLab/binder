@@ -27,8 +27,8 @@ const frameworkJARDir = "/system/framework"
 // apexMountPrefix is the mount point prefix for APEX modules.
 // Starting with Android 10, many framework interfaces (Bluetooth, WiFi,
 // Tethering, …) ship as updatable APEX modules whose JARs live outside
-// /system/framework/. Without scanning these, ResolveCode falls back
-// to compiled tables which may have stale transaction codes.
+// /system/framework/. ResolveMethod scans them before consulting compiled
+// tables, which may have stale transaction codes.
 //
 // SELinux blocks readdir on /apex/ for unprivileged callers, so we
 // discover modules by parsing /proc/mounts instead of globbing.
@@ -51,6 +51,7 @@ type Transport struct {
 	sourceDirectories         []string
 	supplemental              VersionTable
 	sourceMethods             map[string]sourceInterface
+	deviceInventoryComplete   bool
 	// Revision is the detected AOSP firmware revision (e.g. "36.r4").
 	// Set during NewTransport when libbinder.so symbol inspection
 	// narrows the candidates to exactly one. Empty if ambiguous.

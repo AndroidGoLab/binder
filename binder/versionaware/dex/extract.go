@@ -639,6 +639,8 @@ func stubProxyDescriptorBytesToInterface(desc []byte) string {
 
 // JARContents holds both transaction codes and method signatures
 // extracted from a single JAR file in one pass.
+//
+// Example: index a framework archive's transaction codes and request layouts.
 type JARContents struct {
 	Codes      map[string]TransactionCodes
 	Signatures map[string]MethodSignatures
@@ -648,15 +650,18 @@ type JARContents struct {
 // TRANSACTION_* constants (from $Stub classes) and method signatures
 // (from $Stub$Proxy classes) in a single pass over the DEX data.
 // This avoids parsing the same JAR twice.
+//
+// Example: extract the transaction contract from framework.jar.
 func ExtractAllFromJAR(path string) (_ *JARContents, resultErr error) {
 	zr, err := zip.OpenReader(path)
 	if err != nil {
 		return nil, fmt.Errorf("opening JAR %q: %w", path, err)
 	}
+	defer
 	// Report a ZIP close error alongside extraction errors.
 	//
 	// Example: identify the archive that could not be finalized.
-	defer func() {
+	func() {
 		if err := zr.Close(); err != nil {
 			resultErr = errors.Join(resultErr, fmt.Errorf("closing JAR %q: %w", path, err))
 		}

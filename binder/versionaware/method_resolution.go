@@ -118,6 +118,7 @@ func (t *Transport) deviceMethodSource(
 				logger.Debugf(ctx, "cannot persist framework method metadata; using memory: %v", err)
 			}
 		}
+		t.deviceInventoryComplete = len(dirs) != 0
 	}
 	source, ok := t.sourceMethods[descriptor]
 	return source, ok, nil
@@ -278,14 +279,17 @@ func (t *Transport) resolveCompiledMethod(
 	t.mu.RLock()
 	supplemental, known := t.supplemental[descriptor]
 	code := supplemental[method]
+	inventoryComplete := t.deviceInventoryComplete
 	t.mu.RUnlock()
 	switch {
 	case code != 0:
 		return binder.MethodMetadata{Code: code}, nil
 	case known:
 		return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
-	default:
+	case inventoryComplete || len(revisions) != 0:
 		return binder.MethodMetadata{}, fmt.Errorf("%s: %w", descriptor, binder.ErrUnknownDescriptor)
+	default:
+		return binder.MethodMetadata{}, binder.MethodResolutionError{Err: fmt.Errorf("no applicable method authority for %s.%s on API %d", descriptor, method, t.apiLevel)}
 	}
 }
 

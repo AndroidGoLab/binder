@@ -53,16 +53,21 @@ func runRemoteMode(
 ) (_err error) {
 	ctx := cmd.Context()
 	logger.Tracef(ctx, "runRemoteMode")
-	defer func() { logger.Tracef(ctx, "/runRemoteMode: %v", _err) }()
+	defer
+	// Trace the completed mode and any accumulated shutdown error.
+	//
+	// Example: correlate the remote mode entry with its exit trace.
+	func() { logger.Tracef(ctx, "/runRemoteMode: %v", _err) }()
 
 	connection, err := connectRemote(ctx, cmd)
 	if err != nil {
 		return err
 	}
+	defer
 	// Preserve the server error when closing its connection or managed session.
 	//
 	// Example: report both a stdio failure and a failed shutdown.
-	defer func() { _err = errors.Join(_err, connection.Close(ctx)) }()
+	func() { _err = errors.Join(_err, connection.Close(ctx)) }()
 
 	sm := newRemoteServiceManager(connection.transport)
 

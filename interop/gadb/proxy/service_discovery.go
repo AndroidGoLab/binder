@@ -12,9 +12,20 @@ import (
 )
 
 const (
-	serviceQueryMarker  uint32 = 0xfffffffb
-	maxServiceNameBytes        = 1024
-	maxServiceCount            = 10000
+	// serviceQueryMarker distinguishes target service discovery from raw transactions.
+	//
+	// Example: request the target's service list.
+	serviceQueryMarker uint32 = 0xfffffffb
+
+	// maxServiceNameBytes caps a serialized service name.
+	//
+	// Example: reject a response containing an oversized name.
+	maxServiceNameBytes = 1024
+
+	// maxServiceCount caps the number of names in one service query response.
+	//
+	// Example: validate a list count before allocation.
+	maxServiceCount = 10000
 )
 
 // ListServices asks the daemon to enumerate services using the target kernel protocol.

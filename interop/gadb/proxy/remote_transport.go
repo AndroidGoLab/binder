@@ -81,7 +81,20 @@ func (rt *RemoteTransport) Transact(
 
 	var rawData []byte
 	if data != nil {
-		rawData = data.Data()
+		request := data
+		if rt.capabilities.APILevel == binder.APILevelAndroid10 {
+			request = data.Android10Request()
+			if request != data {
+				defer
+				// Recycle only the token adapter's private request.
+				//
+				// Example: leave caller-owned bytes and leases untouched.
+				func() {
+					binder.ReportParcelRecycleError(ctx, &_err, "RemoteTransport.Transact", "adapted request", request.Recycle())
+				}()
+			}
+		}
+		rawData = request.Data()
 	}
 	if err := validateRequestSize(descriptor, rawData); err != nil {
 		return nil, err
