@@ -384,7 +384,7 @@ func (t *Transport) ResolveCode(
 	if unknown {
 		return 0, fmt.Errorf("versionaware: %s in version %s: %w", descriptor, t.version, binder.ErrUnknownDescriptor)
 	}
-	return 0, fmt.Errorf("versionaware: method %s.%s not found in version %s", descriptor, method, t.version)
+	return 0, fmt.Errorf("versionaware: method %s.%s not found in version %s: %w", descriptor, method, t.version, binder.ErrUnknownMethod)
 }
 
 // ResolveMethodSignature returns the parameter type descriptor list

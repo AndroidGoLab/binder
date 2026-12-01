@@ -12,6 +12,11 @@ import (
 // ResolveCodeOrCompiled) may then use compiled codes.
 var ErrUnknownDescriptor = errors.New("binder: no device transaction table for interface descriptor")
 
+// ErrUnknownMethod reports a method missing from a known interface descriptor.
+//
+// Example: a stable interface may not fall back to a compiled code for a missing method.
+var ErrUnknownMethod = errors.New("binder: no device transaction code for method")
+
 // ResolveCodeOrCompiled resolves a method's transaction code through the
 // remote's transport and uses compiled only when the transport reports
 // ErrUnknownDescriptor. Generated proxies call it only for VintfStability

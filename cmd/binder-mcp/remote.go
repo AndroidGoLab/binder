@@ -19,7 +19,6 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/binder"
-	"github.com/AndroidGoLab/binder/binder/versionaware"
 	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
@@ -68,7 +67,6 @@ func runRemoteMode(
 		logger.Debugf(ctx, "auto-discovered device serial: %s", serial)
 	}
 
-
 	// Create the proxy session: cross-compile daemon, push, start, forward, connect.
 	logger.Debugf(ctx, "creating proxy session to device %s", serial)
 	session, err := proxy.NewSession(ctx, serial)
@@ -82,18 +80,7 @@ func runRemoteMode(
 		}
 	}()
 
-	rt := session.Transport()
-	apiLevel := rt.ProtocolCapabilities().APILevel
-
-	// Resolve the version table by probing the device through the daemon.
-	// Multiple revisions may exist per API level with different transaction
-	// codes; probing determines which revision matches the device.
-	table, err := probeRemoteVersionTable(ctx, rt, apiLevel)
-	if err != nil {
-		return err
-	}
-
-	sm := newRemoteServiceManager(rt, table)
+	sm := newRemoteServiceManager(session.Transport())
 
 	tools := &ToolSet{sm: sm}
 
@@ -134,98 +121,6 @@ func discoverDeviceSerial() (string, error) {
 	return devices[0].Serial(), nil
 }
 
-
-// probeRemoteVersionTable determines the correct version table for the
-// device by trying each candidate revision's listServices transaction code
-// through the remote transport. The first revision that produces a valid
-// reply (status OK + parseable count) wins.
-func probeRemoteVersionTable(
-	ctx context.Context,
-	rt *proxy.RemoteTransport,
-	apiLevel int,
-) (versionaware.VersionTable, error) {
-	if apiLevel <= 0 {
-		return nil, fmt.Errorf("remote target API level is unknown")
-	}
-	// Deduplicate listServices codes across revisions: if two revisions
-	// share the same code, probing once suffices.
-	type candidate struct {
-		revision versionaware.Revision
-		compiled versionaware.CompiledTable
-		code     binder.TransactionCode
-	}
-
-	var candidates []candidate
-	seenCodes := map[binder.TransactionCode]bool{}
-
-	for _, rev := range versionaware.Revisions[apiLevel] {
-		compiled, ok := versionaware.Tables[rev]
-		if !ok {
-			continue
-		}
-		code := compiled.Resolve(serviceManagerDescriptor, "listServices")
-		if code == 0 || seenCodes[code] {
-			continue
-		}
-		seenCodes[code] = true
-		candidates = append(candidates, candidate{rev, compiled, code})
-	}
-
-	for _, c := range candidates {
-		if probeListServices(ctx, rt, c.code) {
-			logger.Debugf(ctx, "matched revision %s (listServices code %d)", c.revision, c.code)
-			return c.compiled.ToVersionTable(), nil
-		}
-		logger.Debugf(ctx, "revision %s (listServices code %d) did not match", c.revision, c.code)
-	}
-
-	return nil, fmt.Errorf(
-		"no compiled version table matched device at API level %d (supported: %v)",
-		apiLevel, supportedLevels(),
-	)
-}
-
-// probeListServices sends a listServices transaction with the given code
-// and returns true if the reply contains a valid status and service count.
-func probeListServices(
-	ctx context.Context,
-	rt *proxy.RemoteTransport,
-	code binder.TransactionCode,
-) bool {
-	data := parcel.New()
-	defer recycleToolParcel(ctx, data, "probing listServices", "request", nil)
-	data.WriteInterfaceToken(serviceManagerDescriptor)
-	data.WriteInt32(dumpFlagPriorityAll)
-
-	reply, err := rt.Transact(ctx, serviceManagerDescriptor, uint32(code), 0, data)
-	if reply != nil && reply != data {
-		defer recycleToolParcel(ctx, reply, "probing listServices", "reply", nil)
-	}
-	if err != nil || reply == nil || reply == data {
-		return false
-	}
-
-	if err := binder.ReadStatus(reply); err != nil {
-		return false
-	}
-
-	count, err := reply.ReadInt32()
-	if err != nil {
-		return false
-	}
-
-	return count > 0
-}
-
-// supportedLevels returns the API levels that have compiled version tables.
-func supportedLevels() []int {
-	levels := make([]int, 0, len(versionaware.Revisions))
-	for level := range versionaware.Revisions {
-		levels = append(levels, level)
-	}
-	return levels
-}
-
 const (
 	serviceManagerDescriptor = "android.os.IServiceManager"
 
@@ -245,8 +140,7 @@ const (
 // well-known map or INTERFACE_TRANSACTION probing). This keeps
 // operations like list_services fast.
 type remoteServiceManager struct {
-	rt    *proxy.RemoteTransport
-	table versionaware.VersionTable
+	rt *proxy.RemoteTransport
 
 	// descriptorCache maps service name → AIDL descriptor. Populated
 	// lazily and shared across all remoteIBinder instances.
@@ -256,11 +150,9 @@ type remoteServiceManager struct {
 
 func newRemoteServiceManager(
 	rt *proxy.RemoteTransport,
-	table versionaware.VersionTable,
 ) *remoteServiceManager {
 	return &remoteServiceManager{
 		rt:              rt,
-		table:           table,
 		descriptorCache: make(map[servicemanager.ServiceName]string),
 	}
 }
@@ -271,9 +163,9 @@ func (rsm *remoteServiceManager) ListServices(
 	logger.Tracef(ctx, "remoteServiceManager.ListServices")
 	defer func() { logger.Tracef(ctx, "/remoteServiceManager.ListServices: %v", _err) }()
 
-	code := rsm.table.Resolve(serviceManagerDescriptor, "listServices")
-	if code == 0 {
-		return nil, fmt.Errorf("cannot resolve listServices transaction code")
+	method, err := rsm.rt.ResolveMethod(ctx, serviceManagerDescriptor, "listServices")
+	if err != nil {
+		return nil, fmt.Errorf("resolve listServices: %w", err)
 	}
 
 	data := parcel.New()
@@ -281,7 +173,7 @@ func (rsm *remoteServiceManager) ListServices(
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteInt32(dumpFlagPriorityAll)
 
-	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(code), 0, data)
+	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(method.Code), 0, data)
 	switch {
 	case reply != nil && reply != data:
 		defer recycleToolParcel(ctx, reply, "listServices", "reply", &_err)
@@ -350,9 +242,9 @@ func (rsm *remoteServiceManager) isServiceRegistered(
 	ctx context.Context,
 	name servicemanager.ServiceName,
 ) (_ bool, _err error) {
-	code := rsm.table.Resolve(serviceManagerDescriptor, "checkService")
-	if code == 0 {
-		return false, fmt.Errorf("cannot resolve checkService transaction code")
+	method, err := rsm.rt.ResolveMethod(ctx, serviceManagerDescriptor, "checkService")
+	if err != nil {
+		return false, fmt.Errorf("resolve checkService: %w", err)
 	}
 
 	data := parcel.New()
@@ -360,7 +252,7 @@ func (rsm *remoteServiceManager) isServiceRegistered(
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
 
-	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(code), 0, data)
+	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(method.Code), 0, data)
 	switch {
 	case reply != nil && reply != data:
 		defer recycleToolParcel(ctx, reply, "checkService", "reply", &_err)
@@ -592,21 +484,16 @@ func (b *remoteIBinder) Transact(
 	return b.rsm.rt.Transact(ctx, b.descriptor, uint32(code), uint32(flags), data)
 }
 
-// TODO: never returns binder.ErrUnknownDescriptor, so VintfStability
-// proxies over the remote transport never fall back to compiled codes.
+// ResolveCode returns the daemon's target-side code for the method.
+//
+// Example: identify a missing target descriptor so stable AIDL can use its compiled code.
 func (b *remoteIBinder) ResolveCode(
-	_ context.Context,
+	ctx context.Context,
 	descriptor string,
 	method string,
 ) (binder.TransactionCode, error) {
-	code := b.rsm.table.Resolve(descriptor, method)
-	if code == 0 {
-		return 0, fmt.Errorf(
-			"remote: method %s.%s not found in version table",
-			descriptor, method,
-		)
-	}
-	return code, nil
+	metadata, err := b.rsm.rt.ResolveMethod(ctx, descriptor, method)
+	return metadata.Code, err
 }
 
 func (b *remoteIBinder) Handle() uint32 {

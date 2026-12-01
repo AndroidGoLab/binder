@@ -23,10 +23,9 @@ const (
 	maxMessageLen = 16 * 1024 * 1024 // 16 MiB
 	// capabilitiesMarker cannot be a legal legacy request length.
 	capabilitiesMarker uint32 = 0xffffffff
-	// capabilitiesVersion identifies the negotiation format: version 2
-	// daemons also answer wire feature queries (wire_features.go), so a
-	// version 1 daemon is rejected rather than leaving every feature unknown.
-	capabilitiesVersion uint32 = 2
+	// capabilitiesVersion separately negotiates device method metadata.
+	// Older daemons cannot resolve methods by name for the host.
+	capabilitiesVersion uint32 = 3
 	// capabilitiesRequestLen is the exact control request body size.
 	capabilitiesRequestLen = 8
 	// capabilitiesResponseLen is the exact control response payload size.

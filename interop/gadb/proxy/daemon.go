@@ -188,6 +188,8 @@ func (d *Daemon) serveConnection(
 			return
 		case wireFeatureQueryMarker:
 			err = d.answerWireFeatureQuery(conn, first)
+		case methodQueryMarker:
+			err = d.answerMethodQuery(ctx, conn, first)
 		default:
 			err = d.answerTransaction(ctx, conn, length)
 		}
@@ -238,6 +240,37 @@ func (d *Daemon) answerWireFeatureQuery(
 		return fmt.Errorf("writing wire feature answer: %w", err)
 	}
 	return nil
+}
+
+// answerMethodQuery resolves method metadata without issuing a Binder transaction.
+//
+// Example: look up a method on the daemon rather than the host's bundled tables.
+func (d *Daemon) answerMethodQuery(
+	ctx context.Context,
+	conn net.Conn,
+	first bool,
+) error {
+	if first {
+		return fmt.Errorf("method query before capability negotiation")
+	}
+	name, err := readMethodQuery(conn)
+	if err != nil {
+		return fmt.Errorf("reading method query: %w", err)
+	}
+	code, err := d.transport.ResolveCode(ctx, name.Descriptor, name.Method)
+	var answer methodAnswer
+	switch {
+	case err == nil:
+		answer.Metadata = MethodMetadata{Code: code, Signature: d.transport.ResolveMethodSignature(ctx, name.Descriptor, name.Method)}
+	case errors.Is(err, binder.ErrUnknownDescriptor):
+		answer.Resolution = methodUnknownDescriptor
+	case errors.Is(err, binder.ErrUnknownMethod):
+		answer.Resolution = methodUnknown
+	default:
+		answer.Resolution = methodRejected
+		answer.Detail = err.Error()
+	}
+	return writeMethodAnswer(conn, answer)
 }
 
 // answerTransaction reads one transaction request of the given length,
