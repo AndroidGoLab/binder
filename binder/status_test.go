@@ -87,13 +87,7 @@ func TestWriteStatusGenericError_ReadStatus(t *testing.T) {
 }
 
 func TestReadStatus_TruncatedTraceString(t *testing.T) {
-	// Build a parcel where the trace header claims a size that extends
-	// past the end of the parcel. The self-describing header format uses
-	// int32(headerSize) where headerSize includes the int32 itself, so
-	// we skip headerSize-4 bytes after reading it. A large traceSize
-	// pushes the read position past the parcel end, causing the
-	// subsequent ServiceSpecificCode read to fail rather than reading
-	// garbage.
+	// The inclusive trace extent describes bytes that are absent.
 	p := parcel.New()
 	p.WriteInt32(int32(aidlerrors.ExceptionServiceSpecific)) // exception code
 	p.WriteString16("service error")                         // message
@@ -103,8 +97,7 @@ func TestReadStatus_TruncatedTraceString(t *testing.T) {
 	p.SetPosition(0)
 
 	err := ReadStatus(p)
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "reading service-specific error code")
+	require.ErrorContains(t, err, "invalid status trace size")
 
 	// Must NOT be a StatusError with garbage ServiceSpecificCode.
 	var statusErr *aidlerrors.StatusError
