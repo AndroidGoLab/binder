@@ -336,7 +336,7 @@ func TestRawCaptureByIDPreservesFlatRequestAndCallback(t *testing.T) {
 	tr := &captureSyncTransport{receivers: make(chan binder.TransactionReceiver, 1), sent: make(chan struct{}, 1)}
 	tr.inspect = func(code binder.TransactionCode, flags binder.TransactionFlags, p *parcel.Parcel) {
 		require.Equal(t, binder.SurfaceComposerCaptureAndroid14R35.CaptureDisplayByIDCode(), code)
-		require.Equal(t, binder.FlagOneway, flags)
+		require.Equal(t, binder.FlagOneway|binder.FlagAcceptFDs, flags)
 		p.SetPosition(0)
 		token, err := p.ReadInterfaceToken()
 		require.NoError(t, err)
