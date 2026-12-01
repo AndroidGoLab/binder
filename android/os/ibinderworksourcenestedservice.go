@@ -55,12 +55,22 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
 	if _paramMap == nil {
 		_data.WriteInt32(uidToBlame)
@@ -128,12 +138,22 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
 	if _paramMap == nil {
 	} else {

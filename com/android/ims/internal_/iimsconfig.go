@@ -77,12 +77,22 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	if _paramMap == nil {
 		_data.WriteInt32(item)
@@ -138,12 +148,22 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedStringValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedStringValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetProvisionedStringValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	if _paramMap == nil {
 		_data.WriteInt32(item)
@@ -200,12 +220,22 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	if _paramMap == nil {
 		_data.WriteInt32(item)
@@ -265,12 +295,22 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedStringValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedStringValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigSetProvisionedStringValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	if _paramMap == nil {
 		_data.WriteInt32(item)
@@ -331,6 +371,11 @@ func (p *ImsConfigProxy) GetFeatureValue(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Lcom/android/ims/ImsConfigListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetFeatureValue, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetFeatureValue, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -395,6 +440,11 @@ func (p *ImsConfigProxy) SetFeatureValue(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetFeatureValue, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetFeatureValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -456,12 +506,22 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetVolteProvisioned, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetVolteProvisioned, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsConfig+"."+MethodIImsConfigGetVolteProvisioned, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	if _paramMap == nil {
 	} else {
@@ -514,6 +574,11 @@ func (p *ImsConfigProxy) GetVideoQuality(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/ImsConfigListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetVideoQuality, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigGetVideoQuality, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -569,6 +634,11 @@ func (p *ImsConfigProxy) SetVideoQuality(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/ImsConfigListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetVideoQuality, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsConfig+"."+MethodIImsConfigSetVideoQuality, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

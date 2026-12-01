@@ -54,12 +54,22 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINested)
 	if _paramMap == nil {
 	} else {
@@ -106,12 +116,22 @@ func (p *NestedProxy) ProtectedByReadSyncSettings(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINested)
 	if _paramMap == nil {
 	} else {

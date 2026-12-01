@@ -64,6 +64,11 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureCreated, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,12 +127,22 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsFeatureRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsServiceFeatureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -168,12 +183,22 @@ func (p *ImsServiceFeatureCallbackProxy) ImsStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackImsStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsServiceFeatureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(status)
@@ -216,12 +241,22 @@ func (p *ImsServiceFeatureCallbackProxy) UpdateCapabilities(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackUpdateCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackUpdateCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceFeatureCallback+"."+MethodIImsServiceFeatureCallbackUpdateCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsServiceFeatureCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(capabilities)

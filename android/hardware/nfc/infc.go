@@ -80,6 +80,11 @@ func (p *NfcProxy) Open(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcOpen, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcOpen, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,12 +157,22 @@ func (p *NfcProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -207,12 +222,22 @@ func (p *NfcProxy) CoreInitialized(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcCoreInitialized, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcCoreInitialized, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcCoreInitialized, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 	} else {
@@ -259,12 +284,22 @@ func (p *NfcProxy) FactoryReset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcFactoryReset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcFactoryReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcFactoryReset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 	} else {
@@ -311,12 +346,22 @@ func (p *NfcProxy) GetConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcGetConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcGetConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcGetConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 	} else {
@@ -373,12 +418,22 @@ func (p *NfcProxy) PowerCycle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcPowerCycle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcPowerCycle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcPowerCycle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 	} else {
@@ -425,12 +480,22 @@ func (p *NfcProxy) PreDiscover(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcPreDiscover, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcPreDiscover, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcPreDiscover, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 	} else {
@@ -478,12 +543,22 @@ func (p *NfcProxy) Write(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 		if data == nil {
@@ -547,12 +622,22 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -602,12 +687,22 @@ func (p *NfcProxy) IsVerboseLoggingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfc)
 	if _paramMap == nil {
 	} else {

@@ -59,12 +59,22 @@ func (p *GroupCallCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -108,12 +118,22 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -156,12 +176,22 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(signalStrength)

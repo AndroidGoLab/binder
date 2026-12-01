@@ -83,6 +83,11 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -149,6 +154,11 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -206,6 +216,11 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IRemoteCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -266,6 +281,11 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/translation/TranslationContext;", "I", "Lcom/android/internal/os/IResultReceiver;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -342,6 +362,11 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/translation/TranslationSpec;", "Landroid/view/translation/TranslationSpec;", "Ljava/util/List;", "Landroid/os/IBinder;", "I", "Landroid/view/translation/UiTranslationSpec;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -457,6 +482,11 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -515,6 +545,11 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -572,6 +607,11 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/os/IResultReceiver;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -632,6 +672,11 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

@@ -69,12 +69,22 @@ func (p *PlayerProxy) Start(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 	} else {
@@ -110,12 +120,22 @@ func (p *PlayerProxy) Pause(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerPause, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerPause, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerPause, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 	} else {
@@ -151,12 +171,22 @@ func (p *PlayerProxy) Stop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 	} else {
@@ -193,12 +223,22 @@ func (p *PlayerProxy) SetVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 		_data.WriteFloat32(vol)
@@ -238,12 +278,22 @@ func (p *PlayerProxy) SetPan(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetPan, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetPan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetPan, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 		_data.WriteFloat32(pan)
@@ -283,12 +333,22 @@ func (p *PlayerProxy) SetStartDelayMs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 		_data.WriteInt32(delayMs)
@@ -329,12 +389,22 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

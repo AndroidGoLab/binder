@@ -92,6 +92,11 @@ func (p *BluetoothScanProxy) RegisterScanner(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanRegisterScanner, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanRegisterScanner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -184,6 +189,11 @@ func (p *BluetoothScanProxy) UnregisterScanner(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanUnregisterScanner, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanUnregisterScanner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -264,6 +274,11 @@ func (p *BluetoothScanProxy) StartScan(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/ScanSettings;", "Ljava/util/List;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanStartScan, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanStartScan, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -373,6 +388,11 @@ func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "Landroid/bluetooth/le/ScanSettings;", "Ljava/util/List;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanRegisterPiAndStartScan, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanRegisterPiAndStartScan, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -487,6 +507,11 @@ func (p *BluetoothScanProxy) StopScan(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanStopScan, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanStopScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -565,6 +590,11 @@ func (p *BluetoothScanProxy) StopScanForIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanStopScanForIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanStopScanForIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -651,6 +681,11 @@ func (p *BluetoothScanProxy) FlushPendingBatchResults(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanFlushPendingBatchResults, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanFlushPendingBatchResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -732,6 +767,11 @@ func (p *BluetoothScanProxy) RegisterSync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/le/ScanResult;", "I", "I", "Landroid/bluetooth/le/IPeriodicAdvertisingCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanRegisterSync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanRegisterSync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -831,6 +871,11 @@ func (p *BluetoothScanProxy) UnregisterSync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanUnregisterSync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanUnregisterSync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -915,6 +960,11 @@ func (p *BluetoothScanProxy) TransferSync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanTransferSync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanTransferSync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1009,6 +1059,11 @@ func (p *BluetoothScanProxy) TransferSetInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "I", "Landroid/bluetooth/le/IPeriodicAdvertisingCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanTransferSetInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanTransferSetInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1106,6 +1161,11 @@ func (p *BluetoothScanProxy) NumHwTrackFiltersAvailable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanNumHwTrackFiltersAvailable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothScan+"."+MethodIBluetoothScanNumHwTrackFiltersAvailable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

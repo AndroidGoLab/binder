@@ -67,6 +67,11 @@ func (p *SoundTriggerCallbackProxy) OnRecognition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnRecognition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnRecognition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,6 +136,11 @@ func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnPhraseRecognition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnPhraseRecognition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -191,12 +201,22 @@ func (p *SoundTriggerCallbackProxy) OnResourcesAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnResourcesAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnResourcesAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnResourcesAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 	if _paramMap == nil {
 	} else {
@@ -233,12 +253,22 @@ func (p *SoundTriggerCallbackProxy) OnModelUnloaded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnModelUnloaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnModelUnloaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnModelUnloaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
@@ -277,12 +307,22 @@ func (p *SoundTriggerCallbackProxy) OnModuleDied(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnModuleDied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnModuleDied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerCallback+"."+MethodISoundTriggerCallbackOnModuleDied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 	if _paramMap == nil {
 	} else {

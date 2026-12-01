@@ -72,6 +72,11 @@ func (p *GnssBatchingProxy) Init(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -143,12 +148,22 @@ func (p *GnssBatchingProxy) GetBatchSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	if _paramMap == nil {
 	} else {
@@ -201,12 +216,22 @@ func (p *GnssBatchingProxy) Start(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -262,12 +287,22 @@ func (p *GnssBatchingProxy) Flush(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	if _paramMap == nil {
 	} else {
@@ -314,12 +349,22 @@ func (p *GnssBatchingProxy) Stop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	if _paramMap == nil {
 	} else {
@@ -366,12 +411,22 @@ func (p *GnssBatchingProxy) Cleanup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 	if _paramMap == nil {
 	} else {

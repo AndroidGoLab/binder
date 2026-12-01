@@ -68,12 +68,22 @@ func (p *CameraDeviceCallbackProxy) OnCaptureStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnCaptureStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnCaptureStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnCaptureStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -123,12 +133,22 @@ func (p *CameraDeviceCallbackProxy) OnDeviceError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(errorCode))
@@ -176,12 +196,22 @@ func (p *CameraDeviceCallbackProxy) OnDeviceIdle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnDeviceIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 	} else {
@@ -218,12 +248,22 @@ func (p *CameraDeviceCallbackProxy) OnPrepared(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnPrepared, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnPrepared, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnPrepared, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(streamId)
@@ -264,12 +304,22 @@ func (p *CameraDeviceCallbackProxy) OnRepeatingRequestError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnRepeatingRequestError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnRepeatingRequestError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnRepeatingRequestError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(lastFrameNumber)
@@ -314,12 +364,22 @@ func (p *CameraDeviceCallbackProxy) OnResultReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnResultReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnResultReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackOnResultReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

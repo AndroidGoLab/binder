@@ -81,6 +81,11 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -154,6 +159,11 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -225,12 +235,22 @@ func (p *GeofenceHardwareProxy) GetMonitoringTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetMonitoringTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetMonitoringTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetMonitoringTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	if _paramMap == nil {
 	} else {
@@ -296,12 +316,22 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(monitoringType)
@@ -359,6 +389,11 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/GeofenceHardwareRequestParcelable;", "Landroid/hardware/location/IGeofenceHardwareCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -450,12 +485,22 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -515,12 +560,22 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -581,12 +636,22 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -649,6 +714,11 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IGeofenceHardwareMonitorCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -731,6 +801,11 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IGeofenceHardwareMonitorCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -70,12 +70,22 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -141,12 +151,22 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 	if _paramMap == nil {
 	} else {
@@ -216,6 +236,11 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -304,12 +329,22 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 	if _paramMap == nil {
 	} else {
@@ -366,12 +401,22 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 	if _paramMap == nil {
 	} else {
@@ -429,6 +474,11 @@ func (p *SearchManagerProxy) LaunchAssist(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

@@ -59,7 +59,7 @@ func NewDaemon(
 		}
 	}()
 
-	transport, err := versionaware.NewTransport(ctx, driver, 0)
+	transport, err := versionaware.NewTransport(ctx, driver, 0, versionaware.OptionAndroidMethodSources())
 	if err != nil {
 		return nil, fmt.Errorf("creating version-aware transport: %w", err)
 	}

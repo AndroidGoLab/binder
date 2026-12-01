@@ -61,12 +61,22 @@ func (p *AccessibilityManagerClientProxy) SetState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(stateFlags)
@@ -106,12 +116,22 @@ func (p *AccessibilityManagerClientProxy) NotifyServicesStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientNotifyServicesStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientNotifyServicesStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientNotifyServicesStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt64(updatedUiTimeout)
@@ -151,12 +171,22 @@ func (p *AccessibilityManagerClientProxy) SetRelevantEventTypes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetRelevantEventTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetRelevantEventTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetRelevantEventTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(eventTypes)
@@ -197,12 +227,22 @@ func (p *AccessibilityManagerClientProxy) SetFocusAppearance(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetFocusAppearance, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetFocusAppearance, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManagerClient+"."+MethodIAccessibilityManagerClientSetFocusAppearance, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(strokeWidth)

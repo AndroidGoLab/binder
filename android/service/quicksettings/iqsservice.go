@@ -85,6 +85,11 @@ func (p *QSServiceProxy) GetTile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceGetTile, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceGetTile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,6 +174,11 @@ func (p *QSServiceProxy) UpdateQsTile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -252,6 +262,11 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/graphics/drawable/Icon;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -338,6 +353,11 @@ func (p *QSServiceProxy) OnShowDialog(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -410,6 +430,11 @@ func (p *QSServiceProxy) OnStartActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -484,6 +509,11 @@ func (p *QSServiceProxy) StartActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceStartActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceStartActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -565,12 +595,22 @@ func (p *QSServiceProxy) IsLocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceIsLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceIsLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	if _paramMap == nil {
 	} else {
@@ -622,12 +662,22 @@ func (p *QSServiceProxy) IsSecure(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceIsSecure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceIsSecure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceIsSecure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	if _paramMap == nil {
 	} else {
@@ -680,6 +730,11 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -754,6 +809,11 @@ func (p *QSServiceProxy) OnDialogHidden(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -826,6 +886,11 @@ func (p *QSServiceProxy) OnStartSuccessful(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

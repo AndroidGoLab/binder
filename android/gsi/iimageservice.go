@@ -103,6 +103,11 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -184,12 +189,22 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -241,12 +256,22 @@ func (p *ImageServiceProxy) MapImageDevice(
 	if _err != nil {
 		return _outMapping, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outMapping, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -331,12 +356,22 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -387,12 +422,22 @@ func (p *ImageServiceProxy) BackingImageExists(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -448,12 +493,22 @@ func (p *ImageServiceProxy) IsImageMapped(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -509,12 +564,22 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -600,12 +665,22 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 	} else {
@@ -672,12 +747,22 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -730,12 +815,22 @@ func (p *ImageServiceProxy) RemoveAllImages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 	} else {
@@ -783,12 +878,22 @@ func (p *ImageServiceProxy) DisableImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceDisableImage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceDisableImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceDisableImage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -838,12 +943,22 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 	} else {
@@ -891,12 +1006,22 @@ func (p *ImageServiceProxy) IsImageDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -952,12 +1077,22 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageService)
 	if _paramMap == nil {
 		_data.WriteString16(name)

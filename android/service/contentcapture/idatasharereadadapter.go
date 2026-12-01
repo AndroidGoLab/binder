@@ -58,12 +58,22 @@ func (p *DataShareReadAdapterProxy) Start(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
@@ -103,12 +113,22 @@ func (p *DataShareReadAdapterProxy) Error(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -147,12 +167,22 @@ func (p *DataShareReadAdapterProxy) Finish(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 	if _paramMap == nil {
 	} else {

@@ -63,12 +63,22 @@ func (p *LightsManagerProxy) GetLights(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerGetLights, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 	if _paramMap == nil {
 	} else {
@@ -139,12 +149,22 @@ func (p *LightsManagerProxy) GetLightState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerGetLightState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 	if _paramMap == nil {
 		_data.WriteInt32(lightId)
@@ -206,6 +226,11 @@ func (p *LightsManagerProxy) OpenSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerOpenSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerOpenSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -283,6 +308,11 @@ func (p *LightsManagerProxy) CloseSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerCloseSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerCloseSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -357,6 +387,11 @@ func (p *LightsManagerProxy) SetLightStates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I", "[Landroid/hardware/lights/LightState;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

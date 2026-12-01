@@ -59,12 +59,22 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputSensorEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -132,12 +142,22 @@ func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSensorEventListener+"."+MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputSensorEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)

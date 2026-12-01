@@ -74,12 +74,22 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOpenFileDescriptor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteString16(fileUri)
@@ -138,12 +148,22 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -183,12 +203,22 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingPaused(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingPaused, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingPaused, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingPaused, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -228,12 +258,22 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingResumed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingResumed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingResumed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingResumed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -274,12 +314,22 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -329,12 +379,22 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnTranscodingFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -379,12 +439,22 @@ func (p *TranscodingClientCallbackProxy) OnAwaitNumberOfSessionsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -431,12 +501,22 @@ func (p *TranscodingClientCallbackProxy) OnProgressUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnProgressUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnProgressUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranscodingClientCallback+"."+MethodITranscodingClientCallbackOnProgressUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranscodingClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)

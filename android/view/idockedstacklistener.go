@@ -64,12 +64,22 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	if _paramMap == nil {
 		_data.WriteBool(visible)
@@ -109,12 +119,22 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	if _paramMap == nil {
 		_data.WriteBool(exists)
@@ -156,12 +176,22 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	if _paramMap == nil {
 		_data.WriteBool(minimized)
@@ -208,12 +238,22 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	if _paramMap == nil {
 		_data.WriteBool(adjustedForIme)
@@ -256,12 +296,22 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
 	if _paramMap == nil {
 		_data.WriteInt32(newDockSide)

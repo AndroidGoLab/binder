@@ -69,6 +69,11 @@ func (p *MediaTranscodingServiceProxy) RegisterClient(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaTranscodingService+"."+MethodIMediaTranscodingServiceRegisterClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaTranscodingService+"."+MethodIMediaTranscodingServiceRegisterClient, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -155,12 +160,22 @@ func (p *MediaTranscodingServiceProxy) GetNumOfClients(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaTranscodingService+"."+MethodIMediaTranscodingServiceGetNumOfClients, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaTranscodingService+"."+MethodIMediaTranscodingServiceGetNumOfClients, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaTranscodingService+"."+MethodIMediaTranscodingServiceGetNumOfClients, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaTranscodingService)
 	if _paramMap == nil {
 	} else {

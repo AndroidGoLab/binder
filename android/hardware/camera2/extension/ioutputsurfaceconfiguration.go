@@ -60,12 +60,22 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 	if _paramMap == nil {
 	} else {
@@ -122,12 +132,22 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 	if _paramMap == nil {
 	} else {
@@ -184,12 +204,22 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 	if _paramMap == nil {
 	} else {
@@ -246,12 +276,22 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 	if _paramMap == nil {
 	} else {

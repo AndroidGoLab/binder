@@ -77,12 +77,22 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {
@@ -147,12 +157,22 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {
@@ -220,12 +240,22 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {
@@ -294,12 +324,22 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 		_data.WriteString16(permissionName)
@@ -368,12 +408,22 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -446,12 +496,22 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {
@@ -521,12 +581,22 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {
@@ -591,12 +661,22 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {
@@ -666,12 +746,22 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 	if _paramMap == nil {
 	} else {

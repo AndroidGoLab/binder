@@ -90,12 +90,22 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetAvailableInterfaces, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 	} else {
@@ -161,12 +171,22 @@ func (p *EthernetManagerProxy) GetConfiguration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -231,12 +251,22 @@ func (p *EthernetManagerProxy) SetConfiguration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -290,12 +320,22 @@ func (p *EthernetManagerProxy) IsAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerIsAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -351,6 +391,11 @@ func (p *EthernetManagerProxy) AddListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IEthernetServiceListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerAddListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -425,6 +470,11 @@ func (p *EthernetManagerProxy) RemoveListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerRemoveListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -497,12 +547,22 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetIncludeTestInterfaces, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 		_data.WriteBool(include)
@@ -553,6 +613,11 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/ITetheredInterfaceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerRequestTetheredInterface, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -626,6 +691,11 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/ITetheredInterfaceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerReleaseTetheredInterface, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -704,6 +774,11 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/EthernetNetworkUpdateRequest;", "Landroid/net/INetworkInterfaceOutcomeReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerUpdateConfiguration, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -785,6 +860,11 @@ func (p *EthernetManagerProxy) EnableInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerEnableInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -862,6 +942,11 @@ func (p *EthernetManagerProxy) DisableInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerDisableInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -937,12 +1022,22 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerSetEthernetEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -992,12 +1087,22 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEthernetManager+"."+MethodIEthernetManagerGetInterfaceList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 	if _paramMap == nil {
 	} else {

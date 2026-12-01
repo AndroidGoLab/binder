@@ -71,6 +71,11 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -171,6 +176,11 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Landroid/bluetooth/le/DistanceMeasurementParams;", "Landroid/bluetooth/le/IDistanceMeasurementCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -275,6 +285,11 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -377,6 +392,11 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -466,6 +486,11 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -545,6 +570,11 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

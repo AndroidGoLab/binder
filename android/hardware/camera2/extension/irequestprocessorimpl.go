@@ -69,6 +69,11 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetImageProcessor, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetImageProcessor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,6 +156,11 @@ func (p *RequestProcessorImplProxy) Submit(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Request;", "Landroid/hardware/camera2/extension/IRequestCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmit, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmit, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -239,6 +249,11 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/hardware/camera2/extension/IRequestCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmitBurst, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSubmitBurst, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -342,6 +357,11 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetRepeating, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplSetRepeating, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -427,12 +447,22 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplAbortCaptures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplAbortCaptures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplAbortCaptures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRequestProcessorImpl)
 	if _paramMap == nil {
 	} else {
@@ -479,12 +509,22 @@ func (p *RequestProcessorImplProxy) StopRepeating(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplStopRepeating, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplStopRepeating, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestProcessorImpl+"."+MethodIRequestProcessorImplStopRepeating, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRequestProcessorImpl)
 	if _paramMap == nil {
 	} else {

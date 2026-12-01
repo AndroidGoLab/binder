@@ -65,12 +65,22 @@ func (p *StreamingServiceCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -114,12 +124,22 @@ func (p *StreamingServiceCallbackProxy) OnStreamStateUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamStateUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamStateUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamStateUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -161,12 +181,22 @@ func (p *StreamingServiceCallbackProxy) OnMediaDescriptionUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	if _paramMap == nil {
 	} else {
@@ -203,12 +233,22 @@ func (p *StreamingServiceCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(signalStrength)
@@ -248,12 +288,22 @@ func (p *StreamingServiceCallbackProxy) OnStreamMethodUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamMethodUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamMethodUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamingServiceCallback+"."+MethodIStreamingServiceCallbackOnStreamMethodUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(methodType)

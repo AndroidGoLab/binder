@@ -59,12 +59,22 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackModelUnloaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(model)
@@ -116,12 +126,22 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackPhraseRecognitionCallback, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(model)
@@ -182,12 +202,22 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHwCallback+"."+MethodISoundTriggerHwCallbackRecognitionCallback, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(model)

@@ -2,6 +2,7 @@ package proxy
 
 import (
 	"bytes"
+	"encoding/binary"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -110,23 +111,20 @@ func TestProtocolResponseRoundtrip(t *testing.T) {
 
 func TestProtocolReadRequestTooLarge(t *testing.T) {
 	var buf bytes.Buffer
-	// Write a total_len that exceeds the maximum.
-	err := WriteRequest(&buf, "x", 1, 0, bytes.Repeat([]byte{0}, maxMessageLen+1))
-	require.NoError(t, err)
-
-	_, _, _, _, err = ReadRequest(&buf)
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "too large")
+	require.Error(t, WriteRequest(&buf, "x", 1, 0, make([]byte, maxMessageLen)))
+	require.Zero(t, buf.Len(), "rejected request emitted bytes")
+	buf.Write(binary.BigEndian.AppendUint32(nil, maxMessageLen+1))
+	_, _, _, _, err := ReadRequest(&buf)
+	require.ErrorContains(t, err, "too large")
 }
 
 func TestProtocolReadResponseTooLarge(t *testing.T) {
 	var buf bytes.Buffer
-	err := WriteResponse(&buf, 0, bytes.Repeat([]byte{0}, maxMessageLen+1))
-	require.NoError(t, err)
-
-	_, _, err = ReadResponse(&buf)
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "too large")
+	require.Error(t, WriteResponse(&buf, 0, make([]byte, maxMessageLen)))
+	require.Zero(t, buf.Len(), "rejected response emitted bytes")
+	buf.Write(binary.BigEndian.AppendUint32(nil, maxMessageLen+1))
+	_, _, err := ReadResponse(&buf)
+	require.ErrorContains(t, err, "too large")
 }
 
 func TestProtocolMultipleMessages(t *testing.T) {

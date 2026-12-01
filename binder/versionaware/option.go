@@ -52,3 +52,18 @@ func (optionSurfaceComposerAndroid14R35) apply(c *config) {
 //
 // Example: select it for a device verified against the r35 contract.
 func OptionSurfaceComposerAndroid14R35() Option { return optionSurfaceComposerAndroid14R35{} }
+
+// androidMethodSources requires Android framework and APEX method inventory.
+//
+// Example: a Linux-built daemon deployed to Android uses DEX metadata.
+type androidMethodSources struct{}
+
+// apply selects Android source inventory regardless of the executable ABI.
+//
+// Example: treat a missing target framework directory as an error.
+func (androidMethodSources) apply(c *config) { c.AndroidMethodSources = true }
+
+// OptionAndroidMethodSources selects Android method sources explicitly.
+//
+// Example: set this for a daemon whose deployment contract requires Android.
+func OptionAndroidMethodSources() Option { return androidMethodSources{} }

@@ -88,12 +88,22 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 		_data.WriteByteArray(data)
@@ -148,12 +158,22 @@ func (p *PersistentDataBlockServiceProxy) Read(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -205,12 +225,22 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -257,12 +287,22 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -314,12 +354,22 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -372,12 +422,22 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -427,12 +487,22 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -484,12 +554,22 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -541,12 +621,22 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -598,12 +688,22 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -655,12 +755,22 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 	} else {
@@ -713,12 +823,22 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 		_data.WriteByteArray(secret)
@@ -774,12 +894,22 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 	if _paramMap == nil {
 		_data.WriteByteArray(secret)

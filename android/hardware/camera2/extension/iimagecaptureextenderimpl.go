@@ -110,6 +110,11 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,6 +200,11 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -266,12 +276,22 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -328,12 +348,22 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -390,12 +420,22 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -452,12 +492,22 @@ func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -511,12 +561,22 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -582,12 +642,22 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -646,6 +716,11 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -719,12 +794,22 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -794,12 +879,22 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -851,12 +946,22 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -927,12 +1032,22 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1012,12 +1127,22 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1083,12 +1208,22 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -1145,12 +1280,22 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -1207,12 +1352,22 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -1264,12 +1419,22 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -1326,12 +1491,22 @@ func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	if _paramMap == nil {
 	} else {

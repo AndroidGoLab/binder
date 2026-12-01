@@ -69,12 +69,22 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConnectedStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	if _paramMap == nil {
 		_data.WriteBool(connected)
@@ -115,6 +125,11 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/autofill/FillRequest;", "Landroid/service/autofill/IFillCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -180,6 +195,11 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/autofill/FillRequest;", "Landroid/service/autofill/IFillCallback;", "Landroid/view/autofill/IAutoFillManagerClient;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillCredentialRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnFillCredentialRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -252,6 +272,11 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSaveRequest, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSaveRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -315,6 +340,11 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSavedPasswordCountRequest, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnSavedPasswordCountRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -369,6 +399,11 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/autofill/ConvertCredentialRequest;", "Landroid/service/autofill/IConvertCredentialCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConvertCredentialRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutoFillService+"."+MethodIAutoFillServiceOnConvertCredentialRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

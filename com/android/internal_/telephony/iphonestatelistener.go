@@ -175,12 +175,22 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -226,12 +236,22 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(asu)
@@ -271,12 +291,22 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteBool(mwi)
@@ -316,12 +346,22 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteBool(cfi)
@@ -361,12 +401,22 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -413,12 +463,22 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -461,12 +521,22 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -507,12 +577,22 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -555,12 +635,22 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(direction)
@@ -600,12 +690,22 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -651,12 +751,22 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		if cellInfo == nil {
@@ -716,12 +826,22 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -767,12 +887,22 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -818,12 +948,22 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -869,12 +1009,22 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -914,12 +1064,22 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(activationState)
@@ -959,12 +1119,22 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(activationState)
@@ -1004,12 +1174,22 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteByteArray(rawData)
@@ -1049,12 +1229,22 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteBool(active)
@@ -1094,12 +1284,22 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -1139,12 +1339,22 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1190,12 +1400,22 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1241,12 +1461,22 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1286,12 +1516,22 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -1331,12 +1571,22 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		if callStateList == nil {
@@ -1396,12 +1646,22 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		if emergencyNumberList == nil {
@@ -1458,12 +1718,22 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1513,12 +1783,22 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1568,12 +1848,22 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(disconnectCause)
@@ -1616,12 +1906,22 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1671,12 +1971,22 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1734,12 +2044,22 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1785,12 +2105,22 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		if configs == nil {
@@ -1851,12 +2181,22 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -1900,12 +2240,22 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -1948,12 +2298,22 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		if linkCapacityEstimateList == nil {
@@ -2013,12 +2373,22 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2064,12 +2434,22 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(type_)
@@ -2110,12 +2490,22 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(type_)
@@ -2158,12 +2548,22 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		if subIds == nil {
@@ -2217,12 +2617,22 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	if _paramMap == nil {
 		_data.WriteBool(active)

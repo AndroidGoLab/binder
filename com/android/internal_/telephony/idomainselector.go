@@ -56,12 +56,22 @@ func (p *DomainSelectorProxy) ReselectDomain(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -106,12 +116,22 @@ func (p *DomainSelectorProxy) FinishSelection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
 	if _paramMap == nil {
 	} else {

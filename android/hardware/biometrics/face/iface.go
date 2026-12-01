@@ -54,12 +54,22 @@ func (p *FaceProxy) GetSensorProps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFace+"."+MethodIFaceGetSensorProps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFace+"."+MethodIFaceGetSensorProps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFace+"."+MethodIFaceGetSensorProps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFace)
 	if _paramMap == nil {
 	} else {
@@ -131,6 +141,11 @@ func (p *FaceProxy) CreateSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/hardware/biometrics/face/ISessionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFace+"."+MethodIFaceCreateSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFace+"."+MethodIFaceCreateSession, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

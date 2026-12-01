@@ -67,12 +67,22 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowInsetsController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -121,12 +131,22 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowInsetsController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -173,12 +193,22 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsControlChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsControlChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerInsetsControlChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowInsetsController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -249,12 +279,22 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerShowInsets, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerShowInsets, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerShowInsets, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowInsetsController)
 	if _paramMap == nil {
 		_data.WriteInt32(types)
@@ -316,12 +356,22 @@ func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerHideInsets, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerHideInsets, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowInsetsController+"."+MethodIDisplayWindowInsetsControllerHideInsets, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowInsetsController)
 	if _paramMap == nil {
 		_data.WriteInt32(types)

@@ -58,12 +58,22 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiVendorCommandListener)
 	if _paramMap == nil {
 		_data.WriteInt32(logicalAddress)
@@ -113,12 +123,22 @@ func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiVendorCommandListener+"."+MethodIHdmiVendorCommandListenerOnControlStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiVendorCommandListener)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)

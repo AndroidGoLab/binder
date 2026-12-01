@@ -64,12 +64,22 @@ func (p *GnssPowerIndicationCallbackProxy) SetCapabilitiesCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssPowerIndicationCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(capabilities)
@@ -120,12 +130,22 @@ func (p *GnssPowerIndicationCallbackProxy) GnssPowerStatsCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssPowerIndicationCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

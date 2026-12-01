@@ -55,12 +55,22 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -107,12 +117,22 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

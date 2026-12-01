@@ -62,6 +62,11 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,6 +120,11 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IApInterface;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -170,6 +180,11 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -223,6 +238,11 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IApInterface;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

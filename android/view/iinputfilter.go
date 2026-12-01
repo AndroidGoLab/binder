@@ -59,6 +59,11 @@ func (p *InputFilterProxy) Install(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterInstall, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterInstall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,12 +116,22 @@ func (p *InputFilterProxy) Uninstall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterUninstall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterUninstall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterUninstall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	if _paramMap == nil {
 	} else {
@@ -154,12 +169,22 @@ func (p *InputFilterProxy) FilterInputEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilter+"."+MethodIInputFilterFilterInputEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

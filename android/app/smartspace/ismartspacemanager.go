@@ -70,6 +70,11 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,12 +147,22 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -202,12 +217,22 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -254,6 +279,11 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/ISmartspaceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -319,6 +349,11 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -381,12 +416,22 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

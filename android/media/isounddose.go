@@ -82,12 +82,22 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteFloat32(rs2Value)
@@ -128,12 +138,22 @@ func (p *SoundDoseProxy) ResetCsd(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseResetCsd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseResetCsd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseResetCsd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteFloat32(currentCsd)
@@ -193,12 +213,22 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteFloat32(attenuationDB)
@@ -241,12 +271,22 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -286,12 +326,22 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		{
@@ -347,12 +397,22 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -397,12 +457,22 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 	} else {
@@ -454,12 +524,22 @@ func (p *SoundDoseProxy) GetCsd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetCsd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetCsd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseGetCsd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 	} else {
@@ -511,12 +591,22 @@ func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseIsSoundDoseHalSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseIsSoundDoseHalSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseIsSoundDoseHalSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 	} else {
@@ -569,12 +659,22 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteBool(useFrameworkMel)
@@ -614,12 +714,22 @@ func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteBool(computeCsdOnAllDevices)

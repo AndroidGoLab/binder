@@ -158,12 +158,22 @@ func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetAllMessagesFromIccEfForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetAllMessagesFromIccEfForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetAllMessagesFromIccEfForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -244,12 +254,22 @@ func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsUpdateMessageOnIccEfForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsUpdateMessageOnIccEfForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsUpdateMessageOnIccEfForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -321,12 +341,22 @@ func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCopyMessageToIccEfForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCopyMessageToIccEfForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsCopyMessageToIccEfForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -402,6 +432,11 @@ func (p *SmsProxy) SendDataForSubscriber(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "[B", "Landroid/app/PendingIntent;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendDataForSubscriber, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendDataForSubscriber, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -516,6 +551,11 @@ func (p *SmsProxy) SendTextForSubscriber(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/app/PendingIntent;", "Landroid/app/PendingIntent;", "Z", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendTextForSubscriber, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendTextForSubscriber, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -636,6 +676,11 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendTextForSubscriberWithOptions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendTextForSubscriberWithOptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -753,6 +798,11 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsInjectSmsPduForSubscriber, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsInjectSmsPduForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -845,6 +895,11 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Ljava/util/List;", "Ljava/util/List;", "Z", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendMultipartTextForSubscriber, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendMultipartTextForSubscriber, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1007,6 +1062,11 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendMultipartTextForSubscriberWithOptions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendMultipartTextForSubscriberWithOptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1164,12 +1224,22 @@ func (p *SmsProxy) EnableCellBroadcastForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsEnableCellBroadcastForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsEnableCellBroadcastForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsEnableCellBroadcastForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1233,12 +1303,22 @@ func (p *SmsProxy) DisableCellBroadcastForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsDisableCellBroadcastForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsDisableCellBroadcastForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsDisableCellBroadcastForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1303,12 +1383,22 @@ func (p *SmsProxy) EnableCellBroadcastRangeForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsEnableCellBroadcastRangeForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsEnableCellBroadcastRangeForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsEnableCellBroadcastRangeForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1376,12 +1466,22 @@ func (p *SmsProxy) DisableCellBroadcastRangeForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsDisableCellBroadcastRangeForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsDisableCellBroadcastRangeForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsDisableCellBroadcastRangeForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1446,12 +1546,22 @@ func (p *SmsProxy) GetPremiumSmsPermission(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetPremiumSmsPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetPremiumSmsPermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetPremiumSmsPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1508,12 +1618,22 @@ func (p *SmsProxy) GetPremiumSmsPermissionForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetPremiumSmsPermissionForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetPremiumSmsPermissionForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetPremiumSmsPermissionForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1573,12 +1693,22 @@ func (p *SmsProxy) SetPremiumSmsPermission(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetPremiumSmsPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetPremiumSmsPermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsSetPremiumSmsPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1634,12 +1764,22 @@ func (p *SmsProxy) SetPremiumSmsPermissionForSubscriber(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetPremiumSmsPermissionForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetPremiumSmsPermissionForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsSetPremiumSmsPermissionForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1696,12 +1836,22 @@ func (p *SmsProxy) IsImsSmsSupportedForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsIsImsSmsSupportedForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsIsImsSmsSupportedForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsIsImsSmsSupportedForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1757,12 +1907,22 @@ func (p *SmsProxy) IsSmsSimPickActivityNeeded(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsIsSmsSimPickActivityNeeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsIsSmsSimPickActivityNeeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsIsSmsSimPickActivityNeeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1817,12 +1977,22 @@ func (p *SmsProxy) GetPreferredSmsSubscription(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetPreferredSmsSubscription, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetPreferredSmsSubscription, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetPreferredSmsSubscription, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 	} else {
@@ -1875,12 +2045,22 @@ func (p *SmsProxy) GetImsSmsFormatForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetImsSmsFormatForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetImsSmsFormatForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetImsSmsFormatForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1935,12 +2115,22 @@ func (p *SmsProxy) IsSMSPromptEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsIsSMSPromptEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsIsSMSPromptEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsIsSMSPromptEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 	} else {
@@ -1999,6 +2189,11 @@ func (p *SmsProxy) SendStoredText(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "Landroid/app/PendingIntent;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendStoredText, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendStoredText, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2110,6 +2305,11 @@ func (p *SmsProxy) SendStoredMultipartText(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "Ljava/util/List;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendStoredMultipartText, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSendStoredMultipartText, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2244,6 +2444,11 @@ func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetCarrierConfigValuesForSubscriber, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetCarrierConfigValuesForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2324,6 +2529,11 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCreateAppSpecificSmsToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCreateAppSpecificSmsToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2414,6 +2624,11 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCreateAppSpecificSmsTokenWithPackageInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCreateAppSpecificSmsTokenWithPackageInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2503,12 +2718,22 @@ func (p *SmsProxy) SetStorageMonitorMemoryStatusOverride(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetStorageMonitorMemoryStatusOverride, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetStorageMonitorMemoryStatusOverride, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsSetStorageMonitorMemoryStatusOverride, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2562,12 +2787,22 @@ func (p *SmsProxy) ClearStorageMonitorMemoryStatusOverride(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsClearStorageMonitorMemoryStatusOverride, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsClearStorageMonitorMemoryStatusOverride, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsClearStorageMonitorMemoryStatusOverride, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2621,6 +2856,13 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCheckSmsShortCodeDestination, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsCheckSmsShortCodeDestination, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2628,6 +2870,9 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsCheckSmsShortCodeDestination, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2695,6 +2940,13 @@ func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetSmscAddressFromIccEfForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetSmscAddressFromIccEfForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2702,6 +2954,9 @@ func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetSmscAddressFromIccEfForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2761,6 +3016,13 @@ func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetSmscAddressOnIccEfForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsSetSmscAddressOnIccEfForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2768,6 +3030,9 @@ func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsSetSmscAddressOnIccEfForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteString16(smsc)
@@ -2829,12 +3094,22 @@ func (p *SmsProxy) GetSmsCapacityOnIccForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetSmsCapacityOnIccForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetSmsCapacityOnIccForSubscriber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetSmsCapacityOnIccForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2890,12 +3165,22 @@ func (p *SmsProxy) ResetAllCellBroadcastRanges(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsResetAllCellBroadcastRanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsResetAllCellBroadcastRanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsResetAllCellBroadcastRanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2951,12 +3236,22 @@ func (p *SmsProxy) GetWapMessageSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetWapMessageSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISms+"."+MethodISmsGetWapMessageSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISms+"."+MethodISmsGetWapMessageSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISms)
 	if _paramMap == nil {
 		_data.WriteString16(locationUrl)

@@ -56,12 +56,22 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceResolvePacFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProxyService)
 	if _paramMap == nil {
 		_data.WriteString16(host)
@@ -120,12 +130,22 @@ func (p *ProxyServiceProxy) SetPacFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProxyService+"."+MethodIProxyServiceSetPacFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProxyService)
 	if _paramMap == nil {
 		_data.WriteString16(scriptContents)

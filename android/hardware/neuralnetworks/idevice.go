@@ -92,6 +92,11 @@ func (p *DeviceProxy) Allocate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceAllocate, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceAllocate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -232,12 +237,22 @@ func (p *DeviceProxy) GetCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	if _paramMap == nil {
 	} else {
@@ -294,12 +309,22 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	if _paramMap == nil {
 	} else {
@@ -356,12 +381,22 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	if _paramMap == nil {
 	} else {
@@ -432,12 +467,22 @@ func (p *DeviceProxy) GetSupportedOperations(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -511,12 +556,22 @@ func (p *DeviceProxy) GetType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	if _paramMap == nil {
 	} else {
@@ -569,12 +624,22 @@ func (p *DeviceProxy) GetVersionString(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetVersionString, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetVersionString, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceGetVersionString, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	if _paramMap == nil {
 	} else {
@@ -634,6 +699,11 @@ func (p *DeviceProxy) PrepareModel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Model;", "I", "I", "J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModel, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -767,6 +837,11 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -881,6 +956,11 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Model;", "Landroid/hardware/neuralnetworks/PrepareModelConfig;", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

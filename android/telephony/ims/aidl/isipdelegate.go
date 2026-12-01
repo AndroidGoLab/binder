@@ -63,12 +63,22 @@ func (p *SipDelegateProxy) SendMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateSendMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateSendMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateSendMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -117,12 +127,22 @@ func (p *SipDelegateProxy) NotifyMessageReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	if _paramMap == nil {
 		_data.WriteString16(viaTransactionId)
@@ -163,12 +183,22 @@ func (p *SipDelegateProxy) NotifyMessageReceiveError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceiveError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceiveError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateNotifyMessageReceiveError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	if _paramMap == nil {
 		_data.WriteString16(viaTransactionId)
@@ -211,12 +241,22 @@ func (p *SipDelegateProxy) CleanupSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateCleanupSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegate+"."+MethodISipDelegateCleanupSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegate+"."+MethodISipDelegateCleanupSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegate)
 	if _paramMap == nil {
 		_data.WriteString16(callId)

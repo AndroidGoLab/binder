@@ -95,6 +95,13 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -102,6 +109,9 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockAttempt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteBool(successful)
@@ -155,6 +165,13 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -162,6 +179,9 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserRequestedUnlock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -214,6 +234,13 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -221,6 +248,9 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUserMayRequestUnlock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -271,6 +301,13 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -278,6 +315,9 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportUnlockLockout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(timeoutMs)
@@ -330,6 +370,13 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -337,6 +384,9 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportEnabledTrustAgentsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -387,6 +437,11 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/trust/ITrustListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerRegisterTrustListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -461,6 +516,11 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerUnregisterTrustListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -532,12 +592,22 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerReportKeyguardShowingChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 	} else {
@@ -585,6 +655,13 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -592,6 +669,9 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerSetDeviceLockedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -645,6 +725,13 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -652,6 +739,9 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -710,6 +800,13 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -717,6 +814,9 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsDeviceSecure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -774,6 +874,13 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -781,6 +888,9 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsTrustUsuallyManaged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -836,6 +946,13 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -843,6 +960,9 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerUnlockedByBiometricForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -903,12 +1023,22 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerClearAllBiometricRecognized, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -967,6 +1097,13 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -974,6 +1111,9 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustManager+"."+MethodITrustManagerIsActiveUnlockRunning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

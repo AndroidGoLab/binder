@@ -58,12 +58,22 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnFoldChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricContextListener)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(FoldState))
@@ -103,12 +113,22 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnDisplayStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricContextListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayState)
@@ -148,12 +168,22 @@ func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricContextListener+"."+MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricContextListener)
 	if _paramMap == nil {
 		_data.WriteBool(shouldIgnore)

@@ -80,6 +80,11 @@ func (p *CameraProviderProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,12 +156,22 @@ func (p *CameraProviderProxy) GetVendorTags(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetVendorTags, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetVendorTags, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderGetVendorTags, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 	if _paramMap == nil {
 	} else {
@@ -226,12 +241,22 @@ func (p *CameraProviderProxy) GetCameraIdList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraIdList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraIdList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderGetCameraIdList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 	if _paramMap == nil {
 	} else {
@@ -297,6 +322,11 @@ func (p *CameraProviderProxy) GetCameraDeviceInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraDeviceInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraDeviceInterface, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -374,12 +404,22 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderNotifyDeviceStateChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderNotifyDeviceStateChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderNotifyDeviceStateChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 	if _paramMap == nil {
 		_data.WriteInt64(deviceState)
@@ -429,12 +469,22 @@ func (p *CameraProviderProxy) GetConcurrentCameraIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetConcurrentCameraIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetConcurrentCameraIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderGetConcurrentCameraIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 	if _paramMap == nil {
 	} else {
@@ -505,12 +555,22 @@ func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderIsConcurrentStreamCombinationSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderIsConcurrentStreamCombinationSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderIsConcurrentStreamCombinationSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 	if _paramMap == nil {
 		{

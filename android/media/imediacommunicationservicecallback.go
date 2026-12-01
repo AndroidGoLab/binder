@@ -59,12 +59,22 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaCommunicationServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -107,12 +117,22 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaCommunicationServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

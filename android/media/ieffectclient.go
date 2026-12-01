@@ -61,12 +61,22 @@ func (p *EffectClientProxy) ControlStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	if _paramMap == nil {
 		_data.WriteBool(controlGranted)
@@ -106,12 +116,22 @@ func (p *EffectClientProxy) EnableStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -153,12 +173,22 @@ func (p *EffectClientProxy) CommandExecuted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	if _paramMap == nil {
 		_data.WriteInt32(cmdCode)
@@ -220,12 +250,22 @@ func (p *EffectClientProxy) FramesProcessed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
 	if _paramMap == nil {
 		_data.WriteInt32(frames)

@@ -55,16 +55,16 @@ func runRemoteMode(
 	logger.Tracef(ctx, "runRemoteMode")
 	defer func() { logger.Tracef(ctx, "/runRemoteMode: %v", _err) }()
 
-	transport, closeTransport, err := connectRemote(ctx, cmd)
+	connection, err := connectRemote(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	// Preserve the server error when closing its connection or managed session.
 	//
 	// Example: report both a stdio failure and a failed shutdown.
-	defer func() { _err = errors.Join(_err, closeTransport(ctx)) }()
+	defer func() { _err = errors.Join(_err, connection.Close(ctx)) }()
 
-	sm := newRemoteServiceManager(transport)
+	sm := newRemoteServiceManager(connection.transport)
 
 	tools := &ToolSet{sm: sm}
 
@@ -85,10 +85,23 @@ func runRemoteMode(
 	return server.ServeStdio(mcpServer, server.WithErrorLogger(errLogger))
 }
 
-// remoteClose closes the resources owned by the selected remote connection.
+// remoteConnection retains the ownership decision made when connecting.
 //
-// Example: an explicit attachment closes the TCP socket, never the daemon.
-type remoteClose func(context.Context) error
+// Example: an attached transport has no managed deployment to dispose.
+type remoteConnection struct {
+	transport *proxy.RemoteTransport
+	session   *proxy.Session
+}
+
+// Close releases the managed session or only the attached socket.
+//
+// Example: reaching MCP EOF leaves an externally owned daemon running.
+func (c remoteConnection) Close(ctx context.Context) error {
+	if c.session != nil {
+		return c.session.Close(ctx)
+	}
+	return c.transport.Close()
+}
 
 // connectRemote selects explicit attachment before considering any managed startup.
 //
@@ -96,46 +109,43 @@ type remoteClose func(context.Context) error
 func connectRemote(
 	ctx context.Context,
 	cmd *cobra.Command,
-) (*proxy.RemoteTransport, remoteClose, error) {
+) (remoteConnection, error) {
 	flags := cmd.Flags()
 	if flags.Changed("proxy") {
 		if flags.Changed("serial") {
-			return nil, nil, fmt.Errorf("cannot combine --proxy and --serial")
+			return remoteConnection{}, fmt.Errorf("cannot combine --proxy and --serial")
 		}
 		address, err := flags.GetString("proxy")
 		if err != nil {
-			return nil, nil, fmt.Errorf("reading --proxy: %w", err)
+			return remoteConnection{}, fmt.Errorf("reading --proxy: %w", err)
 		}
 		host, port, err := net.SplitHostPort(address)
 		number, portErr := strconv.ParseUint(port, 10, 16)
 		if err != nil || portErr != nil || number == 0 || host == "" || strings.ContainsAny(host, " \t\r\n") {
-			return nil, nil, fmt.Errorf("invalid --proxy address %q: expected HOST:PORT", address)
+			return remoteConnection{}, fmt.Errorf("invalid --proxy address %q: expected HOST:PORT", address)
 		}
 		transport, err := proxy.NewRemoteTransport(address)
 		if err != nil {
-			return nil, nil, fmt.Errorf("attaching to daemon at %s: %w", address, err)
+			return remoteConnection{}, fmt.Errorf("attaching to daemon at %s: %w", address, err)
 		}
-		// Close the connection without touching the externally owned daemon or forward.
-		//
-		// Example: normal MCP EOF leaves the existing proxy running.
-		return transport, func(context.Context) error { return transport.Close() }, nil
+		return remoteConnection{transport: transport}, nil
 	}
 	serial, err := flags.GetString("serial")
 	if err != nil {
-		return nil, nil, fmt.Errorf("reading --serial: %w", err)
+		return remoteConnection{}, fmt.Errorf("reading --serial: %w", err)
 	}
 	if serial == "" {
 		serial, err = discoverDeviceSerial()
 		if err != nil {
-			return nil, nil, fmt.Errorf("auto-discovering device: %w", err)
+			return remoteConnection{}, fmt.Errorf("auto-discovering device: %w", err)
 		}
 		logger.Debugf(ctx, "auto-discovered device serial: %s", serial)
 	}
 	session, err := proxy.NewSession(ctx, serial)
 	if err != nil {
-		return nil, nil, fmt.Errorf("creating proxy session: %w", err)
+		return remoteConnection{}, fmt.Errorf("creating proxy session: %w", err)
 	}
-	return session.Transport(), session.Close, nil
+	return remoteConnection{transport: session.Transport(), session: session}, nil
 }
 
 // discoverDeviceSerial connects to the ADB server and returns the serial
@@ -326,56 +336,56 @@ func descriptorGuesses(serviceName string) []string {
 // wellKnownDescriptors maps Android service names to their AIDL interface
 // descriptors. Covers the most commonly used system services.
 var wellKnownDescriptors = map[string]string{
-	"accessibility":       "android.view.accessibility.IAccessibilityManager",
-	"account":             "android.accounts.IAccountManager",
-	"activity":            "android.app.IActivityManager",
-	"activity_task":       "android.app.IActivityTaskManager",
-	"alarm":               "android.app.IAlarmManager",
-	"appops":              "android.app.IAppOpsService",
-	"audio":               "android.media.IAudioService",
-	"autofill":            "android.view.autofill.IAutoFillManager",
-	"battery":             "android.os.IBatteryPropertiesRegistrar",
-	"batterystats":        "com.android.internal.app.IBatteryStats",
-	"bluetooth_manager":   "android.bluetooth.IBluetoothManager",
-	"camera":              "android.hardware.ICameraService",
-	"clipboard":           "android.content.IClipboard",
-	"connectivity":        "android.net.IConnectivityManager",
-	"content":             "android.content.IContentService",
-	"device_policy":       "android.app.admin.IDevicePolicyManager",
-	"display":             "android.hardware.display.IDisplayManager",
-	"dreams":              "android.service.dreams.IDreamManager",
-	"dropbox":             "com.android.internal.app.IDropBoxManagerService",
-	"input":               "android.hardware.input.IInputManager",
-	"input_method":        "com.android.internal.view.IInputMethodManager",
-	"iphonesubinfo":       "com.android.internal.telephony.IPhoneSubInfo",
-	"isms":                "com.android.internal.telephony.ISms",
-	"jobscheduler":        "android.app.job.IJobScheduler",
-	"location":            "android.location.ILocationManager",
-	"media.audio_policy":  "android.media.IAudioPolicyService",
-	"media.camera":        "android.hardware.ICameraService",
-	"media_session":       "android.media.session.ISessionManager",
-	"mount":               "android.os.storage.IStorageManager",
-	"netd":                "android.os.INetworkManagementService",
-	"network_management":  "android.os.INetworkManagementService",
-	"notification":        "android.app.INotificationManager",
-	"package":             "android.content.pm.IPackageManager",
-	"permission":          "android.os.IPermissionController",
-	"phone":               "com.android.internal.telephony.ITelephony",
-	"power":               "android.os.IPowerManager",
-	"role":                "android.app.role.IRoleManager",
-	"sensorservice":       "android.gui.ISensorServer",
-	"statusbar":           "com.android.internal.statusbar.IStatusBarService",
-	"telecom":             "com.android.internal.telecom.ITelecomService",
-	"telephony.registry":  "com.android.internal.telephony.ITelephonyRegistry",
-	"uimode":              "android.app.IUiModeManager",
-	"usb":                 "android.hardware.usb.IUsbManager",
-	"user":                "android.os.IUserManager",
-	"vibrator":            "android.os.IVibratorService",
-	"vibrator_manager":    "android.os.IVibratorManagerService",
-	"wallpaper":           "android.app.IWallpaperManager",
-	"wifi":                "android.net.wifi.IWifiManager",
-	"wifip2p":             "android.net.wifi.p2p.IWifiP2pManager",
-	"window":              "android.view.IWindowManager",
+	"accessibility":      "android.view.accessibility.IAccessibilityManager",
+	"account":            "android.accounts.IAccountManager",
+	"activity":           "android.app.IActivityManager",
+	"activity_task":      "android.app.IActivityTaskManager",
+	"alarm":              "android.app.IAlarmManager",
+	"appops":             "android.app.IAppOpsService",
+	"audio":              "android.media.IAudioService",
+	"autofill":           "android.view.autofill.IAutoFillManager",
+	"battery":            "android.os.IBatteryPropertiesRegistrar",
+	"batterystats":       "com.android.internal.app.IBatteryStats",
+	"bluetooth_manager":  "android.bluetooth.IBluetoothManager",
+	"camera":             "android.hardware.ICameraService",
+	"clipboard":          "android.content.IClipboard",
+	"connectivity":       "android.net.IConnectivityManager",
+	"content":            "android.content.IContentService",
+	"device_policy":      "android.app.admin.IDevicePolicyManager",
+	"display":            "android.hardware.display.IDisplayManager",
+	"dreams":             "android.service.dreams.IDreamManager",
+	"dropbox":            "com.android.internal.app.IDropBoxManagerService",
+	"input":              "android.hardware.input.IInputManager",
+	"input_method":       "com.android.internal.view.IInputMethodManager",
+	"iphonesubinfo":      "com.android.internal.telephony.IPhoneSubInfo",
+	"isms":               "com.android.internal.telephony.ISms",
+	"jobscheduler":       "android.app.job.IJobScheduler",
+	"location":           "android.location.ILocationManager",
+	"media.audio_policy": "android.media.IAudioPolicyService",
+	"media.camera":       "android.hardware.ICameraService",
+	"media_session":      "android.media.session.ISessionManager",
+	"mount":              "android.os.storage.IStorageManager",
+	"netd":               "android.os.INetworkManagementService",
+	"network_management": "android.os.INetworkManagementService",
+	"notification":       "android.app.INotificationManager",
+	"package":            "android.content.pm.IPackageManager",
+	"permission":         "android.os.IPermissionController",
+	"phone":              "com.android.internal.telephony.ITelephony",
+	"power":              "android.os.IPowerManager",
+	"role":               "android.app.role.IRoleManager",
+	"sensorservice":      "android.gui.ISensorServer",
+	"statusbar":          "com.android.internal.statusbar.IStatusBarService",
+	"telecom":            "com.android.internal.telecom.ITelecomService",
+	"telephony.registry": "com.android.internal.telephony.ITelephonyRegistry",
+	"uimode":             "android.app.IUiModeManager",
+	"usb":                "android.hardware.usb.IUsbManager",
+	"user":               "android.os.IUserManager",
+	"vibrator":           "android.os.IVibratorService",
+	"vibrator_manager":   "android.os.IVibratorManagerService",
+	"wallpaper":          "android.app.IWallpaperManager",
+	"wifi":               "android.net.wifi.IWifiManager",
+	"wifip2p":            "android.net.wifi.p2p.IWifiP2pManager",
+	"window":             "android.view.IWindowManager",
 }
 
 // remoteIBinder implements binder.IBinder by routing all transactions

@@ -95,6 +95,11 @@ func (p *UceServiceProxy) StartService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceStartService, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceStartService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -171,12 +176,22 @@ func (p *UceServiceProxy) StopService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceStopService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceStopService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceStopService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 	} else {
@@ -228,12 +243,22 @@ func (p *UceServiceProxy) IsServiceStarted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 	} else {
@@ -288,6 +313,11 @@ func (p *UceServiceProxy) CreateOptionsService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -409,6 +439,11 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	if _err != nil {
 		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -528,12 +563,22 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
@@ -586,6 +631,11 @@ func (p *UceServiceProxy) CreatePresenceService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -707,6 +757,11 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	if _err != nil {
 		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -826,12 +881,22 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -881,12 +946,22 @@ func (p *UceServiceProxy) GetServiceStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	if _paramMap == nil {
 	} else {
@@ -938,6 +1013,11 @@ func (p *UceServiceProxy) GetPresenceService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1012,6 +1092,11 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1089,6 +1174,11 @@ func (p *UceServiceProxy) GetOptionsService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1162,6 +1252,11 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

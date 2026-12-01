@@ -82,12 +82,22 @@ func (p *PipProxy) StartSwipePipToHome(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStartSwipePipToHome, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -189,12 +199,22 @@ func (p *PipProxy) StopSwipePipToHome(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStopSwipePipToHome, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStopSwipePipToHome, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipStopSwipePipToHome, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -280,12 +300,22 @@ func (p *PipProxy) AbortSwipePipToHome(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -334,6 +364,11 @@ func (p *PipProxy) SetPipAnimationListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/common/pip/IPipAnimationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -389,12 +424,22 @@ func (p *PipProxy) SetShelfHeight(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetShelfHeight, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetShelfHeight, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetShelfHeight, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 		_data.WriteBool(visible)
@@ -436,12 +481,22 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 	} else {
@@ -479,12 +534,22 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 		_data.WriteBool(visible)
@@ -527,12 +592,22 @@ func (p *PipProxy) SetLauncherAppIconSize(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPip)
 	if _paramMap == nil {
 		_data.WriteInt32(iconSizePx)

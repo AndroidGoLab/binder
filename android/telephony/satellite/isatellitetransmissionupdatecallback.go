@@ -61,12 +61,22 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(datagramType)
@@ -117,12 +127,22 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -168,12 +188,22 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

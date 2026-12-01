@@ -74,12 +74,22 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -137,12 +147,22 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -200,12 +220,22 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -260,12 +290,22 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -320,12 +360,22 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -380,12 +430,22 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteString16(fromIface)
@@ -440,12 +500,22 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
 	if _paramMap == nil {
 		_data.WriteString16(fromIface)

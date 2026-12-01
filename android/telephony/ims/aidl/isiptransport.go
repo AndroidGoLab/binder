@@ -60,6 +60,11 @@ func (p *SipTransportProxy) CreateSipDelegate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipTransport+"."+MethodISipTransportCreateSipDelegate, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipTransport+"."+MethodISipTransportCreateSipDelegate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,6 +138,11 @@ func (p *SipTransportProxy) DestroySipDelegate(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/ISipDelegate;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipTransport+"."+MethodISipTransportDestroySipDelegate, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipTransport+"."+MethodISipTransportDestroySipDelegate, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

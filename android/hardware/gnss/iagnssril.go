@@ -70,6 +70,11 @@ func (p *AGnssRilProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,12 +147,22 @@ func (p *AGnssRilProxy) SetRefLocation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -205,12 +220,22 @@ func (p *AGnssRilProxy) SetSetId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -264,12 +289,22 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -327,12 +362,22 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
 	if _paramMap == nil {
 		if msgData == nil {

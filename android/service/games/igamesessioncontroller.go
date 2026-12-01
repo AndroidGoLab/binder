@@ -57,12 +57,22 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameSessionController+"."+MethodIGameSessionControllerTakeScreenshot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameSessionController+"."+MethodIGameSessionControllerTakeScreenshot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSessionController+"."+MethodIGameSessionControllerTakeScreenshot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameSessionController)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -111,12 +121,22 @@ func (p *GameSessionControllerProxy) RestartGame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameSessionController+"."+MethodIGameSessionControllerRestartGame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameSessionController+"."+MethodIGameSessionControllerRestartGame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameSessionController+"."+MethodIGameSessionControllerRestartGame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameSessionController)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)

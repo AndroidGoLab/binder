@@ -1253,12 +1253,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordQuality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordQuality, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordQuality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1322,6 +1332,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordQuality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordQuality, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1329,6 +1346,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordQuality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1398,12 +1418,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1467,6 +1497,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLength, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1474,6 +1511,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1543,12 +1583,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumUpperCase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumUpperCase, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumUpperCase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1612,6 +1662,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumUpperCase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumUpperCase, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1619,6 +1676,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumUpperCase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1688,12 +1748,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLowerCase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLowerCase, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLowerCase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1757,6 +1827,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLowerCase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLowerCase, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1764,6 +1841,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLowerCase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1833,12 +1913,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLetters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLetters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumLetters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1902,6 +1992,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLetters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLetters, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1909,6 +2006,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumLetters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1978,12 +2078,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNumeric, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNumeric, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNumeric, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2047,6 +2157,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNumeric, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNumeric, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2054,6 +2171,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNumeric, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2123,12 +2243,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumSymbols, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumSymbols, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumSymbols, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2192,6 +2322,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumSymbols, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumSymbols, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2199,6 +2336,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumSymbols, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2268,12 +2408,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNonLetter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNonLetter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordMinimumNonLetter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2337,6 +2487,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNonLetter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNonLetter, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2344,6 +2501,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumNonLetter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2411,6 +2571,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2418,6 +2585,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordMinimumMetrics, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2483,12 +2653,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordHistoryLength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordHistoryLength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordHistoryLength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2552,6 +2732,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordHistoryLength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordHistoryLength, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2559,6 +2746,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordHistoryLength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2629,12 +2819,22 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordExpirationTimeout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordExpirationTimeout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPasswordExpirationTimeout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2701,6 +2901,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpirationTimeout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpirationTimeout, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2708,6 +2915,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpirationTimeout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2776,6 +2986,13 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpiration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpiration, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2783,6 +3000,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordExpiration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2851,6 +3071,13 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficient, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficient, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2858,6 +3085,9 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficient, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -2918,12 +3148,22 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequiremen
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -2976,6 +3216,13 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2983,6 +3230,9 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3041,12 +3291,22 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordComplexity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordComplexity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPasswordComplexity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteBool(parent)
@@ -3104,12 +3364,22 @@ func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredPasswordComplexity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredPasswordComplexity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredPasswordComplexity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -3167,12 +3437,22 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredPasswordComplexity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredPasswordComplexity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredPasswordComplexity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -3231,6 +3511,13 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3238,6 +3525,9 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3296,12 +3586,22 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsingUnifiedPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsingUnifiedPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsingUnifiedPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3364,6 +3664,13 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3371,6 +3678,9 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -3432,6 +3742,13 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3439,6 +3756,9 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3500,12 +3820,22 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3572,6 +3902,13 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3579,6 +3916,9 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3647,12 +3987,22 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(password)
@@ -3714,12 +4064,22 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumTimeToLock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumTimeToLock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaximumTimeToLock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3786,6 +4146,13 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumTimeToLock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumTimeToLock, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3793,6 +4160,9 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaximumTimeToLock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3863,12 +4233,22 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3935,6 +4315,13 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3942,6 +4329,9 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4011,12 +4401,22 @@ func (p *DevicePolicyManagerProxy) LockNow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLockNow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLockNow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLockNow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(flags)
@@ -4077,12 +4477,22 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerWipeDataWithReason, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerWipeDataWithReason, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerWipeDataWithReason, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -4147,12 +4557,22 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4221,12 +4641,22 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4292,12 +4722,22 @@ func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsFactoryResetProtectionPolicySupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsFactoryResetProtectionPolicySupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsFactoryResetProtectionPolicySupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -4350,12 +4790,22 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSendLostModeLocationUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSendLostModeLocationUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSendLostModeLocationUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4414,12 +4864,22 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalProxy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4491,6 +4951,13 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4498,6 +4965,9 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalProxyAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4562,6 +5032,11 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/net/ProxyInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRecommendedGlobalProxy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRecommendedGlobalProxy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4641,12 +5116,22 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStorageEncryption, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStorageEncryption, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStorageEncryption, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4711,6 +5196,13 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryption, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryption, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4718,6 +5210,9 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryption, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4782,6 +5277,13 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryptionStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryptionStatus, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4789,6 +5291,9 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStorageEncryptionStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -4847,12 +5352,22 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRequestBugreport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRequestBugreport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRequestBugreport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4917,12 +5432,22 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCameraDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCameraDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCameraDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4990,6 +5515,13 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCameraDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCameraDisabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4997,6 +5529,9 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCameraDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5070,12 +5605,22 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetScreenCaptureDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetScreenCaptureDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetScreenCaptureDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5142,6 +5687,13 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetScreenCaptureDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetScreenCaptureDisabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5149,6 +5701,9 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetScreenCaptureDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5216,12 +5771,22 @@ func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(policy)
@@ -5271,6 +5836,13 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5278,6 +5850,9 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5333,12 +5908,22 @@ func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(policy)
@@ -5388,6 +5973,13 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5395,6 +5987,9 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5453,12 +6048,22 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabledFeatures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabledFeatures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabledFeatures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5525,6 +6130,13 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyguardDisabledFeatures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyguardDisabledFeatures, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5532,6 +6144,9 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyguardDisabledFeatures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5600,6 +6215,13 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetActiveAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetActiveAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5607,6 +6229,9 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetActiveAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5669,6 +6294,13 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAdminActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAdminActive, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5676,6 +6308,9 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAdminActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5739,6 +6374,13 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5746,6 +6388,9 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetActiveAdmins, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5819,6 +6464,13 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerPackageHasActiveAdmins, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerPackageHasActiveAdmins, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5826,6 +6478,9 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerPackageHasActiveAdmins, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -5885,6 +6540,11 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/os/RemoteCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRemoveWarning, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRemoveWarning, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -5973,6 +6633,13 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveActiveAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveActiveAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5980,6 +6647,9 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveActiveAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6039,6 +6709,13 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceRemoveActiveAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceRemoveActiveAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6046,6 +6723,9 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceRemoveActiveAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6106,6 +6786,13 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasGrantedPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasGrantedPolicy, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6113,6 +6800,9 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasGrantedPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6180,6 +6870,13 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportPasswordChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportPasswordChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6187,6 +6884,9 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportPasswordChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6246,6 +6946,13 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedPasswordAttempt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedPasswordAttempt, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6253,6 +6960,9 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedPasswordAttempt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6305,6 +7015,13 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6312,6 +7029,9 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6361,6 +7081,13 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedBiometricAttempt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedBiometricAttempt, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6368,6 +7095,9 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportFailedBiometricAttempt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6417,6 +7147,13 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6424,6 +7161,9 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6473,6 +7213,13 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardDismissed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardDismissed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6480,6 +7227,9 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardDismissed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6529,6 +7279,13 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardSecured, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardSecured, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6536,6 +7293,9 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReportKeyguardSecured, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6587,6 +7347,13 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwner, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6594,6 +7361,9 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6661,12 +7431,22 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteBool(callingUserOnly)
@@ -6726,6 +7506,13 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6733,6 +7520,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6792,12 +7582,22 @@ func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasDeviceOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasDeviceOwner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasDeviceOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -6849,12 +7649,22 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -6907,12 +7717,22 @@ func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearDeviceOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearDeviceOwner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearDeviceOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -6962,12 +7782,22 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerUserId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerUserId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerUserId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -7020,6 +7850,13 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwner, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -7027,6 +7864,9 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7090,6 +7930,13 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -7097,6 +7944,9 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -7157,12 +8007,22 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7229,12 +8089,22 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSupervisionComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSupervisionComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSupervisionComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7295,6 +8165,13 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -7302,6 +8179,9 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetProfileOwnerName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -7357,12 +8237,22 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7420,12 +8310,22 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7485,12 +8385,22 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearProfileOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearProfileOwner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearProfileOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7546,12 +8456,22 @@ func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasUserSetupCompleted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasUserSetupCompleted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasUserSetupCompleted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -7603,12 +8523,22 @@ func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -7663,12 +8593,22 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckDeviceIdentifierAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckDeviceIdentifierAccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckDeviceIdentifierAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -7731,6 +8671,11 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -7809,6 +8754,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerLockScreenInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerLockScreenInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7882,12 +8832,22 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPackagesSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -7987,12 +8947,22 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8059,12 +9029,22 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListPolicyExemptApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -8132,12 +9112,22 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallCaCert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallCaCert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallCaCert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8207,12 +9197,22 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallCaCerts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallCaCerts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallCaCerts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8290,12 +9290,22 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnforceCanManageCaCerts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnforceCanManageCaCerts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnforceCanManageCaCerts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8356,6 +9366,13 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerApproveCaCert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerApproveCaCert, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8363,6 +9380,9 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerApproveCaCert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -8424,6 +9444,13 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCaCertApproved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCaCertApproved, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8431,6 +9458,9 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCaCertApproved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -8496,12 +9526,22 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8586,12 +9626,22 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8660,12 +9710,22 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -8728,12 +9788,22 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	if _err != nil {
 		return _result, _outAttestationChain, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outAttestationChain, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGenerateKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8849,12 +9919,22 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyPairCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyPairCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyPairCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8934,6 +10014,11 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/Uri;", "Ljava/lang/String;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerChoosePrivateKeyAlias, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerChoosePrivateKeyAlias, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9024,12 +10109,22 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDelegatedScopes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDelegatedScopes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDelegatedScopes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9107,12 +10202,22 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatedScopes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9191,12 +10296,22 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDelegatePackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9275,12 +10390,22 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCertInstallerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCertInstallerPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCertInstallerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9340,12 +10465,22 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCertInstallerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCertInstallerPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCertInstallerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9410,12 +10545,22 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAlwaysOnVpnPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAlwaysOnVpnPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAlwaysOnVpnPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9500,12 +10645,22 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9566,6 +10721,13 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -9573,6 +10735,9 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -9628,12 +10793,22 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9694,6 +10869,13 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -9701,6 +10883,9 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -9756,12 +10941,22 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9839,12 +11034,22 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddPersistentPreferredActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddPersistentPreferredActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddPersistentPreferredActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9924,12 +11129,22 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9995,12 +11210,22 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultSmsApplication, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultSmsApplication, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultSmsApplication, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10066,12 +11291,22 @@ func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultDialerApplication, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultDialerApplication, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDefaultDialerApplication, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -10125,6 +11360,11 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -10218,6 +11458,11 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -10309,12 +11554,22 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10379,12 +11634,22 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10446,12 +11711,22 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -10508,12 +11783,22 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRestrictionsProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRestrictionsProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetRestrictionsProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10578,6 +11863,13 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -10585,6 +11877,9 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetRestrictionsProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -10649,12 +11944,22 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestriction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10724,12 +12029,22 @@ func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestrictionGlobally, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestrictionGlobally, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserRestrictionGlobally, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -10785,6 +12100,11 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -10877,6 +12197,11 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -10958,12 +12283,22 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileIntentFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileIntentFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileIntentFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11036,12 +12371,22 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearCrossProfileIntentFilters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearCrossProfileIntentFilters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearCrossProfileIntentFilters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11102,12 +12447,22 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedAccessibilityServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedAccessibilityServices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedAccessibilityServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11186,12 +12541,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11265,6 +12630,13 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11272,6 +12644,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -11341,6 +12716,13 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11348,6 +12730,9 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11418,12 +12803,22 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedInputMethods, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedInputMethods, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedInputMethods, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11510,12 +12905,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethods, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11595,6 +13000,13 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11602,6 +13014,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -11672,6 +13087,13 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11679,6 +13101,9 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11750,12 +13175,22 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11834,12 +13269,22 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11914,6 +13359,13 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNotificationListenerServicePermitted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNotificationListenerServicePermitted, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11921,6 +13373,9 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNotificationListenerServicePermitted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -11979,6 +13434,11 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -12058,6 +13518,11 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -12141,6 +13606,13 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -12148,6 +13620,9 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -12228,12 +13703,22 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12310,12 +13795,22 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsApplicationHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsApplicationHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsApplicationHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12390,12 +13885,22 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndManageUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12487,12 +13992,22 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12564,12 +14079,22 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSwitchUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSwitchUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSwitchUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12641,12 +14166,22 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartUserInBackground, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartUserInBackground, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartUserInBackground, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12718,12 +14253,22 @@ func (p *DevicePolicyManagerProxy) StopUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStopUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStopUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStopUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12794,12 +14339,22 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -12860,12 +14415,22 @@ func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUserInternal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUserInternal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerLogoutUserInternal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -12917,12 +14482,22 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLogoutUserId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLogoutUserId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLogoutUserId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -12975,12 +14550,22 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSecondaryUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13059,6 +14644,13 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -13066,6 +14658,9 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -13115,6 +14710,13 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -13122,6 +14724,9 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -13179,12 +14784,22 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13249,6 +14864,11 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Landroid/content/Intent;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemAppWithIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerEnableSystemAppWithIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -13343,12 +14963,22 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallExistingPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallExistingPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallExistingPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13420,12 +15050,22 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAccountManagementDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAccountManagementDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAccountManagementDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13494,12 +15134,22 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -13569,6 +15219,13 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -13576,6 +15233,9 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -13651,12 +15311,22 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13716,12 +15386,22 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13783,12 +15463,22 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		if preferentialNetworkServiceConfigs == nil {
@@ -13858,12 +15548,22 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -13936,12 +15636,22 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14019,12 +15729,22 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14102,12 +15822,22 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLockTaskPermitted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLockTaskPermitted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLockTaskPermitted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -14165,12 +15895,22 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskFeatures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskFeatures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLockTaskFeatures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14234,12 +15974,22 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskFeatures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskFeatures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLockTaskFeatures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14306,12 +16056,22 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14376,12 +16136,22 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14446,12 +16216,22 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecureSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecureSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecureSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14516,12 +16296,22 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14584,12 +16374,22 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14652,12 +16452,22 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLocationEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLocationEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLocationEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14719,12 +16529,22 @@ func (p *DevicePolicyManagerProxy) SetTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14794,12 +16614,22 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTimeZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTimeZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTimeZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14868,12 +16698,22 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMasterVolumeMuted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMasterVolumeMuted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMasterVolumeMuted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14933,12 +16773,22 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMasterVolumeMuted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMasterVolumeMuted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMasterVolumeMuted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15001,6 +16851,13 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyLockTaskModeChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyLockTaskModeChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -15008,6 +16865,9 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyLockTaskModeChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteBool(isEnabled)
@@ -15067,12 +16927,22 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUninstallBlocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUninstallBlocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUninstallBlocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15138,12 +17008,22 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallBlocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallBlocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallBlocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -15200,12 +17080,22 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15265,12 +17155,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15331,6 +17231,13 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -15338,6 +17245,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -15394,12 +17304,22 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15459,12 +17379,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15525,6 +17455,13 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -15532,6 +17469,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -15591,6 +17531,11 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Z", "J", "Landroid/content/Intent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartManagedQuickContact, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartManagedQuickContact, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -15678,12 +17623,22 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15739,12 +17694,22 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -15802,6 +17767,13 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -15809,6 +17781,9 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -15867,12 +17842,22 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCredentialManagerPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCredentialManagerPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCredentialManagerPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15928,6 +17913,13 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -15935,6 +17927,9 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCredentialManagerPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -15995,12 +17990,22 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16056,12 +18061,22 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -16119,6 +18134,13 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileContactsAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileContactsAccess, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -16126,6 +18148,9 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerHasManagedProfileContactsAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -16185,12 +18210,22 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16250,12 +18285,22 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16316,6 +18361,13 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -16323,6 +18375,9 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -16382,12 +18437,22 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTrustAgentConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTrustAgentConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetTrustAgentConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16470,6 +18535,13 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -16477,6 +18549,9 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTrustAgentConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16573,12 +18648,22 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileWidgetProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileWidgetProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddCrossProfileWidgetProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16648,12 +18733,22 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16722,12 +18817,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16806,12 +18911,22 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeRequired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeRequired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeRequired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16870,12 +18985,22 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeRequired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeRequired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeRequired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -16930,12 +19055,22 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16999,12 +19134,22 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17071,12 +19216,22 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeZoneEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeZoneEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAutoTimeZoneEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17140,12 +19295,22 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeZoneEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeZoneEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAutoTimeZoneEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17211,12 +19376,22 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetForceEphemeralUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetForceEphemeralUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetForceEphemeralUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17276,12 +19451,22 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetForceEphemeralUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetForceEphemeralUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetForceEphemeralUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17343,6 +19528,13 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsRemovingAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsRemovingAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -17350,6 +19542,9 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsRemovingAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17415,12 +19610,22 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserIcon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17488,12 +19693,22 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemUpdatePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemUpdatePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSystemUpdatePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17561,12 +19776,22 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSystemUpdatePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -17623,12 +19848,22 @@ func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -17677,12 +19912,22 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyguardDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17749,12 +19994,22 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStatusBarDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStatusBarDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStatusBarDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17822,12 +20077,22 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsStatusBarDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsStatusBarDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsStatusBarDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -17882,12 +20147,22 @@ func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDoNotAskCredentialsOnBoot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDoNotAskCredentialsOnBoot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDoNotAskCredentialsOnBoot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -17940,12 +20215,22 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyPendingSystemUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyPendingSystemUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerNotifyPendingSystemUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18003,12 +20288,22 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPendingSystemUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18080,12 +20375,22 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18148,12 +20453,22 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18220,6 +20535,11 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionGrantState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPermissionGrantState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -18319,12 +20639,22 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionGrantState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionGrantState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPermissionGrantState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18396,12 +20726,22 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsProvisioningAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsProvisioningAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsProvisioningAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(action)
@@ -18461,12 +20801,22 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckProvisioningPrecondition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckProvisioningPrecondition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCheckProvisioningPrecondition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(action)
@@ -18527,12 +20877,22 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeepUninstalledPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeepUninstalledPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeepUninstalledPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18610,12 +20970,22 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeepUninstalledPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18693,12 +21063,22 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18761,12 +21141,22 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiMacAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiMacAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiMacAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18831,12 +21221,22 @@ func (p *DevicePolicyManagerProxy) Reboot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReboot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReboot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerReboot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18895,6 +21295,11 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetShortSupportMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetShortSupportMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -18977,6 +21382,11 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetShortSupportMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetShortSupportMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -19062,6 +21472,11 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLongSupportMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLongSupportMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -19139,6 +21554,11 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLongSupportMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLongSupportMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -19219,6 +21639,11 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetShortSupportMessageForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetShortSupportMessageForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -19304,6 +21729,11 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLongSupportMessageForUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLongSupportMessageForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -19388,12 +21818,22 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -19453,6 +21893,13 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColorForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColorForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -19460,6 +21907,9 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationColorForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(color)
@@ -19512,6 +21962,13 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearOrganizationIdForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearOrganizationIdForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -19519,6 +21976,9 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearOrganizationIdForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -19569,12 +22029,22 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -19635,6 +22105,13 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColorForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColorForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -19642,6 +22119,9 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationColorForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -19699,6 +22179,11 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationName, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationName, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -19782,6 +22267,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationName, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -19864,6 +22354,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerOrganizationName, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerOrganizationName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -19933,6 +22428,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationNameForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOrganizationNameForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -20007,6 +22507,13 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserProvisioningState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserProvisioningState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -20014,6 +22521,9 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserProvisioningState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -20069,6 +22579,13 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserProvisioningState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserProvisioningState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -20076,6 +22593,9 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserProvisioningState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -20130,12 +22650,22 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAffiliationIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAffiliationIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAffiliationIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -20209,12 +22739,22 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAffiliationIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -20288,12 +22828,22 @@ func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallingUserAffiliated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallingUserAffiliated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCallingUserAffiliated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -20345,6 +22895,13 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAffiliatedUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAffiliatedUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -20352,6 +22909,9 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAffiliatedUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -20409,12 +22969,22 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecurityLoggingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecurityLoggingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetSecurityLoggingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -20478,12 +23048,22 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecurityLoggingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecurityLoggingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSecurityLoggingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -20549,12 +23129,22 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveSecurityLogs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -20625,12 +23215,22 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -20699,12 +23299,22 @@ func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceNetworkLogs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceNetworkLogs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceNetworkLogs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -20756,12 +23366,22 @@ func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceSecurityLogs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceSecurityLogs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceSecurityLogs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -20815,12 +23435,22 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -20874,12 +23504,22 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAuditLogEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAuditLogEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsAuditLogEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -20936,6 +23576,11 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/admin/IAuditLogEventsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEventsCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetAuditLogEventsCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -21012,12 +23657,22 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallInQueue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallInQueue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUninstallInQueue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -21073,12 +23728,22 @@ func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -21128,12 +23793,22 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceProvisioned, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceProvisioned, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceProvisioned, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -21185,12 +23860,22 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceProvisioningConfigApplied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceProvisioningConfigApplied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceProvisioningConfigApplied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -21242,12 +23927,22 @@ func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceProvisioningConfigApplied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceProvisioningConfigApplied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceProvisioningConfigApplied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -21294,6 +23989,13 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceUpdateUserSetupComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceUpdateUserSetupComplete, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -21301,6 +24003,9 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerForceUpdateUserSetupComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -21352,12 +24057,22 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBackupServiceEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBackupServiceEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetBackupServiceEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21417,12 +24132,22 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsBackupServiceEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsBackupServiceEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsBackupServiceEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21486,12 +24211,22 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNetworkLoggingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNetworkLoggingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNetworkLoggingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21555,12 +24290,22 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNetworkLoggingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNetworkLoggingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsNetworkLoggingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21627,12 +24372,22 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRetrieveNetworkLogs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21724,6 +24479,11 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/app/IApplicationThread;", "Landroid/os/IBinder;", "Landroid/content/Intent;", "Landroid/app/IServiceConnection;", "J", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -21840,12 +24600,22 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21925,12 +24695,22 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsEphemeralUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsEphemeralUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsEphemeralUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -21991,12 +24771,22 @@ func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastSecurityLogRetrievalTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastSecurityLogRetrievalTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastSecurityLogRetrievalTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -22048,12 +24838,22 @@ func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastBugReportRequestTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastBugReportRequestTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastBugReportRequestTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -22105,12 +24905,22 @@ func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastNetworkLogRetrievalTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastNetworkLogRetrievalTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetLastNetworkLogRetrievalTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -22165,12 +24975,22 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetResetPasswordToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetResetPasswordToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetResetPasswordToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22239,12 +25059,22 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearResetPasswordToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearResetPasswordToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearResetPasswordToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22310,12 +25140,22 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsResetPasswordTokenActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsResetPasswordTokenActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsResetPasswordTokenActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22384,12 +25224,22 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPasswordWithToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPasswordWithToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetPasswordWithToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22462,12 +25312,22 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCurrentInputMethodSetByOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCurrentInputMethodSetByOwner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCurrentInputMethodSetByOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -22520,12 +25380,22 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22594,6 +25464,11 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Landroid/content/pm/IPackageDataObserver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearApplicationUserData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerClearApplicationUserData, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -22680,12 +25555,22 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLogoutEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLogoutEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetLogoutEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22744,12 +25629,22 @@ func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLogoutEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLogoutEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsLogoutEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -22803,6 +25698,13 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -22810,6 +25712,9 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDisallowedSystemApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22892,12 +25797,22 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTransferOwnership, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTransferOwnership, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTransferOwnership, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -22971,12 +25886,22 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetTransferOwnershipBundle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -23035,6 +25960,11 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStartUserSessionMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStartUserSessionMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -23115,6 +26045,11 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetEndUserSessionMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetEndUserSessionMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -23192,6 +26127,11 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStartUserSessionMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetStartUserSessionMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -23273,6 +26213,11 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEndUserSessionMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEndUserSessionMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -23353,12 +26298,22 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23450,12 +26405,22 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23531,12 +26496,22 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddOverrideApn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddOverrideApn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAddOverrideApn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23609,12 +26584,22 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUpdateOverrideApn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUpdateOverrideApn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerUpdateOverrideApn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23689,12 +26674,22 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveOverrideApn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveOverrideApn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerRemoveOverrideApn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23759,12 +26754,22 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetOverrideApns, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23845,12 +26850,22 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOverrideApnsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOverrideApnsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOverrideApnsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23910,12 +26925,22 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOverrideApnEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOverrideApnEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsOverrideApnEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -23978,6 +27003,13 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -23985,6 +27017,9 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24054,12 +27089,22 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalPrivateDns, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalPrivateDns, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetGlobalPrivateDns, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24127,12 +27172,22 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24194,12 +27249,22 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsHost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsHost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetGlobalPrivateDnsHost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24262,6 +27327,13 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -24269,6 +27341,9 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24334,6 +27409,11 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "Landroid/app/admin/StartInstallingUpdateCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallUpdateFromFile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerInstallUpdateFromFile, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -24423,12 +27503,22 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCalendarPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCalendarPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfileCalendarPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24502,12 +27592,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24582,6 +27682,13 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -24589,6 +27696,9 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -24646,6 +27756,13 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -24653,6 +27770,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -24722,12 +27842,22 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfilePackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfilePackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCrossProfilePackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24801,12 +27931,22 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetCrossProfilePackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -24880,6 +28020,13 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -24887,6 +28034,9 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetAllCrossProfilePackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -24954,12 +28104,22 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -25024,12 +28184,22 @@ func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedKiosk, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedKiosk, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsManagedKiosk, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -25081,12 +28251,22 @@ func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUnattendedManagedKiosk, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUnattendedManagedKiosk, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUnattendedManagedKiosk, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -25144,12 +28324,22 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -25224,12 +28414,22 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantForApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantForApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantForApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25304,12 +28504,22 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetKeyPairGrants, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -25375,12 +28585,22 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantToWifiAuth, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantToWifiAuth, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetKeyGrantToWifiAuth, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -25443,12 +28663,22 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -25509,12 +28739,22 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserControlDisabledPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserControlDisabledPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUserControlDisabledPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25592,12 +28832,22 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetUserControlDisabledPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25677,12 +28927,22 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25745,12 +29005,22 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25812,12 +29082,22 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25880,12 +29160,22 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPersonalAppsSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPersonalAppsSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetPersonalAppsSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -25945,12 +29235,22 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26013,12 +29313,22 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26077,12 +29387,22 @@ func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeDeviceCompliant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeDeviceCompliant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerAcknowledgeDeviceCompliant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -26129,12 +29449,22 @@ func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsComplianceAcknowledgementRequired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsComplianceAcknowledgementRequired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsComplianceAcknowledgementRequired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -26186,6 +29516,13 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -26193,6 +29530,9 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -26249,12 +29589,22 @@ func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNextOperationSafety, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNextOperationSafety, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetNextOperationSafety, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(operation)
@@ -26308,12 +29658,22 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSafeOperation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSafeOperation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsSafeOperation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -26369,12 +29729,22 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnrollmentSpecificId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnrollmentSpecificId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetEnrollmentSpecificId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -26431,6 +29801,13 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationIdForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationIdForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -26438,6 +29815,9 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetOrganizationIdForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -26495,12 +29875,22 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26571,12 +29961,22 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerProvisionFullyManagedDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerProvisionFullyManagedDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerProvisionFullyManagedDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26637,12 +30037,22 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26709,12 +30119,22 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDeviceOwnerType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26774,12 +30194,22 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDeviceOwnerType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -26840,6 +30270,13 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -26847,6 +30284,9 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -26896,12 +30336,22 @@ func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanAdminGrantSensorsPermissions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanAdminGrantSensorsPermissions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanAdminGrantSensorsPermissions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -26955,12 +30405,22 @@ func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUsbDataSignalingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUsbDataSignalingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetUsbDataSignalingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -27014,12 +30474,22 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsbDataSignalingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsbDataSignalingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsUsbDataSignalingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -27074,12 +30544,22 @@ func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanUsbDataSignalingBeDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanUsbDataSignalingBeDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCanUsbDataSignalingBeDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -27133,12 +30613,22 @@ func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -27191,12 +30681,22 @@ func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -27250,12 +30750,22 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetWifiSsidPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetWifiSsidPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetWifiSsidPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -27315,12 +30825,22 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetWifiSsidPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -27381,12 +30901,22 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsTheftDetectionTriggered, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsTheftDetectionTriggered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsTheftDetectionTriggered, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -27441,12 +30971,22 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerListForegroundAffiliatedUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -27517,12 +31057,22 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDrawables, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDrawables, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDrawables, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		if drawables == nil {
@@ -27593,12 +31143,22 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDrawables, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDrawables, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetDrawables, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		if drawableIds == nil {
@@ -27665,12 +31225,22 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDrawable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(drawableId)
@@ -27736,12 +31306,22 @@ func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDpcDownloaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDpcDownloaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDpcDownloaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -27794,12 +31374,22 @@ func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDpcDownloaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDpcDownloaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetDpcDownloaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteBool(downloaded)
@@ -27850,12 +31440,22 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStrings, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStrings, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetStrings, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		if strings == nil {
@@ -27926,12 +31526,22 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetStrings, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetStrings, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetStrings, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		if stringIds == nil {
@@ -27996,12 +31606,22 @@ func (p *DevicePolicyManagerProxy) GetString(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetString, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(stringId)
@@ -28061,12 +31681,22 @@ func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManageme
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -28113,12 +31743,22 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -28171,12 +31811,22 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetPolicyManagedProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -28258,12 +31908,22 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationExemptions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationExemptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetApplicationExemptions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackage)
@@ -28334,12 +31994,22 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetApplicationExemptions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -28409,12 +32079,22 @@ func (p *DevicePolicyManagerProxy) SetMtePolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMtePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMtePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMtePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(flag)
@@ -28468,12 +32148,22 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMtePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMtePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMtePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -28529,12 +32219,22 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -28590,12 +32290,22 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -28652,12 +32362,22 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetDevicePolicyState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -28715,12 +32435,22 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteBool(forceMigration)
@@ -28776,12 +32506,22 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceFinanced, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceFinanced, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerIsDeviceFinanced, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -28837,12 +32577,22 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -28897,12 +32647,22 @@ func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCalculateHasIncompatibleAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCalculateHasIncompatibleAccounts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerCalculateHasIncompatibleAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 	} else {
@@ -28952,12 +32712,22 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetContentProtectionPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetContentProtectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetContentProtectionPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -29021,12 +32791,22 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetContentProtectionPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetContentProtectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetContentProtectionPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -29091,12 +32871,22 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetSubscriptionIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -29166,12 +32956,22 @@ func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaxPolicyStorageLimit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaxPolicyStorageLimit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerSetMaxPolicyStorageLimit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -29225,12 +33025,22 @@ func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaxPolicyStorageLimit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaxPolicyStorageLimit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevicePolicyManager+"."+MethodIDevicePolicyManagerGetMaxPolicyStorageLimit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

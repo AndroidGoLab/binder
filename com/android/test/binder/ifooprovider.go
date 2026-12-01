@@ -58,6 +58,11 @@ func (p *FooProviderProxy) CreateFoo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,12 +135,22 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 	if _paramMap == nil {
 	} else {
@@ -187,12 +202,22 @@ func (p *FooProviderProxy) KillProcess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 	if _paramMap == nil {
 	} else {

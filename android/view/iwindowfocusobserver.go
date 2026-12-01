@@ -56,6 +56,11 @@ func (p *WindowFocusObserverProxy) FocusGained(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,6 +114,11 @@ func (p *WindowFocusObserverProxy) FocusLost(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

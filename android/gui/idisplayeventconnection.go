@@ -63,12 +63,22 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	if _err != nil {
 		return _outOutChannel, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outOutChannel, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 	if _paramMap == nil {
 	} else {
@@ -147,12 +157,22 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(count)
@@ -202,12 +222,22 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 	if _paramMap == nil {
 	} else {
@@ -243,12 +273,22 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 	if _paramMap == nil {
 	} else {
@@ -305,12 +345,22 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 	if _paramMap == nil {
 	} else {

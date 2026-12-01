@@ -74,12 +74,22 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialGetAttestationCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		if attestationApplicationId == nil {
@@ -173,12 +183,22 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialStartPersonalization, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialStartPersonalization, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialStartPersonalization, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(accessControlProfileCount)
@@ -246,12 +266,22 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddAccessControlProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -333,12 +363,22 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialBeginAddEntry, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialBeginAddEntry, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialBeginAddEntry, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		{
@@ -408,12 +448,22 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialAddEntryValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		if content == nil {
@@ -478,12 +528,22 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	if _err != nil {
 		return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outCredentialData, _outProofOfProvisioningSignature, fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialFinishAddingEntries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(credentialDataLen))
@@ -562,12 +622,22 @@ func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(expectedProofOfProvisioningSize)
@@ -619,12 +689,22 @@ func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWritableIdentityCredential+"."+MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
 	if _paramMap == nil {
 		if attestationKeyBlob == nil {

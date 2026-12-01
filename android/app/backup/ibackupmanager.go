@@ -237,6 +237,13 @@ func (p *BackupManagerProxy) DataChangedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerDataChangedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerDataChangedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -244,6 +251,9 @@ func (p *BackupManagerProxy) DataChangedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerDataChangedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -297,12 +307,22 @@ func (p *BackupManagerProxy) DataChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerDataChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerDataChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerDataChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -354,6 +374,13 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupDataForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupDataForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -361,6 +388,9 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupDataForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -418,12 +448,22 @@ func (p *BackupManagerProxy) ClearBackupData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerClearBackupData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(transportName)
@@ -478,6 +518,11 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "Landroid/app/backup/IBackupObserver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerInitializeTransportsForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerInitializeTransportsForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -574,6 +619,11 @@ func (p *BackupManagerProxy) AgentConnectedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnectedForUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnectedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -655,6 +705,11 @@ func (p *BackupManagerProxy) AgentConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -730,6 +785,13 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnectedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnectedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -737,6 +799,9 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnectedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -790,12 +855,22 @@ func (p *BackupManagerProxy) AgentDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAgentDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -847,6 +922,13 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstallForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstallForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -854,6 +936,9 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstallForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -911,12 +996,22 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerRestoreAtInstall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -970,6 +1065,13 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -977,6 +1079,9 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1030,6 +1135,13 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1037,6 +1149,9 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1090,12 +1205,22 @@ func (p *BackupManagerProxy) SetBackupEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteBool(isEnabled)
@@ -1146,6 +1271,13 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestoreForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestoreForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1153,6 +1285,9 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestoreForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1206,12 +1341,22 @@ func (p *BackupManagerProxy) SetAutoRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestore, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAutoRestore, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteBool(doAutoRestore)
@@ -1261,6 +1406,13 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1268,6 +1420,9 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1322,12 +1477,22 @@ func (p *BackupManagerProxy) IsBackupEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -1381,12 +1546,22 @@ func (p *BackupManagerProxy) SetBackupPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(currentPw)
@@ -1444,12 +1619,22 @@ func (p *BackupManagerProxy) HasBackupPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerHasBackupPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerHasBackupPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerHasBackupPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -1501,6 +1686,13 @@ func (p *BackupManagerProxy) BackupNowForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerBackupNowForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerBackupNowForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1508,6 +1700,9 @@ func (p *BackupManagerProxy) BackupNowForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBackupNowForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1557,12 +1752,22 @@ func (p *BackupManagerProxy) BackupNow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerBackupNow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerBackupNow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerBackupNow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -1619,6 +1824,13 @@ func (p *BackupManagerProxy) AdbBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAdbBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAdbBackup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1626,6 +1838,9 @@ func (p *BackupManagerProxy) AdbBackup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAdbBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1720,6 +1935,13 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerFullTransportBackupForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerFullTransportBackupForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1727,6 +1949,9 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerFullTransportBackupForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1794,6 +2019,13 @@ func (p *BackupManagerProxy) AdbRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAdbRestore, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAdbRestore, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1801,6 +2033,9 @@ func (p *BackupManagerProxy) AdbRestore(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerAdbRestore, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1858,6 +2093,11 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/app/backup/IFullBackupRestoreObserver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1952,6 +2192,11 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestore, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerAcknowledgeFullBackupOrRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2041,6 +2286,11 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Ljava/lang/String;", "Landroid/content/Intent;", "Ljava/lang/String;", "Landroid/content/Intent;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerUpdateTransportAttributesForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerUpdateTransportAttributesForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2146,6 +2396,13 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2153,6 +2410,9 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2207,12 +2467,22 @@ func (p *BackupManagerProxy) GetCurrentTransport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -2264,6 +2534,13 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportComponentForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportComponentForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2271,6 +2548,9 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetCurrentTransportComponentForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2330,6 +2610,13 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportsForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportsForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2337,6 +2624,9 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportsForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2404,12 +2694,22 @@ func (p *BackupManagerProxy) ListAllTransports(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransports, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransports, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransports, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -2474,6 +2774,13 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportComponentsForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportComponentsForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2481,6 +2788,9 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerListAllTransportComponentsForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2553,12 +2863,22 @@ func (p *BackupManagerProxy) GetTransportWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetTransportWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetTransportWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetTransportWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -2624,6 +2944,13 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2631,6 +2958,9 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2689,12 +3019,22 @@ func (p *BackupManagerProxy) SelectBackupTransport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(transport)
@@ -2751,6 +3091,11 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Landroid/app/backup/ISelectBackupTransportCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportAsyncForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSelectBackupTransportAsyncForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2838,6 +3183,11 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntentForUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntentForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2921,6 +3271,11 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetConfigurationIntent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2999,6 +3354,13 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationStringForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationStringForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3006,6 +3368,9 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationStringForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3064,12 +3429,22 @@ func (p *BackupManagerProxy) GetDestinationString(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationString, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationString, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetDestinationString, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(transport)
@@ -3125,6 +3500,11 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntentForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntentForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3209,6 +3589,11 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementIntent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3288,6 +3673,11 @@ func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementLabelForUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetDataManagementLabelForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3366,6 +3756,11 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerBeginRestoreSessionForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerBeginRestoreSessionForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3451,6 +3846,13 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerOpCompleteForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerOpCompleteForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3458,6 +3860,9 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerOpCompleteForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3515,12 +3920,22 @@ func (p *BackupManagerProxy) OpComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerOpComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerOpComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerOpComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(token)
@@ -3575,12 +3990,22 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupServiceActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupServiceActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetBackupServiceActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(whichUser)
@@ -3634,12 +4059,22 @@ func (p *BackupManagerProxy) IsBackupServiceActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupServiceActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupServiceActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsBackupServiceActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(whichUser)
@@ -3694,6 +4129,13 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsUserReadyForBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsUserReadyForBackup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3701,6 +4143,9 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsUserReadyForBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3756,6 +4201,13 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetAvailableRestoreTokenForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetAvailableRestoreTokenForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3763,6 +4215,9 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetAvailableRestoreTokenForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3821,6 +4276,13 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsAppEligibleForBackupForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerIsAppEligibleForBackupForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3828,6 +4290,9 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerIsAppEligibleForBackupForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3886,6 +4351,13 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerFilterAppsEligibleForBackupForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerFilterAppsEligibleForBackupForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3893,6 +4365,9 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerFilterAppsEligibleForBackupForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3981,6 +4456,11 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "Landroid/app/backup/IBackupObserver;", "Landroid/app/backup/IBackupManagerMonitor;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackupForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackupForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4094,6 +4574,11 @@ func (p *BackupManagerProxy) RequestBackup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerRequestBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4197,6 +4682,13 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackupsForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackupsForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4204,6 +4696,9 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackupsForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4253,12 +4748,22 @@ func (p *BackupManagerProxy) CancelBackups(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackups, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackups, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerCancelBackups, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 	} else {
@@ -4306,12 +4811,22 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetUserForAncestralSerialNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerGetUserForAncestralSerialNumber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerGetUserForAncestralSerialNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt64(ancestralSerialNumber)
@@ -4372,12 +4887,22 @@ func (p *BackupManagerProxy) SetAncestralSerialNumber(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetAncestralSerialNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerSetAncestralSerialNumber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerSetAncestralSerialNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteInt64(ancestralSerialNumber)
@@ -4429,12 +4954,22 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerExcludeKeysFromRestore, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerExcludeKeysFromRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerExcludeKeysFromRestore, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4503,12 +5038,22 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerReportDelayedRestoreResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupManager+"."+MethodIBackupManagerReportDelayedRestoreResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupManager+"."+MethodIBackupManagerReportDelayedRestoreResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

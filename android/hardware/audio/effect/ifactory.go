@@ -64,12 +64,22 @@ func (p *FactoryProxy) QueryEffects(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryEffects, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryQueryEffects, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	if _paramMap == nil {
 		if type_ != nil {
@@ -191,12 +201,22 @@ func (p *FactoryProxy) QueryProcessing(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryQueryProcessing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFactory+"."+MethodIFactoryQueryProcessing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	if _paramMap == nil {
 		if type_ != nil {
@@ -285,6 +305,11 @@ func (p *FactoryProxy) CreateEffect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryCreateEffect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -367,6 +392,11 @@ func (p *FactoryProxy) DestroyEffect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/IEffect;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryDestroyEffect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFactory+"."+MethodIFactoryDestroyEffect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

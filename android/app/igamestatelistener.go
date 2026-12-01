@@ -53,6 +53,13 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -60,6 +67,9 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameStateListener)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

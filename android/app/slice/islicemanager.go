@@ -87,6 +87,11 @@ func (p *SliceManagerProxy) PinSlice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerPinSlice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerPinSlice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,6 +202,11 @@ func (p *SliceManagerProxy) UnpinSlice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -281,12 +291,22 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -343,6 +363,11 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -445,6 +470,11 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -536,12 +566,22 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	if _paramMap == nil {
 		_data.WriteInt32(user)
@@ -598,12 +638,22 @@ func (p *SliceManagerProxy) ApplyRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	if _paramMap == nil {
 		_data.WriteByteArray(payload)
@@ -659,6 +709,11 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -742,6 +797,11 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -827,6 +887,11 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -936,6 +1001,11 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

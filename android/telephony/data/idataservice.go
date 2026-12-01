@@ -93,12 +93,22 @@ func (p *DataServiceProxy) CreateDataServiceProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceCreateDataServiceProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceCreateDataServiceProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceCreateDataServiceProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)
@@ -138,12 +148,22 @@ func (p *DataServiceProxy) RemoveDataServiceProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRemoveDataServiceProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRemoveDataServiceProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataService+"."+MethodIDataServiceRemoveDataServiceProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)
@@ -197,6 +217,11 @@ func (p *DataServiceProxy) SetupDataCall(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/telephony/data/DataProfile;", "Z", "Z", "I", "Landroid/net/LinkProperties;", "I", "Landroid/telephony/data/NetworkSliceInfo;", "Landroid/telephony/data/TrafficDescriptor;", "Z", "Landroid/telephony/data/IDataServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceSetupDataCall, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceSetupDataCall, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -306,6 +331,11 @@ func (p *DataServiceProxy) DeactivateDataCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceDeactivateDataCall, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceDeactivateDataCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -371,6 +401,11 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/data/DataProfile;", "Z", "Landroid/telephony/data/IDataServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceSetInitialAttachApn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceSetInitialAttachApn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -443,6 +478,11 @@ func (p *DataServiceProxy) SetDataProfile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;", "Z", "Landroid/telephony/data/IDataServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceSetDataProfile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceSetDataProfile, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -528,6 +568,11 @@ func (p *DataServiceProxy) RequestDataCallList(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRequestDataCallList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRequestDataCallList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -585,6 +630,11 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/data/IDataServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRegisterForDataCallListChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRegisterForDataCallListChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -644,6 +694,11 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceUnregisterForDataCallListChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceUnregisterForDataCallListChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -702,6 +757,11 @@ func (p *DataServiceProxy) StartHandover(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/telephony/data/IDataServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceStartHandover, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceStartHandover, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -765,6 +825,11 @@ func (p *DataServiceProxy) CancelHandover(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceCancelHandover, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceCancelHandover, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -826,6 +891,11 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRegisterForUnthrottleApn, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRegisterForUnthrottleApn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -883,6 +953,11 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/data/IDataServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceUnregisterForUnthrottleApn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceUnregisterForUnthrottleApn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -942,6 +1017,11 @@ func (p *DataServiceProxy) RequestNetworkValidation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Lcom/android/internal/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRequestNetworkValidation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataService+"."+MethodIDataServiceRequestNetworkValidation, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

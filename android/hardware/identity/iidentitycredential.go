@@ -94,12 +94,22 @@ func (p *IdentityCredentialProxy) DeleteCredential(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredential, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredential, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredential, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 	} else {
@@ -151,12 +161,22 @@ func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateEphemeralKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateEphemeralKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateEphemeralKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 	} else {
@@ -209,12 +229,22 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetReaderEphemeralPublicKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		if publicKey == nil {
@@ -272,12 +302,22 @@ func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateAuthChallenge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateAuthChallenge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialCreateAuthChallenge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 	} else {
@@ -336,12 +376,22 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieval, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		{
@@ -477,12 +527,22 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialStartRetrieveEntryValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteString16(nameSpace)
@@ -552,12 +612,22 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialRetrieveEntryValue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		if encryptedContent == nil {
@@ -622,12 +692,22 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 	if _err != nil {
 		return _outMac, _outDeviceNameSpaces, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outMac, _outDeviceNameSpaces, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrieval, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(macLen))
@@ -706,12 +786,22 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	if _err != nil {
 		return _result, _outSigningKeyBlob, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outSigningKeyBlob, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialGenerateSigningKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(signingKeyBlobLen))
@@ -788,12 +878,22 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetRequestedNamespaces, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		{
@@ -860,12 +960,22 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialSetVerificationToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -922,12 +1032,22 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialDeleteCredentialWithChallenge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		if challenge == nil {
@@ -991,12 +1111,22 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialProveOwnership, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		if challenge == nil {
@@ -1059,6 +1189,11 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialUpdateCredential, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialUpdateCredential, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1135,12 +1270,22 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	if _err != nil {
 		return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outMac, _outDeviceNameSpaces, _outEcdsaSignature, fmt.Errorf("%s: %w", DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIdentityCredential+"."+MethodIIdentityCredentialFinishRetrievalWithSignature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(macLen))

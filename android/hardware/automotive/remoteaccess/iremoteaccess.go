@@ -87,12 +87,22 @@ func (p *RemoteAccessProxy) GetVehicleId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 	} else {
@@ -144,12 +154,22 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 	} else {
@@ -201,12 +221,22 @@ func (p *RemoteAccessProxy) GetProcessorId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 	} else {
@@ -259,6 +289,11 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/remoteaccess/IRemoteTaskCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -331,12 +366,22 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 	} else {
@@ -384,12 +429,22 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -445,12 +500,22 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 	} else {
@@ -502,12 +567,22 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 	} else {
@@ -574,12 +649,22 @@ func (p *RemoteAccessProxy) ScheduleTask(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -637,12 +722,22 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 		_data.WriteString16(clientId)
@@ -696,12 +791,22 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 		_data.WriteString16(clientId)
@@ -753,12 +858,22 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 		_data.WriteString16(clientId)
@@ -817,12 +932,22 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 	if _paramMap == nil {
 		_data.WriteString16(clientId)

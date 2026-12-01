@@ -68,6 +68,11 @@ func (p *MediaSession2Proxy) Connect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2Connect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2Connect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,6 +139,11 @@ func (p *MediaSession2Proxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2Disconnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2Disconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,6 +206,11 @@ func (p *MediaSession2Proxy) SendSessionCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/Controller2Link;", "I", "Landroid/media/Session2Command;", "Landroid/os/Bundle;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2SendSessionCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2SendSessionCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -274,6 +289,11 @@ func (p *MediaSession2Proxy) CancelSessionCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/Controller2Link;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2CancelSessionCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaSession2+"."+MethodIMediaSession2CancelSessionCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

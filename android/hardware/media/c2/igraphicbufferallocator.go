@@ -58,12 +58,22 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorAllocate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -130,12 +140,22 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorDeallocate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 	if _paramMap == nil {
 		_data.WriteInt64(id)
@@ -190,12 +210,22 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferAllocator+"."+MethodIGraphicBufferAllocatorGetWaitableFd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 	if _paramMap == nil {
 	} else {

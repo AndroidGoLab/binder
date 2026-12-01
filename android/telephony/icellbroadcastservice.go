@@ -64,12 +64,22 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)
@@ -114,12 +124,22 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)
@@ -168,6 +188,11 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -253,6 +278,11 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

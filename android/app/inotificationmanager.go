@@ -516,6 +516,13 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelAllNotifications, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelAllNotifications, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -523,6 +530,9 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelAllNotifications, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -578,12 +588,22 @@ func (p *NotificationManagerProxy) ClearData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerClearData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerClearData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerClearData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -646,6 +666,11 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IBinder;", "Ljava/lang/CharSequence;", "I", "Z", "I", "Landroid/app/ITransientNotificationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueTextToast, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueTextToast, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -747,6 +772,11 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueToast, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueToast, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -840,6 +870,11 @@ func (p *NotificationManagerProxy) CancelToast(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelToast, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelToast, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -916,6 +951,11 @@ func (p *NotificationManagerProxy) FinishToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerFinishToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerFinishToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -996,6 +1036,11 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/app/Notification;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueNotificationWithTag, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerEnqueueNotificationWithTag, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1090,6 +1135,13 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationWithTag, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationWithTag, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1097,6 +1149,9 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationWithTag, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1160,12 +1215,22 @@ func (p *NotificationManagerProxy) IsInCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsInCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsInCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsInCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1226,12 +1291,22 @@ func (p *NotificationManagerProxy) SetShowBadge(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetShowBadge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetShowBadge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetShowBadge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1289,12 +1364,22 @@ func (p *NotificationManagerProxy) CanShowBadge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanShowBadge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanShowBadge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanShowBadge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1354,12 +1439,22 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidMsg, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidMsg, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidMsg, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1419,12 +1514,22 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsInInvalidMsgState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsInInvalidMsgState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsInInvalidMsgState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1484,12 +1589,22 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasUserDemotedInvalidMsgApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasUserDemotedInvalidMsgApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasUserDemotedInvalidMsgApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1550,12 +1665,22 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetInvalidMsgAppDemoted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetInvalidMsgAppDemoted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetInvalidMsgAppDemoted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1613,12 +1738,22 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidBubble, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidBubble, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasSentValidBubble, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1679,12 +1814,22 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1743,12 +1888,22 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1806,12 +1961,22 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabledForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabledForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabledForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1870,12 +2035,22 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreNotificationsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1931,12 +2106,22 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPackageImportance, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPackageImportance, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPackageImportance, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1993,12 +2178,22 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsImportanceLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsImportanceLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsImportanceLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2057,12 +2252,22 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedAssistantAdjustments, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2131,12 +2336,22 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerShouldHideSilentStatusIcons, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerShouldHideSilentStatusIcons, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerShouldHideSilentStatusIcons, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -2192,12 +2407,22 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetHideSilentStatusIcons, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetHideSilentStatusIcons, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetHideSilentStatusIcons, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteBool(hide)
@@ -2250,12 +2475,22 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetBubblesAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetBubblesAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetBubblesAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2312,12 +2547,22 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2373,12 +2618,22 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreBubblesEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2441,12 +2696,22 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBubblePreferenceForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBubblePreferenceForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBubblePreferenceForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2506,12 +2771,22 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelGroups, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelGroups, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelGroups, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2572,12 +2847,22 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2639,12 +2924,22 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCreateNotificationChannelsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2707,12 +3002,22 @@ func (p *NotificationManagerProxy) GetConversations(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteBool(onlyImportant)
@@ -2774,12 +3079,22 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2845,12 +3160,22 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -2919,12 +3244,22 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(groupId)
@@ -2994,12 +3329,22 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -3070,12 +3415,22 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -3141,12 +3496,22 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -3211,6 +3576,11 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/app/NotificationChannel;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelForPackage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelForPackage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3294,12 +3664,22 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnlockNotificationChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnlockNotificationChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnlockNotificationChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -3355,12 +3735,22 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnlockAllNotificationChannels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnlockAllNotificationChannels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUnlockAllNotificationChannels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -3410,6 +3800,11 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannel, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3503,6 +3898,11 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConversationNotificationChannel, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3602,6 +4002,11 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateConversationNotificationChannelForPackage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCreateConversationNotificationChannelForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3689,6 +4094,11 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelForPackage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3781,12 +4191,22 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -3841,6 +4261,13 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3848,6 +4275,9 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -3916,12 +4346,22 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -3990,12 +4430,22 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNumNotificationChannelsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNumNotificationChannelsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNumNotificationChannelsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4058,12 +4508,22 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDeletedChannelCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDeletedChannelCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDeletedChannelCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4123,12 +4583,22 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBlockedChannelCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBlockedChannelCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBlockedChannelCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4188,12 +4658,22 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannelGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannelGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationChannelGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4248,12 +4728,22 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4317,12 +4807,22 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroups, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4384,12 +4884,22 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerOnlyHasDefaultChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerOnlyHasDefaultChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerOnlyHasDefaultChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4447,12 +4957,22 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreChannelsBypassingDnd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAreChannelsBypassingDnd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAreChannelsBypassingDnd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -4506,12 +5026,22 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsBypassingDnd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4575,12 +5105,22 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsPackagePaused, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsPackagePaused, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsPackagePaused, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4638,12 +5178,22 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationHistoryItem, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationHistoryItem, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerDeleteNotificationHistoryItem, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4700,6 +5250,13 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsPermissionFixed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsPermissionFixed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4707,6 +5264,9 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsPermissionFixed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -4764,12 +5324,22 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSilenceNotificationSound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSilenceNotificationSound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSilenceNotificationSound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -4817,6 +5387,11 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotifications, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4910,6 +5485,11 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5007,6 +5587,11 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotifications, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5109,6 +5694,11 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5210,12 +5800,22 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationHistory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -5281,6 +5881,11 @@ func (p *NotificationManagerProxy) RegisterListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRegisterListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRegisterListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5368,6 +5973,11 @@ func (p *NotificationManagerProxy) UnregisterListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5446,6 +6056,11 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5529,6 +6144,11 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationsFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCancelNotificationsFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5622,6 +6242,11 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilContextFromListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilContextFromListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5703,6 +6328,11 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilFromListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSnoozeNotificationUntilFromListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5781,12 +6411,22 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindListener, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindListener, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5843,6 +6483,11 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5916,12 +6561,22 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListenerComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListenerComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindListenerComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5978,12 +6633,22 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRequestBindProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6040,6 +6705,11 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/IConditionProvider;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindProvider, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestUnbindProvider, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6114,6 +6784,11 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsShownFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationsShownFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6206,6 +6881,11 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "[Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetActiveNotificationsFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6311,6 +6991,11 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6397,6 +7082,11 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerClearRequestedListenerHints, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerClearRequestedListenerHints, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6470,6 +7160,11 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestHintsFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestHintsFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6547,6 +7242,11 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6623,12 +7323,22 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListenerNoToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListenerNoToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetHintsFromListenerNoToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -6682,6 +7392,11 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestInterruptionFilterFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRequestInterruptionFilterFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6758,6 +7473,11 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetInterruptionFilterFromListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetInterruptionFilterFromListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6838,6 +7558,11 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetOnNotificationPostedTrimFromListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetOnNotificationPostedTrimFromListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6915,12 +7640,22 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetInterruptionFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetInterruptionFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetInterruptionFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -6980,6 +7715,11 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/NotificationChannelGroup;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -7078,6 +7818,11 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7173,6 +7918,11 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -7271,6 +8021,11 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7367,6 +8122,11 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7450,6 +8210,11 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentFromAssistant, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentFromAssistant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7532,6 +8297,11 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentsFromAssistant, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyAdjustmentsFromAssistant, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -7630,6 +8400,11 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromAssistant, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromAssistant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7707,6 +8482,11 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromSystemListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnsnoozeNotificationFromSystemListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7781,12 +8561,22 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEffectsSuppressor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -7844,6 +8634,11 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerMatchesCallFilter, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerMatchesCallFilter, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -7924,12 +8719,22 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCleanUpCallersAfter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCleanUpCallersAfter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCleanUpCallersAfter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt64(timeThreshold)
@@ -7980,12 +8785,22 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsSystemConditionProviderEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsSystemConditionProviderEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsSystemConditionProviderEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -8041,12 +8856,22 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGranted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGranted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGranted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8108,6 +8933,13 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8115,6 +8947,9 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8179,12 +9014,22 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationAssistantAccessGranted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationAssistantAccessGranted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationAssistantAccessGranted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8248,12 +9093,22 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGranted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGranted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGranted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8317,12 +9172,22 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGranted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGranted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGranted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8384,6 +9249,13 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8391,6 +9263,9 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8457,6 +9332,13 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8464,6 +9346,9 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8525,12 +9410,22 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListenerPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -8595,6 +9490,13 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8602,6 +9504,9 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetEnabledNotificationListeners, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -8674,6 +9579,13 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8681,6 +9593,9 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistantForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -8740,12 +9655,22 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAllowedNotificationAssistant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -8802,12 +9727,22 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultNotificationAssistant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -8865,6 +9800,13 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNASMigrationDoneAndResetDefault, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNASMigrationDoneAndResetDefault, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8872,6 +9814,9 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNASMigrationDoneAndResetDefault, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -8925,6 +9870,13 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasEnabledNotificationListener, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerHasEnabledNotificationListener, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -8932,6 +9884,9 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerHasEnabledNotificationListener, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -8989,12 +9944,22 @@ func (p *NotificationManagerProxy) GetZenMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -9046,12 +10011,22 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenModeConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -9108,12 +10083,22 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetConsolidatedNotificationPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -9174,6 +10159,11 @@ func (p *NotificationManagerProxy) SetZenMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/Uri;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetZenMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetZenMode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9241,6 +10231,11 @@ func (p *NotificationManagerProxy) NotifyConditions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/service/notification/IConditionProvider;", "[Landroid/service/notification/Condition;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerNotifyConditions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerNotifyConditions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9321,12 +10316,22 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGranted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGranted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGranted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -9382,12 +10387,22 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -9450,12 +10465,22 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -9518,12 +10543,22 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -9580,12 +10615,22 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGranted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGranted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGranted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -9640,6 +10685,13 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -9647,6 +10699,9 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -9702,12 +10757,22 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetDefaultZenPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -9765,12 +10830,22 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRule, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -9830,12 +10905,22 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRules, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -9906,12 +10991,22 @@ func (p *NotificationManagerProxy) GetZenRules(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetZenRules, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -9984,12 +11079,22 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAddAutomaticZenRule, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerAddAutomaticZenRule, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerAddAutomaticZenRule, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10059,12 +11164,22 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateAutomaticZenRule, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUpdateAutomaticZenRule, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerUpdateAutomaticZenRule, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -10133,12 +11248,22 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRule, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRule, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRule, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -10198,12 +11323,22 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRules, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRules, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerRemoveAutomaticZenRules, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -10262,12 +11397,22 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRuleInstanceCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetRuleInstanceCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetRuleInstanceCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10329,12 +11474,22 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRuleState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRuleState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAutomaticZenRuleState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -10391,12 +11546,22 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetAutomaticZenRuleState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetAutomaticZenRuleState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetAutomaticZenRuleState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -10456,12 +11621,22 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetBackupPayload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(user)
@@ -10518,12 +11693,22 @@ func (p *NotificationManagerProxy) ApplyRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyRestore, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerApplyRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerApplyRestore, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteByteArray(payload)
@@ -10577,6 +11762,13 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -10584,6 +11776,9 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetAppActiveNotifications, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -10648,12 +11843,22 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationDelegate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationDelegate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetNotificationDelegate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -10707,12 +11912,22 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationDelegate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationDelegate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetNotificationDelegate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -10769,6 +11984,13 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanNotifyAsPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanNotifyAsPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -10776,6 +11998,9 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerCanNotifyAsPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -10837,6 +12062,11 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanUseFullScreenIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerCanUseFullScreenIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -10917,12 +12147,22 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetPrivateNotificationsAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetPrivateNotificationsAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetPrivateNotificationsAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteBool(allow)
@@ -10972,12 +12212,22 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPrivateNotificationsAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetPrivateNotificationsAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetPrivateNotificationsAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 	} else {
@@ -11032,12 +12282,22 @@ func (p *NotificationManagerProxy) PullStats(
 	if _err != nil {
 		return _result, _outStats, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outStats, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerPullStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt64(startNs)
@@ -11144,6 +12404,13 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11151,6 +12418,9 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerGetListenerFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11221,6 +12491,13 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetListenerFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetListenerFilter, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -11228,6 +12505,9 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetListenerFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11298,6 +12578,11 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/INotificationListener;", "I", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerMigrateNotificationFilter, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerMigrateNotificationFilter, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -11391,12 +12676,22 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetToastRateLimitingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerSetToastRateLimitingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationManager+"."+MethodINotificationManagerSetToastRateLimitingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -11449,6 +12744,11 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/ICallNotificationEventCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRegisterCallNotificationEventListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerRegisterCallNotificationEventListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -11536,6 +12836,11 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/ICallNotificationEventCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterCallNotificationEventListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINotificationManager+"."+MethodINotificationManagerUnregisterCallNotificationEventListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

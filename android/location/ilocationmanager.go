@@ -240,6 +240,13 @@ func (p *LocationManagerProxy) GetLastLocation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -247,6 +254,9 @@ func (p *LocationManagerProxy) GetLastLocation(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetLastLocation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -326,6 +336,11 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/location/LocationRequest;", "Landroid/location/ILocationCallback;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetCurrentLocation, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -434,6 +449,11 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationListener, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -529,6 +549,11 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -604,6 +629,11 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/location/LocationRequest;", "Landroid/app/PendingIntent;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationPendingIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterLocationPendingIntent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -699,6 +729,11 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationPendingIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterLocationPendingIntent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -773,12 +808,22 @@ func (p *LocationManagerProxy) InjectLocation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerInjectLocation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerInjectLocation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerInjectLocation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -837,6 +882,11 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/location/ILocationListener;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRequestListenerFlush, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRequestListenerFlush, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -918,6 +968,11 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/PendingIntent;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRequestPendingIntentFlush, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRequestPendingIntentFlush, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1001,6 +1056,11 @@ func (p *LocationManagerProxy) RequestGeofence(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/Geofence;", "Landroid/app/PendingIntent;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRequestGeofence, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRequestGeofence, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1093,6 +1153,11 @@ func (p *LocationManagerProxy) RemoveGeofence(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGeofence, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1166,12 +1231,22 @@ func (p *LocationManagerProxy) IsGeocodeAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsGeocodeAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsGeocodeAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsGeocodeAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -1225,6 +1300,11 @@ func (p *LocationManagerProxy) ReverseGeocode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/provider/ReverseGeocodeRequest;", "Landroid/location/provider/IGeocodeCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerReverseGeocode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerReverseGeocode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1309,6 +1389,11 @@ func (p *LocationManagerProxy) ForwardGeocode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerForwardGeocode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerForwardGeocode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1389,12 +1474,22 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -1451,12 +1546,22 @@ func (p *LocationManagerProxy) GetGnssYearOfHardware(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssYearOfHardware, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssYearOfHardware, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssYearOfHardware, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -1508,12 +1613,22 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssHardwareModelName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssHardwareModelName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssHardwareModelName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -1565,12 +1680,22 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssAntennaInfos, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -1643,6 +1768,11 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/IGnssStatusListener;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssStatusCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssStatusCallback, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1727,6 +1857,11 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssStatusCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssStatusCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1801,6 +1936,11 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/IGnssNmeaListener;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssNmeaCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRegisterGnssNmeaCallback, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1885,6 +2025,11 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssNmeaCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerUnregisterGnssNmeaCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1960,6 +2105,11 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/GnssMeasurementRequest;", "Landroid/location/IGnssMeasurementsListener;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddGnssMeasurementsListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddGnssMeasurementsListener, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2053,6 +2203,11 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssMeasurementsListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssMeasurementsListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2125,12 +2280,22 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerInjectGnssMeasurementCorrections, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerInjectGnssMeasurementCorrections, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerInjectGnssMeasurementCorrections, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2189,6 +2354,11 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/IGnssNavigationMessageListener;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddGnssNavigationMessageListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddGnssNavigationMessageListener, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2273,6 +2443,11 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssNavigationMessageListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssNavigationMessageListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2347,6 +2522,11 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/IGnssAntennaInfoListener;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddGnssAntennaInfoListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddGnssAntennaInfoListener, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2431,6 +2611,11 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssAntennaInfoListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveGnssAntennaInfoListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2503,6 +2688,11 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/provider/IProviderRequestListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddProviderRequestListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddProviderRequestListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2577,6 +2767,11 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveProviderRequestListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveProviderRequestListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2648,12 +2843,22 @@ func (p *LocationManagerProxy) GetGnssBatchSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssBatchSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssBatchSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssBatchSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -2709,6 +2914,11 @@ func (p *LocationManagerProxy) StartGnssBatch(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/location/ILocationListener;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerStartGnssBatch, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerStartGnssBatch, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2794,12 +3004,22 @@ func (p *LocationManagerProxy) FlushGnssBatch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerFlushGnssBatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerFlushGnssBatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerFlushGnssBatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -2846,12 +3066,22 @@ func (p *LocationManagerProxy) StopGnssBatch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerStopGnssBatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerStopGnssBatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerStopGnssBatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -2899,12 +3129,22 @@ func (p *LocationManagerProxy) HasProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerHasProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerHasProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerHasProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -2959,12 +3199,22 @@ func (p *LocationManagerProxy) GetAllProviders(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetAllProviders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -3031,12 +3281,22 @@ func (p *LocationManagerProxy) GetProviders(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3115,12 +3375,22 @@ func (p *LocationManagerProxy) GetBestProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBestProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBestProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetBestProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3185,12 +3455,22 @@ func (p *LocationManagerProxy) GetProviderProperties(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviderProperties, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -3252,6 +3532,13 @@ func (p *LocationManagerProxy) IsProviderPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsProviderPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsProviderPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3259,6 +3546,9 @@ func (p *LocationManagerProxy) IsProviderPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsProviderPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -3320,12 +3610,22 @@ func (p *LocationManagerProxy) GetProviderPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetProviderPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -3394,12 +3694,22 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -3449,12 +3759,22 @@ func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetExtraLocationControllerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetExtraLocationControllerPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetExtraLocationControllerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -3507,12 +3827,22 @@ func (p *LocationManagerProxy) SetExtraLocationControllerPackageEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackageEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackageEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetExtraLocationControllerPackageEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -3562,12 +3892,22 @@ func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsExtraLocationControllerPackageEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsExtraLocationControllerPackageEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsExtraLocationControllerPackageEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -3620,6 +3960,13 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsProviderEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsProviderEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3627,6 +3974,9 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsProviderEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -3684,6 +4034,13 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsLocationEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsLocationEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3691,6 +4048,9 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsLocationEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3746,6 +4106,13 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetLocationEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetLocationEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3753,6 +4120,9 @@ func (p *LocationManagerProxy) SetLocationEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetLocationEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -3805,6 +4175,13 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsAdasGnssLocationEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsAdasGnssLocationEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3812,6 +4189,9 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsAdasGnssLocationEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3867,6 +4247,13 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetAdasGnssLocationEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetAdasGnssLocationEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3874,6 +4261,9 @@ func (p *LocationManagerProxy) SetAdasGnssLocationEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetAdasGnssLocationEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -3926,12 +4316,22 @@ func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsAutomotiveGnssSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerIsAutomotiveGnssSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerIsAutomotiveGnssSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -3984,12 +4384,22 @@ func (p *LocationManagerProxy) SetAutomotiveGnssSuspended(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetAutomotiveGnssSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetAutomotiveGnssSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetAutomotiveGnssSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteBool(suspended)
@@ -4043,6 +4453,13 @@ func (p *LocationManagerProxy) AddTestProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddTestProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerAddTestProvider, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4050,6 +4467,9 @@ func (p *LocationManagerProxy) AddTestProvider(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerAddTestProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -4133,6 +4553,13 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveTestProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerRemoveTestProvider, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4140,6 +4567,9 @@ func (p *LocationManagerProxy) RemoveTestProvider(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerRemoveTestProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -4198,6 +4628,13 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderLocation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderLocation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4205,6 +4642,9 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderLocation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -4272,6 +4712,13 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4279,6 +4726,9 @@ func (p *LocationManagerProxy) SetTestProviderEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerSetTestProviderEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -4337,12 +4787,22 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetGnssTimeMillis, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -4403,6 +4863,11 @@ func (p *LocationManagerProxy) SendExtraCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _outExtras, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _outExtras, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerSendExtraCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4513,12 +4978,22 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetBackgroundThrottlingWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -4583,12 +5058,22 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetIgnoreSettingsAllowlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {
@@ -4645,12 +5130,22 @@ func (p *LocationManagerProxy) GetAdasAllowlist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationManager+"."+MethodILocationManagerGetAdasAllowlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	if _paramMap == nil {
 	} else {

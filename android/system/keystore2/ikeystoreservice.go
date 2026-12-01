@@ -78,6 +78,11 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -154,6 +159,11 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -241,12 +251,22 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -310,12 +330,22 @@ func (p *KeystoreServiceProxy) ListEntries(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(domain))
@@ -392,12 +422,22 @@ func (p *KeystoreServiceProxy) DeleteKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -456,12 +496,22 @@ func (p *KeystoreServiceProxy) Grant(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -535,12 +585,22 @@ func (p *KeystoreServiceProxy) Ungrant(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -601,12 +661,22 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(domain))
@@ -667,12 +737,22 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(domain))

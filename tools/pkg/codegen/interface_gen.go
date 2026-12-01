@@ -1412,6 +1412,19 @@ func writeProxyMethod(
 		f.P("\tif _err != nil {")
 		f.P("\t\treturn %sfmt.Errorf(\"%%s: %%w\", %s, _err)", results, operation)
 		f.P("\t}")
+		if !needsContext {
+			f.P("\tvar _adaptedAPI int")
+		}
+		f.P("\tif binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {")
+		api := "_capabilities.APILevel"
+		if !needsContext {
+			f.P("\t\t_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel")
+			api = "_adaptedAPI"
+		}
+		f.P("\t\tif _err := binder.CheckBinderDefaultAPI(%s); _err != nil {", api)
+		f.P("\t\t\treturn %sfmt.Errorf(\"%%s: %%w\", %s, _err)", results, operation)
+		f.P("\t\t}")
+		f.P("\t}")
 	}
 
 	// Retrieve caller identity when any parameters are auto-filled.
@@ -1427,6 +1440,9 @@ func writeProxyMethod(
 		f.P("\t_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)")
 		f.P("\t_data.SetWireFeatures(_capabilities.WireFeatures)")
 		f.P("\t_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))")
+	}
+	if !needsContext && !rawCaptureByID {
+		f.P("\tif _adaptedAPI != 0 { _data.SetTargetAPILevel(_adaptedAPI) }")
 	}
 	f.P("\t_data.WriteInterfaceToken(%s)", descriptorConst)
 

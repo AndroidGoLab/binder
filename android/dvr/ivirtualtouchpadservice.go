@@ -67,12 +67,22 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceAttach, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	if _paramMap == nil {
 	} else {
@@ -119,12 +129,22 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceDetach, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	if _paramMap == nil {
 	} else {
@@ -175,12 +195,22 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceTouch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	if _paramMap == nil {
 		_data.WriteInt32(touchpad)
@@ -241,12 +271,22 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceButtonState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	if _paramMap == nil {
 		_data.WriteInt32(touchpad)
@@ -302,12 +342,22 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualTouchpadService+"."+MethodIVirtualTouchpadServiceScroll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 	if _paramMap == nil {
 		_data.WriteInt32(touchpad)

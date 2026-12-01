@@ -189,12 +189,22 @@ func (p *AccountManagerProxy) GetPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -257,12 +267,22 @@ func (p *AccountManagerProxy) GetUserData(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -326,6 +346,13 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -333,6 +360,9 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -407,6 +437,13 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -414,6 +451,9 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -494,6 +534,13 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -501,6 +548,9 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteString16(type_)
@@ -580,6 +630,13 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -587,6 +644,9 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteString16(accountType)
@@ -668,6 +728,11 @@ func (p *AccountManagerProxy) HasFeatures(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "[Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -777,6 +842,11 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -875,6 +945,11 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -975,6 +1050,11 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1073,6 +1153,11 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1161,12 +1246,22 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1231,6 +1326,11 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1320,12 +1420,22 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteString16(accountType)
@@ -1380,12 +1490,22 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1452,12 +1572,22 @@ func (p *AccountManagerProxy) SetAuthToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1521,12 +1651,22 @@ func (p *AccountManagerProxy) SetPassword(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1586,12 +1726,22 @@ func (p *AccountManagerProxy) ClearPassword(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1650,12 +1800,22 @@ func (p *AccountManagerProxy) SetUserData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1721,12 +1881,22 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1797,6 +1967,11 @@ func (p *AccountManagerProxy) GetAuthToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1902,6 +2077,11 @@ func (p *AccountManagerProxy) AddAccount(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2015,6 +2195,11 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2132,6 +2317,11 @@ func (p *AccountManagerProxy) UpdateCredentials(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2231,6 +2421,11 @@ func (p *AccountManagerProxy) EditProperties(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2312,6 +2507,11 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;", "Z", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2410,12 +2610,22 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2479,6 +2689,11 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2558,6 +2773,13 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2565,6 +2787,9 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(parentUserId)
@@ -2623,6 +2848,11 @@ func (p *AccountManagerProxy) RenameAccount(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2708,12 +2938,22 @@ func (p *AccountManagerProxy) GetPreviousName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2780,6 +3020,11 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2893,6 +3138,11 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2993,6 +3243,11 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3090,12 +3345,22 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3159,6 +3424,11 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3244,12 +3514,22 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3330,6 +3610,11 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/util/Map;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3447,12 +3732,22 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3521,12 +3816,22 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3592,12 +3897,22 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -3672,6 +3987,13 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3679,6 +4001,9 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		if accountTypes == nil {
@@ -3746,6 +4071,13 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3753,6 +4085,9 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		if accountTypes == nil {
@@ -3822,12 +4157,22 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3903,6 +4248,11 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4000,12 +4350,22 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	if _paramMap == nil {
 		_data.WriteString16(token)

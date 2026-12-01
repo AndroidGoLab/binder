@@ -97,6 +97,13 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -104,6 +111,9 @@ func (p *GameManagerServiceProxy) GetGameMode(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -163,6 +173,13 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -170,6 +187,9 @@ func (p *GameManagerServiceProxy) SetGameMode(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -226,6 +246,13 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -233,6 +260,9 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -304,6 +334,13 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -311,6 +348,9 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -369,6 +409,13 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -376,6 +423,9 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -430,6 +480,13 @@ func (p *GameManagerServiceProxy) SetGameState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -437,6 +494,9 @@ func (p *GameManagerServiceProxy) SetGameState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -499,6 +559,13 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -506,6 +573,9 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -569,12 +639,22 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -627,6 +707,13 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -634,6 +721,9 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -694,6 +784,13 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -701,6 +798,9 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -763,6 +863,13 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -770,6 +877,9 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -832,6 +942,11 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IGameModeListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -906,6 +1021,11 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -978,6 +1098,11 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IGameStateListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1052,6 +1177,11 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1124,12 +1254,22 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	if _paramMap == nil {
 		_data.WriteBool(isEnabled)

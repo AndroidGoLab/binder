@@ -54,12 +54,22 @@ func (p *LoudnessCodecUpdatesDispatcherProxy) DispatchLoudnessCodecParameterChan
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILoudnessCodecUpdatesDispatcher+"."+MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILoudnessCodecUpdatesDispatcher+"."+MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILoudnessCodecUpdatesDispatcher+"."+MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILoudnessCodecUpdatesDispatcher)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)

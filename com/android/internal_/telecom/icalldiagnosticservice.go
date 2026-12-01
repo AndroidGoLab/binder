@@ -79,6 +79,11 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceSetAdapter, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceSetAdapter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -132,6 +137,11 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/ParcelableCall;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceInitializeDiagnosticCall, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceInitializeDiagnosticCall, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -189,6 +199,11 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCall, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -244,12 +259,22 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCallAudioState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCallAudioState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceUpdateCallAudioState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -295,12 +320,22 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceRemoveDiagnosticCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceRemoveDiagnosticCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceRemoveDiagnosticCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	if _paramMap == nil {
 		_data.WriteString16(callId)
@@ -342,12 +377,22 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	if _paramMap == nil {
 		_data.WriteString16(callId)
@@ -394,12 +439,22 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceCallQualityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceCallQualityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceCallQualityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	if _paramMap == nil {
 		_data.WriteString16(callId)
@@ -448,12 +503,22 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -500,6 +565,11 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/telecom/DisconnectCause;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceNotifyCallDisconnected, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallDiagnosticService+"."+MethodICallDiagnosticServiceNotifyCallDisconnected, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

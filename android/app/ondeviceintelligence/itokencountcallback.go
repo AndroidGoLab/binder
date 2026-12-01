@@ -56,12 +56,22 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITokenCountCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(tokenCount)
@@ -114,12 +124,22 @@ func (p *TokenCountCallbackProxy) OnFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITokenCountCallback+"."+MethodITokenCountCallbackOnFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITokenCountCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)

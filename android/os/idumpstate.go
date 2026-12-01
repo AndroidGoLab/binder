@@ -74,6 +74,13 @@ func (p *DumpstateProxy) PreDumpUiData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstatePreDumpUiData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstatePreDumpUiData, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -81,6 +88,9 @@ func (p *DumpstateProxy) PreDumpUiData(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstatePreDumpUiData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDumpstate)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -136,6 +146,11 @@ func (p *DumpstateProxy) StartBugreport(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/io/FileDescriptor;", "Ljava/io/FileDescriptor;", "I", "I", "Landroid/os/IDumpstateListener;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstateStartBugreport, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstateStartBugreport, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -230,6 +245,13 @@ func (p *DumpstateProxy) CancelBugreport(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstateCancelBugreport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstateCancelBugreport, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -237,6 +259,9 @@ func (p *DumpstateProxy) CancelBugreport(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDumpstate+"."+MethodIDumpstateCancelBugreport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDumpstate)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UID)
@@ -293,6 +318,11 @@ func (p *DumpstateProxy) RetrieveBugreport(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Ljava/io/FileDescriptor;", "Ljava/lang/String;", "Z", "Landroid/os/IDumpstateListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstateRetrieveBugreport, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDumpstate+"."+MethodIDumpstateRetrieveBugreport, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

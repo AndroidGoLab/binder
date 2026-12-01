@@ -107,12 +107,22 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeGenerated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeGenerated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeGenerated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(challenge)
@@ -163,12 +173,22 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeRevoked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeRevoked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnChallengeRevoked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(challenge)
@@ -219,12 +239,22 @@ func (p *SessionCallbackProxy) OnAuthenticationFrame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFrame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFrame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFrame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -281,12 +311,22 @@ func (p *SessionCallbackProxy) OnEnrollmentFrame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentFrame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentFrame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentFrame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -344,12 +384,22 @@ func (p *SessionCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(error_))
@@ -404,12 +454,22 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(enrollmentId)
@@ -464,12 +524,22 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationSucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(enrollmentId)
@@ -528,12 +598,22 @@ func (p *SessionCallbackProxy) OnAuthenticationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -581,12 +661,22 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutTimed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutTimed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutTimed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(durationMillis)
@@ -636,12 +726,22 @@ func (p *SessionCallbackProxy) OnLockoutPermanent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutPermanent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutPermanent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutPermanent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -688,12 +788,22 @@ func (p *SessionCallbackProxy) OnLockoutCleared(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutCleared, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutCleared, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnLockoutCleared, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -740,12 +850,22 @@ func (p *SessionCallbackProxy) OnInteractionDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnInteractionDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnInteractionDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnInteractionDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -793,12 +913,22 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsEnumerated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsEnumerated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsEnumerated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		{
@@ -859,12 +989,22 @@ func (p *SessionCallbackProxy) OnFeaturesRetrieved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnFeaturesRetrieved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnFeaturesRetrieved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnFeaturesRetrieved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		{
@@ -925,12 +1065,22 @@ func (p *SessionCallbackProxy) OnFeatureSet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnFeatureSet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnFeatureSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnFeatureSet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(feature))
@@ -981,12 +1131,22 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnEnrollmentsRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		{
@@ -1047,12 +1207,22 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdRetrieved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdRetrieved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdRetrieved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(authenticatorId)
@@ -1103,12 +1273,22 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdInvalidated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdInvalidated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnAuthenticatorIdInvalidated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(newAuthenticatorId)
@@ -1158,12 +1338,22 @@ func (p *SessionCallbackProxy) OnSessionClosed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnSessionClosed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionCallback+"."+MethodISessionCallbackOnSessionClosed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionCallback+"."+MethodISessionCallbackOnSessionClosed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	if _paramMap == nil {
 	} else {

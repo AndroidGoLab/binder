@@ -60,6 +60,13 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -67,6 +74,9 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
 	if _paramMap == nil {
 		_data.WriteString16(appPackageName)
@@ -123,6 +133,13 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -130,6 +147,9 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(gender)
@@ -183,6 +203,11 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

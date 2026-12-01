@@ -112,6 +112,13 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForCategory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForCategory, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -119,6 +126,9 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForCategory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -187,6 +197,13 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForAid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForAid, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -194,6 +211,9 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultServiceForAid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -262,6 +282,13 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultServiceForCategory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultServiceForCategory, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -269,6 +296,9 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultServiceForCategory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -336,6 +366,13 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultForNextTap, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultForNextTap, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -343,6 +380,9 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetDefaultForNextTap, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -408,6 +448,13 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -415,6 +462,9 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -483,6 +533,13 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterAidGroupForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterAidGroupForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -490,6 +547,9 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterAidGroupForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -565,6 +625,13 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterPollingLoopFilterForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterPollingLoopFilterForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -572,6 +639,9 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRegisterPollingLoopFilterForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -643,6 +713,13 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetOffHostForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetOffHostForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -650,6 +727,9 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetOffHostForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -717,6 +797,13 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetOffHostForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetOffHostForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -724,6 +811,9 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetOffHostForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -789,6 +879,13 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -796,6 +893,9 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetAidGroupForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -869,6 +969,13 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRemoveAidGroupForService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRemoveAidGroupForService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -876,6 +983,9 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRemoveAidGroupForService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -943,6 +1053,11 @@ func (p *NfcCardEmulationProxy) GetServices(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetServices, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1039,12 +1154,22 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetPreferredService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetPreferredService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetPreferredService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1105,12 +1230,22 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetPreferredService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetPreferredService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationUnsetPreferredService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 	} else {
@@ -1162,12 +1297,22 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSupportsAidPrefixRegistration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSupportsAidPrefixRegistration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSupportsAidPrefixRegistration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 	} else {
@@ -1219,6 +1364,11 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationGetPreferredPaymentService, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1300,6 +1450,13 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetServiceEnabledForCategoryOther, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetServiceEnabledForCategoryOther, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1307,6 +1464,9 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationSetServiceEnabledForCategoryOther, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1373,12 +1533,22 @@ func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultPaymentRegistered, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultPaymentRegistered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationIsDefaultPaymentRegistered, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 	} else {
@@ -1432,6 +1602,13 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationOverrideRoutingTable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationOverrideRoutingTable, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1439,6 +1616,9 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationOverrideRoutingTable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1499,6 +1679,13 @@ func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRecoverRoutingTable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRecoverRoutingTable, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1506,6 +1693,9 @@ func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcCardEmulation+"."+MethodINfcCardEmulationRecoverRoutingTable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

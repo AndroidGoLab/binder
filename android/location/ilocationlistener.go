@@ -61,6 +61,11 @@ func (p *LocationListenerProxy) OnLocationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationListener+"."+MethodILocationListenerOnLocationChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationListener+"."+MethodILocationListenerOnLocationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,12 +143,22 @@ func (p *LocationListenerProxy) OnProviderEnabledChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationListener+"."+MethodILocationListenerOnProviderEnabledChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationListener+"."+MethodILocationListenerOnProviderEnabledChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnProviderEnabledChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationListener)
 	if _paramMap == nil {
 		_data.WriteString16(provider)
@@ -186,12 +201,22 @@ func (p *LocationListenerProxy) OnFlushComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILocationListener+"."+MethodILocationListenerOnFlushComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILocationListener+"."+MethodILocationListenerOnFlushComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILocationListener+"."+MethodILocationListenerOnFlushComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILocationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(requestCode)

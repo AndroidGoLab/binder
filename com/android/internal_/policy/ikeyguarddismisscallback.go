@@ -57,12 +57,22 @@ func (p *KeyguardDismissCallbackProxy) OnDismissError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 	if _paramMap == nil {
 	} else {
@@ -98,12 +108,22 @@ func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 	if _paramMap == nil {
 	} else {
@@ -139,12 +159,22 @@ func (p *KeyguardDismissCallbackProxy) OnDismissCancelled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 	if _paramMap == nil {
 	} else {

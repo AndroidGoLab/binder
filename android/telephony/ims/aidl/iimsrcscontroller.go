@@ -124,6 +124,11 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterImsRegistrationCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -200,6 +205,11 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/aidl/IImsRegistrationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsRegistrationCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -278,6 +288,11 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -354,6 +369,11 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetImsRcsRegistrationTransportType, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -432,6 +452,11 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsAvailabilityCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -508,6 +533,11 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -586,12 +616,22 @@ func (p *ImsRcsControllerProxy) IsCapable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsCapable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -655,12 +695,22 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -724,6 +774,11 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/telephony/ims/aidl/IRcsUceControllerCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestCapabilities, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -833,6 +888,11 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRequestAvailability, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -924,12 +984,22 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerGetUcePublishState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -985,6 +1055,13 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -992,6 +1069,9 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsUceSettingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1054,12 +1134,22 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerSetUceSettingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1114,6 +1204,11 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/aidl/IRcsUcePublishStateCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterUcePublishStateCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1192,6 +1287,11 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterUcePublishStateCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1267,12 +1367,22 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsController+"."+MethodIImsRcsControllerIsSipDelegateSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1332,6 +1442,11 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/DelegateRequest;", "Ljava/lang/String;", "Landroid/telephony/ims/aidl/ISipDelegateConnectionStateCallback;", "Landroid/telephony/ims/aidl/ISipDelegateMessageCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerCreateSipDelegate, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1430,6 +1545,11 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerDestroySipDelegate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1511,6 +1631,11 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/aidl/ISipDelegate;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerTriggerNetworkRegistration, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1595,6 +1720,11 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterSipDialogStateCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1671,6 +1801,11 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/telephony/ISipDialogStateCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterSipDialogStateCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1749,6 +1884,11 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerRegisterRcsFeatureCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1824,6 +1964,11 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsServiceFeatureCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsController+"."+MethodIImsRcsControllerUnregisterImsFeatureCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

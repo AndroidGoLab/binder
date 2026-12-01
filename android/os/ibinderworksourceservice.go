@@ -63,12 +63,22 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 	if _paramMap == nil {
 	} else {
@@ -120,12 +130,22 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 	if _paramMap == nil {
 	} else {
@@ -177,12 +197,22 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 	if _paramMap == nil {
 	} else {
@@ -235,12 +265,22 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -290,12 +330,22 @@ func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 	if _paramMap == nil {
 	} else {

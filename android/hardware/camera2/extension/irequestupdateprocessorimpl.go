@@ -64,12 +64,22 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnOutputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -129,12 +139,22 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnResolutionUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -191,12 +211,22 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplOnImageFormatUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(imageFormat)
@@ -248,12 +278,22 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestUpdateProcessorImpl+"."+MethodIRequestUpdateProcessorImplProcess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRequestUpdateProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

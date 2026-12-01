@@ -61,12 +61,22 @@ func (p *VehicleCallbackProxy) OnGetValues(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -112,12 +122,22 @@ func (p *VehicleCallbackProxy) OnSetValues(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -164,12 +184,22 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -218,12 +248,22 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

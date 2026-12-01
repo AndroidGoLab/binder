@@ -69,12 +69,22 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerGetDeviceStateInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	if _paramMap == nil {
 	} else {
@@ -132,6 +142,11 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/devicestate/IDeviceStateManagerCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -207,6 +222,11 @@ func (p *DeviceStateManagerProxy) RequestState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -285,12 +305,22 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelStateRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelStateRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelStateRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	if _paramMap == nil {
 	} else {
@@ -340,6 +370,11 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestBaseStateOverride, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerRequestBaseStateOverride, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -418,12 +453,22 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelBaseStateOverride, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelBaseStateOverride, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerCancelBaseStateOverride, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	if _paramMap == nil {
 	} else {
@@ -471,12 +516,22 @@ func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerOnStateRequestOverlayDismissed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerOnStateRequestOverlayDismissed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceStateManager+"."+MethodIDeviceStateManagerOnStateRequestOverlayDismissed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 	if _paramMap == nil {
 		_data.WriteBool(shouldCancelRequest)

@@ -61,12 +61,22 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -112,12 +122,22 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -162,12 +182,22 @@ func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 	if _paramMap == nil {
 	} else {
@@ -203,12 +233,22 @@ func (p *OnBackInvokedCallbackProxy) OnBackInvoked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 	if _paramMap == nil {
 	} else {

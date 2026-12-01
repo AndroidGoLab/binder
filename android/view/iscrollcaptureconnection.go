@@ -65,6 +65,11 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionStartCapture, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -155,6 +160,11 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionRequestImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,6 +247,11 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionEndCapture, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -309,12 +324,22 @@ func (p *ScrollCaptureConnectionProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScrollCaptureConnection+"."+MethodIScrollCaptureConnectionClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 	if _paramMap == nil {
 	} else {

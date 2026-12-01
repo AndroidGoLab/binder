@@ -58,12 +58,22 @@ func (p *CameraOfflineSessionProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 	if _paramMap == nil {
 	} else {
@@ -110,12 +120,22 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionGetCaptureResultMetadataQueue, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 	if _paramMap == nil {
 	} else {
@@ -173,6 +193,11 @@ func (p *CameraOfflineSessionProxy) SetCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera/device/ICameraDeviceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraOfflineSession+"."+MethodICameraOfflineSessionSetCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -55,12 +55,22 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUwbClientCallback)
 	if _paramMap == nil {
 		if data == nil {
@@ -109,12 +119,22 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUwbClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(event))

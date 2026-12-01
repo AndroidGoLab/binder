@@ -92,6 +92,11 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideSecureConnection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideSecureConnection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,6 +156,11 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideDataStream, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideDataStream, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -212,6 +222,11 @@ func (p *WearableSensingServiceProxy) ProvideData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceProvideData, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -291,6 +306,11 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceRegisterDataRequestObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceRegisterDataRequestObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -368,6 +388,11 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceUnregisterDataRequestObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceUnregisterDataRequestObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -434,6 +459,11 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartHotwordRecognition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartHotwordRecognition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -499,6 +529,11 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopHotwordRecognition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopHotwordRecognition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -553,12 +588,22 @@ func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	if _paramMap == nil {
 	} else {
@@ -594,12 +639,22 @@ func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopActiveHotwordAudio, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	if _paramMap == nil {
 	} else {
@@ -639,6 +694,11 @@ func (p *WearableSensingServiceProxy) StartDetection(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ambientcontext/AmbientContextEventRequest;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartDetection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStartDetection, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -716,12 +776,22 @@ func (p *WearableSensingServiceProxy) StopDetection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceStopDetection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -763,6 +833,11 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceQueryServiceStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceQueryServiceStatus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -838,12 +913,22 @@ func (p *WearableSensingServiceProxy) KillProcess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingService+"."+MethodIWearableSensingServiceKillProcess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 	if _paramMap == nil {
 	} else {

@@ -56,12 +56,22 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadTrackingModeChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializerHeadTrackingCallback+"."+MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializerHeadTrackingCallback+"."+MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerHeadTrackingCallback+"."+MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingCallback)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(mode))
@@ -101,12 +111,22 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadToSoundStagePoseUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializerHeadTrackingCallback+"."+MethodISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializerHeadTrackingCallback+"."+MethodISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerHeadTrackingCallback+"."+MethodISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingCallback)
 	if _paramMap == nil {
 		if headToStage == nil {

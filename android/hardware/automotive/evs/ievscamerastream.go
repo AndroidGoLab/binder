@@ -55,12 +55,22 @@ func (p *EvsCameraStreamProxy) DeliverFrame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamDeliverFrame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamDeliverFrame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamDeliverFrame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEvsCameraStream)
 	if _paramMap == nil {
 		{
@@ -116,12 +126,22 @@ func (p *EvsCameraStreamProxy) Notify(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamNotify, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamNotify, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsCameraStream+"."+MethodIEvsCameraStreamNotify, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEvsCameraStream)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

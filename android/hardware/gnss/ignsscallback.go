@@ -101,12 +101,22 @@ func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetCapabilitiesCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetCapabilitiesCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetCapabilitiesCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(capabilities)
@@ -157,12 +167,22 @@ func (p *GnssCallbackProxy) GnssStatusCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssStatusCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssStatusCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssStatusCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
@@ -213,12 +233,22 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSvStatusCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSvStatusCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSvStatusCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		{
@@ -285,12 +315,22 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssLocationCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssLocationCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssLocationCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -348,12 +388,22 @@ func (p *GnssCallbackProxy) GnssNmeaCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssNmeaCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssNmeaCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssNmeaCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(timestamp)
@@ -406,12 +456,22 @@ func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssAcquireWakelockCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssAcquireWakelockCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssAcquireWakelockCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 	} else {
@@ -458,12 +518,22 @@ func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssReleaseWakelockCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssReleaseWakelockCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssReleaseWakelockCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 	} else {
@@ -511,12 +581,22 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSystemInfoCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSystemInfoCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSystemInfoCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -572,12 +652,22 @@ func (p *GnssCallbackProxy) GnssRequestTimeCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestTimeCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestTimeCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestTimeCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 	} else {
@@ -626,12 +716,22 @@ func (p *GnssCallbackProxy) GnssRequestLocationCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestLocationCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestLocationCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssRequestLocationCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		_data.WriteBool(independentFromGnss)
@@ -685,12 +785,22 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssCallback+"."+MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	if _paramMap == nil {
 		{

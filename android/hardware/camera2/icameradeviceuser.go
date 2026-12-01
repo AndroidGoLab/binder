@@ -137,12 +137,22 @@ func (p *CameraDeviceUserProxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -191,12 +201,22 @@ func (p *CameraDeviceUserProxy) SubmitRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -267,12 +287,22 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequestList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequestList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSubmitRequestList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		{
@@ -352,12 +382,22 @@ func (p *CameraDeviceUserProxy) CancelRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCancelRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCancelRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCancelRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(requestId)
@@ -412,12 +452,22 @@ func (p *CameraDeviceUserProxy) BeginConfigure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserBeginConfigure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserBeginConfigure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserBeginConfigure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -467,12 +517,22 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserEndConfigure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserEndConfigure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserEndConfigure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(operatingMode)
@@ -553,12 +613,22 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserIsSessionConfigurationSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserIsSessionConfigurationSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserIsSessionConfigurationSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -620,12 +690,22 @@ func (p *CameraDeviceUserProxy) DeleteStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDeleteStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDeleteStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserDeleteStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(streamId)
@@ -676,12 +756,22 @@ func (p *CameraDeviceUserProxy) CreateStream(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -746,12 +836,22 @@ func (p *CameraDeviceUserProxy) CreateInputStream(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateInputStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateInputStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateInputStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(width)
@@ -815,12 +915,22 @@ func (p *CameraDeviceUserProxy) GetInputSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetInputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetInputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetInputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -878,12 +988,22 @@ func (p *CameraDeviceUserProxy) CreateDefaultRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateDefaultRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateDefaultRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserCreateDefaultRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(templateId)
@@ -943,12 +1063,22 @@ func (p *CameraDeviceUserProxy) GetCameraInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetCameraInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetCameraInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetCameraInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -1005,12 +1135,22 @@ func (p *CameraDeviceUserProxy) WaitUntilIdle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserWaitUntilIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserWaitUntilIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserWaitUntilIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -1057,12 +1197,22 @@ func (p *CameraDeviceUserProxy) Flush(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFlush, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFlush, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFlush, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -1115,12 +1265,22 @@ func (p *CameraDeviceUserProxy) Prepare(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(streamId)
@@ -1171,12 +1331,22 @@ func (p *CameraDeviceUserProxy) TearDown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserTearDown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserTearDown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserTearDown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(streamId)
@@ -1228,12 +1398,22 @@ func (p *CameraDeviceUserProxy) Prepare2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare2, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserPrepare2, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(maxCount)
@@ -1288,12 +1468,22 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserUpdateOutputConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserUpdateOutputConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserUpdateOutputConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(streamId)
@@ -1354,12 +1544,22 @@ func (p *CameraDeviceUserProxy) FinalizeOutputConfigurations(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFinalizeOutputConfigurations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFinalizeOutputConfigurations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserFinalizeOutputConfigurations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(streamId)
@@ -1419,12 +1619,22 @@ func (p *CameraDeviceUserProxy) SetCameraAudioRestriction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSetCameraAudioRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSetCameraAudioRestriction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSetCameraAudioRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -1474,12 +1684,22 @@ func (p *CameraDeviceUserProxy) GetGlobalAudioRestriction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetGlobalAudioRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetGlobalAudioRestriction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserGetGlobalAudioRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	if _paramMap == nil {
 	} else {
@@ -1533,6 +1753,11 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/ICameraDeviceCallbacks;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSwitchToOffline, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceUser+"."+MethodICameraDeviceUserSwitchToOffline, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

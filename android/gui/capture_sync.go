@@ -323,7 +323,10 @@ func (p *SurfaceComposerProxy) submitCaptureByID(
 	caps binder.ProtocolCapabilities,
 ) (resultErr error) {
 	data := parcel.New()
-	defer func() { resultErr = errors.Join(resultErr, data.Recycle()) }()
+	defer // Recycle the request and release its Binder serialization leases.
+	//
+	// Example: report a request cleanup failure even if submission reached the compositor.
+	func() { resultErr = errors.Join(resultErr, data.Recycle()) }()
 	data.SetTargetAPILevel(caps.APILevel)
 	data.SetWireFeatures(caps.WireFeatures)
 	data.SetBinderSerializationContext(binder.NewBinderSerializationContext(transport))

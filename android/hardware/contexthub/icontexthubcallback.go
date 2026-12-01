@@ -77,12 +77,22 @@ func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleNanoappInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleNanoappInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleNanoappInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 		{
@@ -150,12 +160,22 @@ func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleContextHubMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleContextHubMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleContextHubMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -225,12 +245,22 @@ func (p *ContextHubCallbackProxy) HandleContextHubAsyncEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleContextHubAsyncEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleContextHubAsyncEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleContextHubAsyncEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(evt))
@@ -282,12 +312,22 @@ func (p *ContextHubCallbackProxy) HandleTransactionResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleTransactionResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleTransactionResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleTransactionResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(transactionId)
@@ -341,12 +381,22 @@ func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleNanSessionRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleNanSessionRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleNanSessionRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -404,12 +454,22 @@ func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleMessageDeliveryStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleMessageDeliveryStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackHandleMessageDeliveryStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(hostEndpointId))
@@ -468,12 +528,22 @@ func (p *ContextHubCallbackProxy) GetUuid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackGetUuid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackGetUuid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackGetUuid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 	} else {
@@ -525,12 +595,22 @@ func (p *ContextHubCallbackProxy) GetName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackGetName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubCallback+"."+MethodIContextHubCallbackGetName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubCallback+"."+MethodIContextHubCallbackGetName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubCallback)
 	if _paramMap == nil {
 	} else {

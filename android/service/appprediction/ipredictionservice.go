@@ -80,12 +80,22 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnCreatePredictionSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -141,12 +151,22 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyAppTargetEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -203,12 +223,22 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceNotifyLaunchLocationShown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -268,6 +298,11 @@ func (p *PredictionServiceProxy) SortAppTargets(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/content/pm/ParceledListSlice;", "Landroid/app/prediction/IPredictionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceSortAppTargets, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -342,6 +377,11 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRegisterPredictionUpdates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -406,6 +446,11 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceUnregisterPredictionUpdates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -468,12 +513,22 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceRequestPredictionUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -519,12 +574,22 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionService+"."+MethodIPredictionServiceOnDestroyPredictionSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPredictionService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -571,6 +636,11 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/os/IRemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPredictionService+"."+MethodIPredictionServiceRequestServiceFeatures, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

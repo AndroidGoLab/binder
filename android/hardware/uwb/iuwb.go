@@ -54,12 +54,22 @@ func (p *UwbProxy) GetChips(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChips, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwb+"."+MethodIUwbGetChips, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUwb)
 	if _paramMap == nil {
 	} else {
@@ -125,6 +135,11 @@ func (p *UwbProxy) GetChip(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUwb+"."+MethodIUwbGetChip, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

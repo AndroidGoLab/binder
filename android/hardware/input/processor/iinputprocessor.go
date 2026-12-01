@@ -59,12 +59,22 @@ func (p *InputProcessorProxy) Classify(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -126,12 +136,22 @@ func (p *InputProcessorProxy) Reset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorReset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorReset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 	if _paramMap == nil {
 	} else {
@@ -179,12 +199,22 @@ func (p *InputProcessorProxy) ResetDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)

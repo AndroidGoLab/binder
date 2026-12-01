@@ -94,6 +94,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectedDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -192,6 +197,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDevicesMatchingConnectionStates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -309,6 +319,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -399,6 +414,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorSetConnectionPolicy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorSetConnectionPolicy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -493,6 +513,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetConnectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -582,6 +607,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetAllGroupIds, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -681,6 +711,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetGroupUuidMapByDevice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -788,6 +823,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDesiredGroupSize, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorGetDesiredGroupSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -872,6 +912,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/IBluetoothCsipSetCoordinatorLockCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorLockGroup, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -968,6 +1013,11 @@ func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorUnlockGroup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinator+"."+MethodIBluetoothCsipSetCoordinatorUnlockGroup, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

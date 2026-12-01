@@ -68,6 +68,11 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,12 +146,22 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 	if _paramMap == nil {
 		if request == nil {
@@ -210,12 +225,22 @@ func (p *SecretkeeperProxy) DeleteIds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 	if _paramMap == nil {
 		{
@@ -281,12 +306,22 @@ func (p *SecretkeeperProxy) DeleteAll(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 	if _paramMap == nil {
 	} else {

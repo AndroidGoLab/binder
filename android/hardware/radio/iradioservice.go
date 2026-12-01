@@ -57,12 +57,22 @@ func (p *RadioServiceProxy) ListModules(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRadioService+"."+MethodIRadioServiceListModules, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRadioService+"."+MethodIRadioServiceListModules, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioService+"."+MethodIRadioServiceListModules, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioService)
 	if _paramMap == nil {
 	} else {
@@ -136,6 +146,11 @@ func (p *RadioServiceProxy) OpenTuner(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/RadioManager$BandConfig;", "Z", "Landroid/hardware/radio/ITunerCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRadioService+"."+MethodIRadioServiceOpenTuner, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRadioService+"."+MethodIRadioServiceOpenTuner, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -233,6 +248,11 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/hardware/radio/IAnnouncementListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRadioService+"."+MethodIRadioServiceAddAnnouncementListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRadioService+"."+MethodIRadioServiceAddAnnouncementListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

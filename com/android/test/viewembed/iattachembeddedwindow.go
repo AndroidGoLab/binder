@@ -67,6 +67,11 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbedded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,12 +157,22 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowRelayout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -216,6 +231,11 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/SurfaceControl;", "I", "Landroid/window/InputTransferToken;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -283,12 +303,22 @@ func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttachEmbeddedWindow+"."+MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	if _paramMap == nil {
 	} else {

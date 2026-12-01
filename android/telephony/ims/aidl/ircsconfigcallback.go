@@ -64,12 +64,22 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	if _paramMap == nil {
 		_data.WriteByteArray(config)
@@ -110,12 +120,22 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -157,12 +177,22 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	if _paramMap == nil {
 	} else {
@@ -198,12 +228,22 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	if _paramMap == nil {
 	} else {
@@ -240,12 +280,22 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 	if _paramMap == nil {
 		_data.WriteByteArray(config)

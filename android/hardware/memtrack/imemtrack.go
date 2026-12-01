@@ -56,12 +56,22 @@ func (p *MemtrackProxy) GetMemory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)
@@ -137,12 +147,22 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
 	if _paramMap == nil {
 	} else {

@@ -123,12 +123,22 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -181,12 +191,22 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(saturationLevel)
@@ -243,12 +263,22 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -306,12 +336,22 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -363,12 +403,22 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -420,12 +470,22 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -478,12 +538,22 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteBool(activated)
@@ -538,12 +608,22 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -596,12 +676,22 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(temperature)
@@ -656,12 +746,22 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -713,12 +813,22 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -771,12 +881,22 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(autoMode)
@@ -831,12 +951,22 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -894,12 +1024,22 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -960,12 +1100,22 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1023,12 +1173,22 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1089,12 +1249,22 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1147,12 +1317,22 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(colorMode)
@@ -1202,12 +1382,22 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1260,12 +1450,22 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -1320,12 +1520,22 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1378,12 +1588,22 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteBool(activated)
@@ -1438,12 +1658,22 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1496,12 +1726,22 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(strength)
@@ -1556,12 +1796,22 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 	if _paramMap == nil {
 	} else {

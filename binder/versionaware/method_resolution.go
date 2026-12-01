@@ -88,11 +88,18 @@ func (t *Transport) deviceMethodSource(
 	defer t.mu.Unlock()
 	if t.sourceMethods == nil {
 		dirs := t.sourceDirectories
-		if dirs == nil && runtime.GOOS == "android" {
-			var err error
-			dirs, err = discoverMethodDirectories()
-			if err != nil {
-				return sourceInterface{}, false, err
+		if dirs == nil {
+			// A Linux binary can be deployed on Android; the filesystem is the authority.
+			_, markerErr := os.Stat("/system/bin/getprop")
+			switch {
+			case t.androidMethodSources || runtime.GOOS == "android" || markerErr == nil:
+				var err error
+				dirs, err = discoverMethodDirectories()
+				if err != nil {
+					return sourceInterface{}, false, err
+				}
+			case !errors.Is(markerErr, os.ErrNotExist):
+				return sourceInterface{}, false, fmt.Errorf("inspect Android environment: %w", markerErr)
 			}
 		}
 		paths, fingerprint, err := methodSourceInventory(ctx, dirs)

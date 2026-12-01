@@ -65,6 +65,11 @@ func (p *TranslationServiceProxy) OnConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnConnected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,12 +122,22 @@ func (p *TranslationServiceProxy) OnDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationService+"."+MethodITranslationServiceOnDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	if _paramMap == nil {
 	} else {
@@ -161,6 +176,11 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/translation/TranslationContext;", "I", "Lcom/android/internal/os/IResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnCreateTranslationSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnCreateTranslationSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -229,6 +249,11 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnTranslationCapabilitiesRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITranslationService+"."+MethodITranslationServiceOnTranslationCapabilitiesRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

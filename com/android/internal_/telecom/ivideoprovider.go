@@ -89,6 +89,11 @@ func (p *VideoProviderProxy) AddVideoCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderAddVideoCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderAddVideoCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,6 +147,11 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRemoveVideoCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRemoveVideoCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -198,12 +208,22 @@ func (p *VideoProviderProxy) SetCamera(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetCamera, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetCamera, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetCamera, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -249,12 +269,22 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPreviewSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPreviewSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetPreviewSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -300,12 +330,22 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDisplaySurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDisplaySurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetDisplaySurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -351,12 +391,22 @@ func (p *VideoProviderProxy) SetDeviceOrientation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDeviceOrientation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDeviceOrientation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetDeviceOrientation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteInt32(rotation)
@@ -396,12 +446,22 @@ func (p *VideoProviderProxy) SetZoom(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetZoom, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetZoom, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetZoom, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteFloat32(value)
@@ -442,12 +502,22 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -502,12 +572,22 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -552,12 +632,22 @@ func (p *VideoProviderProxy) RequestCameraCapabilities(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCameraCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCameraCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCameraCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 	} else {
@@ -593,12 +683,22 @@ func (p *VideoProviderProxy) RequestCallDataUsage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCallDataUsage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCallDataUsage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCallDataUsage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	if _paramMap == nil {
 	} else {
@@ -635,6 +735,11 @@ func (p *VideoProviderProxy) SetPauseImage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

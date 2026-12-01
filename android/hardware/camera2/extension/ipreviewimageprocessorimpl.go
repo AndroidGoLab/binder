@@ -64,12 +64,22 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnOutputSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnOutputSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnOutputSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -129,12 +139,22 @@ func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnResolutionUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnResolutionUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnResolutionUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -191,12 +211,22 @@ func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnImageFormatUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnImageFormatUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplOnImageFormatUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewImageProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(imageFormat)
@@ -250,6 +280,11 @@ func (p *PreviewImageProcessorImplProxy) Process(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/ParcelImage;", "Landroid/hardware/camera2/impl/CameraMetadataNative;", "I", "Landroid/hardware/camera2/extension/IProcessResultImpl;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplProcess, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewImageProcessorImpl+"."+MethodIPreviewImageProcessorImplProcess, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

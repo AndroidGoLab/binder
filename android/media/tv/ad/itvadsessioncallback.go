@@ -75,6 +75,11 @@ func (p *TvAdSessionCallbackProxy) OnSessionCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnSessionCreated, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnSessionCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,12 +136,22 @@ func (p *TvAdSessionCallbackProxy) OnLayoutSurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnLayoutSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnLayoutSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnLayoutSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(left)
@@ -184,12 +199,22 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentVideoBounds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -225,12 +250,22 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentChannelUri(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentChannelUri, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -266,12 +301,22 @@ func (p *TvAdSessionCallbackProxy) OnRequestTrackInfoList(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestTrackInfoList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestTrackInfoList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestTrackInfoList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -307,12 +352,22 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentTvInputId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentTvInputId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -352,12 +407,22 @@ func (p *TvAdSessionCallbackProxy) OnRequestSigning(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestSigning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestSigning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestSigning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -407,6 +472,11 @@ func (p *TvAdSessionCallbackProxy) OnTvAdSessionData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnTvAdSessionData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnTvAdSessionData, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

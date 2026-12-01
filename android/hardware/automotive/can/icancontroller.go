@@ -60,12 +60,22 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICanController)
 	if _paramMap == nil {
 	} else {
@@ -132,12 +142,22 @@ func (p *CanControllerProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerGetInterfaceName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerGetInterfaceName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerGetInterfaceName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICanController)
 	if _paramMap == nil {
 		_data.WriteString16(busName)
@@ -193,12 +213,22 @@ func (p *CanControllerProxy) UpBus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerUpBus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerUpBus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerUpBus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICanController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -260,12 +290,22 @@ func (p *CanControllerProxy) DownBus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerDownBus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerDownBus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICanController+"."+MethodICanControllerDownBus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICanController)
 	if _paramMap == nil {
 		_data.WriteString16(name)

@@ -70,6 +70,11 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,6 +128,11 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -180,6 +190,11 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputChannel;", "Landroid/media/tv/interactive/ITvInteractiveAppSessionCallback;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceCreateSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceCreateSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -249,12 +264,22 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterAppLinkInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterAppLinkInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterAppLinkInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -300,12 +325,22 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterAppLinkInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -351,6 +386,11 @@ func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceSendAppLinkCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceSendAppLinkCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -51,6 +51,13 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -58,6 +65,9 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionAttributionTagCallback)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.AttributionTag)

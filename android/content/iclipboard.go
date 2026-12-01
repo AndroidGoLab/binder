@@ -87,6 +87,11 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -176,6 +181,11 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ClipData;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -267,6 +277,13 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -274,6 +291,9 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -334,6 +354,11 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -424,6 +449,11 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -512,6 +542,13 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -519,6 +556,9 @@ func (p *ClipboardProxy) HasPrimaryClip(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -584,6 +624,11 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IOnPrimaryClipChangedListener;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -672,6 +717,11 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -757,6 +807,13 @@ func (p *ClipboardProxy) HasClipboardText(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -764,6 +821,9 @@ func (p *ClipboardProxy) HasClipboardText(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -828,6 +888,13 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -835,6 +902,9 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -898,6 +968,13 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -905,6 +982,9 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -960,6 +1040,13 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -967,6 +1054,9 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	if _paramMap == nil {
 		_data.WriteBool(enable)

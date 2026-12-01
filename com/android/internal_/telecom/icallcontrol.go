@@ -80,6 +80,11 @@ func (p *CallControlProxy) SetActive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSetActive, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSetActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,6 +145,11 @@ func (p *CallControlProxy) Answer(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlAnswer, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlAnswer, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -204,6 +214,11 @@ func (p *CallControlProxy) SetInactive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSetInactive, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSetInactive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -264,6 +279,11 @@ func (p *CallControlProxy) Disconnect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/telecom/DisconnectCause;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlDisconnect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlDisconnect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -334,6 +354,11 @@ func (p *CallControlProxy) StartCallStreaming(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlStartCallStreaming, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlStartCallStreaming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -393,6 +418,11 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/CallEndpoint;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlRequestCallEndpointChange, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlRequestCallEndpointChange, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -460,6 +490,11 @@ func (p *CallControlProxy) SetMuteState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSetMuteState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSetMuteState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -520,6 +555,11 @@ func (p *CallControlProxy) SendEvent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSendEvent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlSendEvent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -584,6 +624,11 @@ func (p *CallControlProxy) RequestVideoState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlRequestVideoState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallControl+"."+MethodICallControlRequestVideoState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

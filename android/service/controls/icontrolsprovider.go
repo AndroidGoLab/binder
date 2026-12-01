@@ -63,6 +63,11 @@ func (p *ControlsProviderProxy) Load(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderLoad, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderLoad, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,6 +121,11 @@ func (p *ControlsProviderProxy) LoadSuggested(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/controls/IControlsSubscriber;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderLoadSuggested, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderLoadSuggested, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -171,6 +181,11 @@ func (p *ControlsProviderProxy) Subscribe(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/service/controls/IControlsSubscriber;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderSubscribe, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderSubscribe, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -244,6 +259,11 @@ func (p *ControlsProviderProxy) Action(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/service/controls/actions/ControlActionWrapper;", "Landroid/service/controls/IControlsActionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderAction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsProvider+"."+MethodIControlsProviderAction, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

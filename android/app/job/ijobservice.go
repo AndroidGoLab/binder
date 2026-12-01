@@ -65,6 +65,11 @@ func (p *JobServiceProxy) StartJob(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceStartJob, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceStartJob, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,6 +125,11 @@ func (p *JobServiceProxy) StopJob(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceStopJob, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceStopJob, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -177,6 +187,11 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -233,6 +248,11 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;", "Landroid/app/job/JobWorkItem;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -299,6 +319,11 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;", "Landroid/app/job/JobWorkItem;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

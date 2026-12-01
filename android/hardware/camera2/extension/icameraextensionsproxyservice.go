@@ -74,6 +74,11 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,6 +157,11 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -223,12 +233,22 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	if _paramMap == nil {
 	} else {
@@ -281,6 +301,11 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/IInitializeSessionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -353,12 +378,22 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 	if _paramMap == nil {
 	} else {
@@ -406,6 +441,11 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -484,6 +524,11 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -560,6 +605,11 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -73,6 +73,11 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceFilterSms, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceFilterSms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,6 +154,11 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendTextSms, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendTextSms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,6 +229,11 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I", "Ljava/lang/String;", "I", "I", "Landroid/service/carrier/ICarrierMessagingCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendDataSms, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendDataSms, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -292,6 +307,11 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I", "Ljava/lang/String;", "I", "Landroid/service/carrier/ICarrierMessagingCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMultipartTextSms, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMultipartTextSms, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -376,6 +396,11 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMms, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceSendMms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -453,6 +478,11 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I", "Landroid/net/Uri;", "Landroid/service/carrier/ICarrierMessagingCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceDownloadMms, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingService+"."+MethodICarrierMessagingServiceDownloadMms, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -100,6 +100,11 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -188,12 +193,22 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(resourceId)
@@ -245,6 +260,11 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -331,12 +351,22 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(resourceId)
@@ -390,6 +420,11 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Network;", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -496,6 +531,13 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -503,6 +545,9 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
@@ -563,6 +608,13 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -570,6 +622,9 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
@@ -627,6 +682,13 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -634,6 +696,9 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
@@ -696,6 +761,13 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -703,6 +775,9 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(resourceId)
@@ -760,6 +835,11 @@ func (p *IpSecServiceProxy) CreateTransform(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IpSecConfig;", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -852,6 +932,13 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -859,6 +946,9 @@ func (p *IpSecServiceProxy) MigrateTransform(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(transformId)
@@ -918,12 +1008,22 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(transformId)
@@ -974,12 +1074,22 @@ func (p *IpSecServiceProxy) GetTransformState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(transformId)
@@ -1042,12 +1152,22 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(socket)
@@ -1106,6 +1226,13 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1113,6 +1240,9 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
@@ -1172,12 +1302,22 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(socket)

@@ -120,6 +120,11 @@ func (p *SatelliteProxy) SetSatelliteListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSetSatelliteListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSetSatelliteListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -175,6 +180,11 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I", "Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteListeningEnabled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteListeningEnabled, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -237,6 +247,11 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -296,6 +311,11 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z", "Z", "Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteEnabled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteEnabled, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -361,6 +381,11 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabled, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -422,6 +447,11 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/IIntegerConsumer;", "Landroid/telephony/IBooleanConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteSupported, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteSupported, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -485,6 +515,11 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteCapabilities, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -546,6 +581,11 @@ func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStartSendingSatellitePointingInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStartSendingSatellitePointingInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -599,6 +639,11 @@ func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStopSendingSatellitePointingInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStopSendingSatellitePointingInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -655,6 +700,11 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteProvisionSatelliteService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteProvisionSatelliteService, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -717,6 +767,11 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteDeprovisionSatelliteService, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteDeprovisionSatelliteService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -774,6 +829,11 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/IIntegerConsumer;", "Landroid/telephony/IBooleanConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteProvisioned, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteProvisioned, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -836,6 +896,11 @@ func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatellitePollPendingSatelliteDatagrams, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatellitePollPendingSatelliteDatagrams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -891,6 +956,11 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/satellite/stub/SatelliteDatagram;", "Z", "Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSendSatelliteDatagram, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSendSatelliteDatagram, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -959,6 +1029,11 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteModemState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSatelliteModemState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1020,6 +1095,11 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/IIntegerConsumer;", "Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestTimeForNextSatelliteVisibility, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestTimeForNextSatelliteVisibility, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1084,6 +1164,11 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;", "Ljava/util/List;", "Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSetSatellitePlmn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSetSatellitePlmn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1178,6 +1263,11 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSetSatelliteEnabledForCarrier, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteSetSatelliteEnabledForCarrier, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1239,6 +1329,11 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/IIntegerConsumer;", "Landroid/telephony/IBooleanConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabledForCarrier, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestIsSatelliteEnabledForCarrier, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1305,6 +1400,11 @@ func (p *SatelliteProxy) RequestSignalStrength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSignalStrength, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteRequestSignalStrength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1366,6 +1466,11 @@ func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStartSendingNtnSignalStrength, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStartSendingNtnSignalStrength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1420,6 +1525,11 @@ func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStopSendingNtnSignalStrength, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteStopSendingNtnSignalStrength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1473,6 +1583,11 @@ func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/IIntegerConsumer;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteAbortSendingSatelliteDatagrams, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatellite+"."+MethodISatelliteAbortSendingSatelliteDatagrams, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

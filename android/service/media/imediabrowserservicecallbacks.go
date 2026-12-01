@@ -67,6 +67,11 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,12 +138,22 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 	if _paramMap == nil {
 	} else {
@@ -177,6 +192,11 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -244,12 +264,22 @@ func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 	if _paramMap == nil {
 	} else {

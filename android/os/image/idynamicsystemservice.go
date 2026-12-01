@@ -98,12 +98,22 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 		_data.WriteString16(dsuSlot)
@@ -161,12 +171,22 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -227,12 +247,22 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -284,12 +314,22 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -341,12 +381,22 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -403,12 +453,22 @@ func (p *DynamicSystemServiceProxy) Abort(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -460,12 +520,22 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -517,12 +587,22 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -574,12 +654,22 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -631,12 +721,22 @@ func (p *DynamicSystemServiceProxy) Remove(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -690,12 +790,22 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -755,12 +865,22 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
@@ -819,12 +939,22 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 		_data.WriteInt64(bytes)
@@ -879,12 +1009,22 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -967,12 +1107,22 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {
@@ -1024,12 +1174,22 @@ func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 	if _paramMap == nil {
 	} else {

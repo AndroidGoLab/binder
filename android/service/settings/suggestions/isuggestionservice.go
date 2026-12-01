@@ -58,6 +58,11 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,6 +152,11 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -221,6 +231,11 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/settings/suggestions/Suggestion;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

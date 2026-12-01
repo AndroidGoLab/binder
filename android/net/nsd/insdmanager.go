@@ -54,6 +54,11 @@ func (p *NsdManagerProxy) Connect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINsdManager+"."+MethodINsdManagerConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {

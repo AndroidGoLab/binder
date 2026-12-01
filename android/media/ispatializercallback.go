@@ -55,12 +55,22 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerEnabledChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializerCallback)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -100,12 +110,22 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializerCallback+"."+MethodISpatializerCallbackDispatchSpatializerAvailableChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializerCallback)
 	if _paramMap == nil {
 		_data.WriteBool(available)

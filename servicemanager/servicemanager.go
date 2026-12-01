@@ -108,10 +108,11 @@ func (sm *ServiceManager) lookupService(
 	legacy := transport.APILevel() == binder.APILevelAndroid10
 	code := legacyCode
 	if !legacy {
-		code, err = sm.remote.ResolveCode(ctx, serviceManagerDescriptor, method)
+		metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, binder.MethodName(method))
 		if err != nil {
 			return nil, err
 		}
+		code = metadata.Code
 	}
 
 	canonical := parcel.New()
@@ -215,7 +216,7 @@ func (sm *ServiceManager) ListServices(
 		return sm.listServicesAndroid10(ctx)
 	}
 
-	code, err := sm.remote.ResolveCode(ctx, serviceManagerDescriptor, "listServices")
+	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, "listServices")
 	if err != nil {
 		return nil, fmt.Errorf("servicemanager: ListServices: %w", err)
 	}
@@ -231,7 +232,7 @@ func (sm *ServiceManager) ListServices(
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteInt32(dumpFlagPriorityAll)
 
-	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	reply, err := sm.remote.Transact(ctx, metadata.Code, 0, data)
 	if reply != nil && reply != data {
 		defer
 		// Release the owned list reply even on transport failure.
@@ -367,7 +368,7 @@ func (sm *ServiceManager) IsDeclared(
 	logger.Tracef(ctx, "IsDeclared(%q)", name)
 	defer func() { logger.Tracef(ctx, "/IsDeclared(%q): %v, err=%v", name, _declared, _err) }()
 
-	code, err := sm.remote.ResolveCode(ctx, serviceManagerDescriptor, "isDeclared")
+	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, "isDeclared")
 	if err != nil {
 		return false, fmt.Errorf("servicemanager: IsDeclared(%q): %w", name, err)
 	}
@@ -383,7 +384,7 @@ func (sm *ServiceManager) IsDeclared(
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
 
-	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	reply, err := sm.remote.Transact(ctx, metadata.Code, 0, data)
 	if reply != nil && reply != data {
 		defer
 		// Release any owned declaration reply.
@@ -440,7 +441,7 @@ func (sm *ServiceManager) AddService(
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
 
-	code, err := sm.remote.ResolveCode(ctx, serviceManagerDescriptor, "addService")
+	metadata, err := sm.remote.ResolveMethod(ctx, serviceManagerDescriptor, "addService")
 	if err != nil {
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
@@ -469,7 +470,7 @@ func (sm *ServiceManager) AddService(
 	data.WriteInt32(allowIsolatedInt)
 	data.WriteInt32(dumpPriority)
 
-	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	reply, err := sm.remote.Transact(ctx, metadata.Code, 0, data)
 	if reply != nil && reply != data {
 		defer
 		// Release any owned publication reply.

@@ -59,12 +59,22 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
 	if _paramMap == nil {
 		_data.WriteBool(debug)
@@ -106,12 +116,22 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
 	if _paramMap == nil {
 	} else {
@@ -149,6 +169,11 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/assist/classification/FieldClassificationRequest;", "Landroid/service/assist/classification/IFieldClassificationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

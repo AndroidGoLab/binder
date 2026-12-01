@@ -74,12 +74,22 @@ func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnModifySessionResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnModifySessionResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnModifySessionResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -128,12 +138,22 @@ func (p *ImsMediaSessionListenerProxy) OnFirstMediaPacketReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnFirstMediaPacketReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnFirstMediaPacketReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnFirstMediaPacketReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -179,12 +199,22 @@ func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnHeaderExtensionReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnHeaderExtensionReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnHeaderExtensionReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		{
@@ -240,12 +270,22 @@ func (p *ImsMediaSessionListenerProxy) NotifyMediaQualityStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyMediaQualityStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyMediaQualityStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyMediaQualityStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -291,12 +331,22 @@ func (p *ImsMediaSessionListenerProxy) TriggerAnbrQuery(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerTriggerAnbrQuery, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerTriggerAnbrQuery, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerTriggerAnbrQuery, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -343,12 +393,22 @@ func (p *ImsMediaSessionListenerProxy) OnDtmfReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnDtmfReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnDtmfReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnDtmfReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(dtmfDigit))
@@ -391,12 +451,22 @@ func (p *ImsMediaSessionListenerProxy) OnCallQualityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnCallQualityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnCallQualityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerOnCallQualityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -442,12 +512,22 @@ func (p *ImsMediaSessionListenerProxy) NotifyRtpReceptionStats(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyRtpReceptionStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyRtpReceptionStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMediaSessionListener+"."+MethodIImsMediaSessionListenerNotifyRtpReceptionStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsMediaSessionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

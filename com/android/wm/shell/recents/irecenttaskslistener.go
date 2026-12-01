@@ -58,12 +58,22 @@ func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRecentTasksChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	if _paramMap == nil {
 	} else {
@@ -100,12 +110,22 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskAppeared, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -151,12 +171,22 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasksListener+"."+MethodIRecentTasksListenerOnRunningTaskVanished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

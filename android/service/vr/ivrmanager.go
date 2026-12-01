@@ -84,6 +84,11 @@ func (p *VrManagerProxy) RegisterListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,6 +161,11 @@ func (p *VrManagerProxy) UnregisterListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/vr/IVrStateCallbacks;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -230,6 +240,11 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -303,6 +318,11 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -374,12 +394,22 @@ func (p *VrManagerProxy) GetVrModeState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 	} else {
@@ -431,12 +461,22 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 	} else {
@@ -489,12 +529,22 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -545,12 +595,22 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -606,12 +666,22 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 	} else {
@@ -664,12 +734,22 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 		_data.WriteString16(componentName)
@@ -720,12 +800,22 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 	if _paramMap == nil {
 		_data.WriteBool(standby)

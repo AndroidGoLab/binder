@@ -63,12 +63,22 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(publishTriggerType)
@@ -107,12 +117,22 @@ func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnUnpublish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	if _paramMap == nil {
 	} else {
@@ -149,12 +169,22 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnPublishUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -202,6 +232,11 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/util/List;", "Landroid/telephony/ims/aidl/IOptionsRequestCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICapabilityExchangeEventListener+"."+MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

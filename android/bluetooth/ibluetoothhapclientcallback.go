@@ -69,12 +69,22 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -127,12 +137,22 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -182,12 +202,22 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionForGroupFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(hapGroupId)
@@ -232,12 +262,22 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -310,12 +350,22 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -365,12 +415,22 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameForGroupFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(hapGroupId)

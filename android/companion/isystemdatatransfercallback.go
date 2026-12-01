@@ -54,12 +54,22 @@ func (p *SystemDataTransferCallbackProxy) OnResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemDataTransferCallback)
 	if _paramMap == nil {
 	} else {
@@ -96,12 +106,22 @@ func (p *SystemDataTransferCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemDataTransferCallback+"."+MethodISystemDataTransferCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemDataTransferCallback)
 	if _paramMap == nil {
 		_data.WriteString16(error_)

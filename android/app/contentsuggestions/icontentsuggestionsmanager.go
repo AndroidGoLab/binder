@@ -81,6 +81,11 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -144,6 +149,11 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Bitmap;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -215,6 +225,11 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -282,6 +297,11 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/contentsuggestions/ClassificationsRequest;", "Landroid/app/contentsuggestions/IClassificationsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -351,6 +371,11 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -414,6 +439,11 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -470,6 +500,13 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -477,6 +514,9 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -517,6 +557,13 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -524,6 +571,9 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -569,6 +619,13 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -576,6 +633,9 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

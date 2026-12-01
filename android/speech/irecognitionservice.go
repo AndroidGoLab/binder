@@ -68,6 +68,11 @@ func (p *RecognitionServiceProxy) StartListening(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,6 +145,11 @@ func (p *RecognitionServiceProxy) StopListening(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -194,6 +204,11 @@ func (p *RecognitionServiceProxy) Cancel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/speech/IRecognitionListener;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -253,6 +268,11 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Landroid/content/AttributionSource;", "Landroid/speech/IRecognitionSupportCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -327,6 +347,11 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Landroid/content/AttributionSource;", "Landroid/speech/IModelDownloadListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

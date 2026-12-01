@@ -56,12 +56,22 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionConfigureInjectionStreams, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionConfigureInjectionStreams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionConfigureInjectionStreams, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraInjectionSession)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -126,6 +136,11 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionGetCameraDeviceSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

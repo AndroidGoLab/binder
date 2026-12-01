@@ -61,6 +61,11 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,12 +143,22 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
 	if _paramMap == nil {
 	} else {
@@ -192,6 +207,11 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Landroid/hardware/gnss/IGnssMeasurementInterface$Options;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

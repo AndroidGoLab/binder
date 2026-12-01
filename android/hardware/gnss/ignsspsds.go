@@ -56,12 +56,22 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssPsds)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(psdsType))
@@ -123,6 +133,11 @@ func (p *GnssPsdsProxy) SetCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssPsdsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -65,12 +65,22 @@ func (p *PinItemRequestProxy) IsValid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestIsValid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 	if _paramMap == nil {
 	} else {
@@ -123,6 +133,11 @@ func (p *PinItemRequestProxy) Accept(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestAccept, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -202,12 +217,22 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetShortcutInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 	if _paramMap == nil {
 	} else {
@@ -264,12 +289,22 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetAppWidgetProviderInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 	if _paramMap == nil {
 	} else {
@@ -326,6 +361,11 @@ func (p *PinItemRequestProxy) GetExtras(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPinItemRequest+"."+MethodIPinItemRequestGetExtras, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

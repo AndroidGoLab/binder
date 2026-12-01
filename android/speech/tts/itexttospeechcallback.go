@@ -70,12 +70,22 @@ func (p *TextToSpeechCallbackProxy) OnStart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)
@@ -115,12 +125,22 @@ func (p *TextToSpeechCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)
@@ -161,12 +181,22 @@ func (p *TextToSpeechCallbackProxy) OnStop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)
@@ -210,12 +240,22 @@ func (p *TextToSpeechCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)
@@ -261,12 +301,22 @@ func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnBeginSynthesis, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnBeginSynthesis, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnBeginSynthesis, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)
@@ -316,12 +366,22 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnAudioAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnAudioAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnAudioAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)
@@ -367,12 +427,22 @@ func (p *TextToSpeechCallbackProxy) OnRangeStart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnRangeStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnRangeStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechCallback+"."+MethodITextToSpeechCallbackOnRangeStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechCallback)
 	if _paramMap == nil {
 		_data.WriteString16(utteranceId)

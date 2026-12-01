@@ -58,12 +58,22 @@ func (p *BluetoothFinderProxy) SendEids(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 	if _paramMap == nil {
 		{
@@ -130,12 +140,22 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -185,12 +205,22 @@ func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 	if _paramMap == nil {
 	} else {

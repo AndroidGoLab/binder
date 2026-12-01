@@ -229,6 +229,11 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -320,6 +325,13 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -327,6 +339,9 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerGetAppLinkInfoList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -401,6 +416,13 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterAppLinkInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterAppLinkInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -408,6 +430,9 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterAppLinkInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	if _paramMap == nil {
 		_data.WriteString16(tiasId)
@@ -471,6 +496,13 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterAppLinkInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterAppLinkInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -478,6 +510,9 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterAppLinkInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	if _paramMap == nil {
 		_data.WriteString16(tiasId)
@@ -541,6 +576,11 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAppLinkCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAppLinkCommand, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -624,6 +664,11 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStartInteractiveApp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStartInteractiveApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -701,6 +746,11 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStopInteractiveApp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerStopInteractiveApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -777,6 +827,11 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerResetInteractiveApp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerResetInteractiveApp, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -856,6 +911,11 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateBiInteractiveApp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateBiInteractiveApp, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -953,6 +1013,11 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDestroyBiInteractiveApp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDestroyBiInteractiveApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1034,6 +1099,11 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetTeletextAppEnabled, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetTeletextAppEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1114,6 +1184,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/graphics/Rect;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentVideoBounds, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentVideoBounds, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1202,6 +1277,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelUri, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelUri, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1289,6 +1369,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelLcn, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentChannelLcn, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1370,6 +1455,11 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendStreamVolume, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendStreamVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1450,6 +1540,11 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/util/List;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTrackInfoList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTrackInfoList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1552,6 +1647,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentTvInputId, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCurrentTvInputId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1633,6 +1733,11 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTimeShiftMode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTimeShiftMode, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1713,6 +1818,11 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[F", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAvailableSpeeds, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendAvailableSpeeds, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1810,6 +1920,11 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSigningResult, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSigningResult, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1895,6 +2010,11 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCertificate, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendCertificate, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1989,6 +2109,11 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2075,6 +2200,11 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/util/List;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfoList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendTvRecordingInfoList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2178,6 +2308,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyError, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyError, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2268,6 +2403,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2356,6 +2496,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2440,6 +2585,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2526,6 +2676,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2610,6 +2765,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2696,6 +2856,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingDisconnected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingDisconnected, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2780,6 +2945,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/net/Uri;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingTuned, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingTuned, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2872,6 +3042,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingError, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingError, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2956,6 +3131,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingScheduled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingScheduled, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3043,6 +3223,11 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateSession, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3129,6 +3314,11 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerReleaseSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerReleaseSession, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3206,6 +3396,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTuned, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTuned, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3295,6 +3490,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTrackSelected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTrackSelected, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3378,6 +3578,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/util/List;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTracksChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTracksChanged, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3479,6 +3684,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoAvailable, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoAvailable, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3556,6 +3766,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoUnavailable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoUnavailable, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3638,6 +3853,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3718,6 +3938,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentAllowed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentAllowed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3795,6 +4020,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentBlocked, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyContentBlocked, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3877,6 +4107,11 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifySignalStrength, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifySignalStrength, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3958,6 +4193,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStarted, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStarted, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4043,6 +4283,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStopped, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyRecordingStopped, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4124,6 +4369,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTvMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyTvMessage, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4215,6 +4465,11 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetSurface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSetSurface, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4304,6 +4559,11 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDispatchSurfaceChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerDispatchSurfaceChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4392,6 +4652,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4479,6 +4744,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdResponse, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4564,6 +4834,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/media/tv/AdBuffer;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdBufferConsumed, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerNotifyAdBufferConsumed, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4651,6 +4926,11 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/util/List;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSelectedTrackInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerSendSelectedTrackInfo, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4754,6 +5034,11 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateMediaView, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerCreateMediaView, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4848,6 +5133,11 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRelayoutMediaView, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRelayoutMediaView, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4934,6 +5224,11 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRemoveMediaView, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRemoveMediaView, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5011,6 +5306,11 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerRegisterCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5087,6 +5387,11 @@ func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/interactive/ITvInteractiveAppManagerCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppManager+"."+MethodITvInteractiveAppManagerUnregisterCallback, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

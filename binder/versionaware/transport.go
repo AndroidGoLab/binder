@@ -1,19 +1,15 @@
 package versionaware
 
 import (
-	"bytes"
 	"context"
 	"debug/elf"
-	"encoding/gob"
 	"fmt"
-	"os"
-	"path/filepath"
+	"maps"
 	"sort"
 	"strings"
 	"sync"
 
 	"github.com/AndroidGoLab/binder/binder"
-	"github.com/AndroidGoLab/binder/binder/versionaware/dex"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/facebookincubator/go-belt/tool/logger"
 )
@@ -47,11 +43,10 @@ const apexMountPrefix = "/apex/"
 type Transport struct {
 	inner                     binder.Transport
 	apiLevel                  int
-	table                     VersionTable
 	overrides                 VersionTable
 	surfaceComposerCapture    binder.SurfaceComposerCapture
 	surfaceComposerDiagnostic string
-	version                   string
+	androidMethodSources      bool
 	cachePath                 string
 	sourceDirectories         []string
 	supplemental              VersionTable
@@ -60,24 +55,7 @@ type Transport struct {
 	// Set during NewTransport when libbinder.so symbol inspection
 	// narrows the candidates to exactly one. Empty if ambiguous.
 	Revision Revision
-	// signatures maps interface descriptors to their method signatures
-	// (parameter type descriptor lists). Populated alongside table
-	// during lazy JAR extraction.
-	signatures map[string]dex.MethodSignatures
-	// signaturesLoaded tracks whether signatures have been extracted
-	// from device JARs. Separate from ScannedJARs because the cache
-	// stores transaction codes but not signatures — JARs marked as
-	// scanned in the cache need re-scanning for signatures.
-	signaturesLoaded bool
-	// ScannedJARs tracks which framework JARs have been fully scanned
-	// for $Stub classes. Keyed by JAR filename (e.g. "framework.jar").
-	// Persisted in the cache to avoid re-scanning across runs.
-	ScannedJARs map[string]bool
-	// mu protects table, signatures, and ScannedJARs from concurrent
-	// read+write during lazy descriptor extraction. RLock for reads
-	// (ResolveCode/ResolveMethodSignature fast path), Lock for writes
-	// (lazyExtractDescriptor). Required because Go maps are not safe
-	// for concurrent access.
+	// mu protects the supplemental declarations and immutable device snapshot publication.
 	mu sync.RWMutex
 }
 
@@ -182,145 +160,22 @@ func NewTransport(
 		}
 	}
 
-	// Try loading from cache if configured.
-	if cfg.CachePath != "" {
-		fingerprint := resolvedTableFingerprint(targetAPI, revision)
-		cached := loadCachedTable(cfg.CachePath, fingerprint)
-		if cached != nil {
-			logger.Debugf(ctx, "versionaware: loaded cached transaction codes from %s (%d interfaces, %d scanned JARs)", cfg.CachePath, len(cached.ResolvedTable), len(cached.ScannedJARs))
-			scannedJARs := make(map[string]bool, len(cached.ScannedJARs))
-			for _, jar := range cached.ScannedJARs {
-				scannedJARs[jar] = true
-			}
-			return &Transport{
-				inner:                     inner,
-				apiLevel:                  targetAPI,
-				table:                     cached.ResolvedTable,
-				overrides:                 cfg.TransactionCodes,
-				surfaceComposerCapture:    cfg.SurfaceComposerCapture,
-				surfaceComposerDiagnostic: cfg.SurfaceComposerDiagnostic,
-				version:                   fmt.Sprintf("%d.cached", targetAPI),
-				cachePath:                 cfg.CachePath,
-				Revision:                  revision,
-				signatures:                map[string]dex.MethodSignatures{},
-				ScannedJARs:               scannedJARs,
-			}, nil
-		}
-	}
-
-	// If framework JARs are readable, skip upfront extraction entirely.
-	// Individual interfaces are extracted on demand by ResolveCode's lazy
-	// path: framework interfaces from DEX, HAL interfaces from compiled
-	// tables. This avoids the 90ms cold-run cost of scanning all 38 JARs.
-	if frameworkJARsAvailable() {
-		version := fmt.Sprintf("%d.device", targetAPI)
-		logger.Debugf(ctx, "versionaware: framework JARs available; interfaces will be extracted on demand")
-		return &Transport{
-			inner:                     inner,
-			apiLevel:                  targetAPI,
-			table:                     VersionTable{},
-			overrides:                 cfg.TransactionCodes,
-			surfaceComposerCapture:    cfg.SurfaceComposerCapture,
-			surfaceComposerDiagnostic: cfg.SurfaceComposerDiagnostic,
-			version:                   version,
-			cachePath:                 cfg.CachePath,
-			Revision:                  revision,
-			signatures:                map[string]dex.MethodSignatures{},
-			ScannedJARs:               map[string]bool{},
-		}, nil
-	}
-
-	// Framework JARs not available — resolve a full table from compiled
-	// version tables with revision detection.
-	table, version, err := resolveTable(ctx, inner, targetAPI)
-	if err != nil {
-		return nil, err
-	}
-
-	// Save to cache if configured.
-	if cfg.CachePath != "" {
-		fingerprint := resolvedTableFingerprint(targetAPI, revision)
-		if saveCachedTable(ctx, cfg.CachePath, fingerprint, table, nil) {
-			logger.Debugf(ctx, "versionaware: cached resolved transaction codes to %s", cfg.CachePath)
-		} else {
-			cfg.CachePath = ""
-		}
-	}
-
 	return &Transport{
 		inner:                     inner,
 		apiLevel:                  targetAPI,
-		table:                     table,
 		overrides:                 cfg.TransactionCodes,
 		surfaceComposerCapture:    cfg.SurfaceComposerCapture,
 		surfaceComposerDiagnostic: cfg.SurfaceComposerDiagnostic,
-		version:                   version,
 		cachePath:                 cfg.CachePath,
+		androidMethodSources:      cfg.AndroidMethodSources,
 		Revision:                  revision,
-		signatures:                map[string]dex.MethodSignatures{},
-		ScannedJARs:               map[string]bool{},
 	}, nil
 }
 
-// resolveTable builds a version table from compiled AIDL snapshots.
-// Used when framework JARs are not available (e.g., non-Android host).
-// Determines the correct revision via libbinder.so symbol inspection
-// and/or binder transaction probing.
-func resolveTable(
-	ctx context.Context,
-	inner binder.Transport,
-	targetAPI int,
-) (VersionTable, string, error) {
-	logger.Warnf(ctx, "versionaware: framework JARs not available or unreadable at %s; falling back to compiled version tables (transaction codes may be inaccurate)", frameworkJARDir)
-
-	revisions := Revisions[targetAPI]
-	if len(revisions) == 0 {
-		return nil, "", fmt.Errorf("versionaware: API level %d is not supported and framework JARs not readable; supported API levels: %v", targetAPI, supportedAPILevels())
-	}
-
-	// Narrow revision candidates by checking which methods exist in
-	// libbinder.so's BpServiceManager. This distinguishes old-style
-	// (no getService2/checkService2) from new-style method ordering
-	// without any binder transactions.
-	revisions = filterRevisionsBySOMethodSet(revisions)
-
-	var version Revision
-	switch len(revisions) {
-	case 1:
-		version = revisions[0]
-	default:
-		var err error
-		version, err = probeRevision(ctx, inner, targetAPI)
-		if err != nil {
-			return nil, "", fmt.Errorf("versionaware: probing revision for API %d: %w", targetAPI, err)
-		}
-	}
-
-	compiled, ok := Tables[version]
-	if !ok {
-		return nil, "", fmt.Errorf("versionaware: no transaction code table for version %q", version)
-	}
-
-	table := compiled.ToVersionTable()
-	logger.Debugf(ctx, "versionaware: using compiled version table %s (%d interfaces)", version, len(table))
-	return table, string(version), nil
-}
-
-// resolvedTableFingerprint returns a fingerprint that changes when
-// the device's firmware changes, invalidating cached transaction codes.
-// Combines API level, detected revision, and framework JAR fingerprint.
-func resolvedTableFingerprint(apiLevel int, revision Revision) string {
-	fp := frameworkFingerprint()
-	return fmt.Sprintf("api=%d;rev=%s;jars=%s", apiLevel, revision, fp)
-}
-
-// MergeTable adds entries from extra into the transport's version table.
-// Existing entries are not overwritten. This is useful for registering
-// stable AIDL HAL interfaces whose transaction codes are not extracted
-// from framework JARs.
-func (t *Transport) MergeTable(
-	extra VersionTable,
-) {
+// MergeTable registers supplemental transaction declarations.
+//
+// Example: register a known HAL declaration not present among platform sources.
+func (t *Transport) MergeTable(extra VersionTable) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	if t.supplemental == nil {
@@ -336,297 +191,18 @@ func (t *Transport) MergeTable(
 			}
 		}
 	}
-
-	for descriptor, methods := range extra {
-		if t.table[descriptor] == nil {
-			t.table[descriptor] = make(map[string]binder.TransactionCode)
-		}
-		for method, code := range methods {
-			if _, exists := t.table[descriptor][method]; !exists {
-				t.table[descriptor][method] = code
-			}
-		}
-	}
 }
 
-// ResolveCode resolves an AIDL method name to the correct transaction code
-// for the detected device version.
+// ResolveCode projects the transaction code from the canonical method lookup.
 //
-// If the descriptor is not in the pre-loaded table, ResolveCode attempts
-// on-demand extraction from the device's framework JARs. This handles
-// cases where the cache is stale or a new interface is needed that wasn't
-// in the initial extraction.
-//
-// Returns an error if the method is not found in the version table
-// (e.g., calling a method that does not exist on the device's API level).
+// Example: obtain a code for a manually marshaled request without bypassing source errors.
 func (t *Transport) ResolveCode(
 	ctx context.Context,
 	descriptor string,
 	method string,
 ) (binder.TransactionCode, error) {
-	if descriptor == surfaceComposerDescriptor && method == "captureDisplayById" &&
-		t.surfaceComposerCapture != binder.SurfaceComposerCaptureUnknown &&
-		t.surfaceComposerCapture != binder.SurfaceComposerCaptureAndroid14R35 {
-		return 0, fmt.Errorf("versionaware: %s.%s requires profile-aware CaptureDisplayByIdSync", descriptor, method)
-	}
-	if code := t.overrides.Resolve(descriptor, method); code != 0 {
-		return code, nil
-	}
-	// Fast path: descriptor already in table.
-	t.mu.RLock()
-	code := t.table.Resolve(descriptor, method)
-	needsLazy := code == 0 && t.table[descriptor] == nil
-	t.mu.RUnlock()
-
-	if code != 0 {
-		return code, nil
-	}
-
-	// If the entire descriptor is missing (not just the method),
-	// try lazy extraction from device JARs.
-	if needsLazy {
-		code = t.lazyExtractDescriptor(ctx, descriptor, method)
-		if code != 0 {
-			return code, nil
-		}
-	}
-
-	// An empty table is the cached negative result: no source on the
-	// device defines this descriptor. ErrUnknownDescriptor lets only
-	// VintfStability proxies fall back to their compiled AIDL codes.
-	t.mu.RLock()
-	unknown := len(t.table[descriptor]) == 0
-	t.mu.RUnlock()
-	if unknown {
-		return 0, fmt.Errorf("versionaware: %s in version %s: %w", descriptor, t.version, binder.ErrUnknownDescriptor)
-	}
-	return 0, fmt.Errorf("versionaware: method %s.%s not found in version %s: %w", descriptor, method, t.version, binder.ErrUnknownMethod)
-}
-
-// ResolveMethodSignature returns the parameter type descriptor list
-// (DEX format) for the given method on the target device. Returns nil
-// if the signature is unknown or cannot be extracted.
-//
-// The signatures are extracted from the device's framework JARs during
-// the same lazy extraction pass used by ResolveCode.
-func (t *Transport) ResolveMethodSignature(
-	ctx context.Context,
-	descriptor string,
-	method string,
-) []string {
-	if t.surfaceComposerCapture != binder.SurfaceComposerCaptureUnknown && descriptor == surfaceComposerDescriptor {
-		switch method {
-		case "captureDisplayById":
-			return []string{"J", "Landroid/gui/CaptureArgs;", "Landroid/gui/IScreenCaptureListener;"}
-		case "getPhysicalDisplayIds":
-			return []string{}
-		}
-	}
-	// Fast path: check if signatures are already loaded.
-	t.mu.RLock()
-	loaded := t.signaturesLoaded
-	sigs := t.signatures[descriptor]
-	t.mu.RUnlock()
-
-	if loaded && sigs != nil {
-		return sigs[method]
-	}
-
-	if !loaded {
-		// Signatures haven't been extracted yet. The cache only stores
-		// transaction codes, not signatures, so JARs marked as scanned
-		// may need re-scanning for $Stub$Proxy method prototypes.
-		t.loadSignatures(ctx)
-
-		t.mu.RLock()
-		sigs = t.signatures[descriptor]
-		t.mu.RUnlock()
-
-		if sigs != nil {
-			return sigs[method]
-		}
-	}
-
-	// Trigger lazy extraction which may find new JARs.
-	t.lazyExtractDescriptor(ctx, descriptor, method)
-
-	t.mu.RLock()
-	sigs = t.signatures[descriptor]
-	t.mu.RUnlock()
-
-	if sigs != nil {
-		return sigs[method]
-	}
-
-	return nil
-}
-
-// loadSignatures scans all known framework JARs for method signatures,
-// regardless of whether they were already scanned for transaction codes.
-func (t *Transport) loadSignatures(ctx context.Context) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-
-	if t.signaturesLoaded {
-		return // another goroutine loaded them
-	}
-
-	for _, dir := range jarDirectories() {
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			continue
-		}
-		for _, entry := range entries {
-			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".jar") {
-				continue
-			}
-			jarPath := dir + "/" + entry.Name()
-			sigs, err := dex.ExtractSignaturesFromJAR(jarPath)
-			if err != nil {
-				continue
-			}
-			for iface, ms := range sigs {
-				if t.signatures[iface] == nil {
-					t.signatures[iface] = ms
-				}
-			}
-		}
-	}
-
-	t.signaturesLoaded = true
-}
-
-// lazyExtractDescriptor attempts on-demand extraction of a single
-// interface descriptor. Uses a two-phase procedure:
-//
-// Phase 1 scans ALL unscanned JARs in /system/framework/, merging
-// every discovered $Stub class into the table. This is done in full
-// (no early stop) so that subsequent lookups for other descriptors
-// hit the fast path. After scanning, checks if the descriptor is now
-// in the table.
-//
-// Phase 2 falls back to compiled version tables, using t.Revision
-// if available for an exact match, otherwise iterating all revisions.
-func (t *Transport) lazyExtractDescriptor(
-	ctx context.Context,
-	descriptor string,
-	method string,
-) binder.TransactionCode {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-
-	// Double-check after acquiring write lock: another goroutine may
-	// have already extracted this descriptor.
-	if code := t.table.Resolve(descriptor, method); code != 0 {
-		return code
-	}
-	if t.table[descriptor] != nil {
-		return 0 // descriptor present but method missing — no retry
-	}
-
-	modified := false
-
-	// Phase 1: scan all unscanned JARs in /system/framework/ and APEX
-	// javalib directories. APEX modules (Bluetooth, WiFi, Tethering, …)
-	// ship framework JARs outside /system/framework/ starting with Android 10.
-	// Uses ExtractAllFromJAR to extract both transaction codes and method
-	// signatures in a single pass over each JAR's DEX data.
-	for _, dir := range jarDirectories() {
-		entries, readErr := os.ReadDir(dir)
-		if readErr != nil {
-			continue
-		}
-		for _, entry := range entries {
-			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".jar") {
-				continue
-			}
-
-			jarPath := dir + "/" + entry.Name()
-			if t.ScannedJARs[jarPath] {
-				continue
-			}
-
-			contents, err := dex.ExtractAllFromJAR(jarPath)
-			if err != nil {
-				logger.Debugf(ctx, "versionaware: extracting from %s: %v", jarPath, err)
-				t.ScannedJARs[jarPath] = true
-				modified = true
-				continue
-			}
-
-			if contents != nil {
-				for iface, codes := range contents.Codes {
-					if t.table[iface] == nil {
-						t.table[iface] = make(map[string]binder.TransactionCode, len(codes))
-					}
-					for m, c := range codes {
-						t.table[iface][m] = binder.TransactionCode(c)
-					}
-				}
-				for iface, sigs := range contents.Signatures {
-					t.signatures[iface] = sigs
-				}
-			}
-			t.ScannedJARs[jarPath] = true
-			modified = true
-		}
-	}
-
-	// Check if Phase 1 found the descriptor.
-	if code := t.table.Resolve(descriptor, method); code != 0 {
-		if modified {
-			t.saveCache(ctx)
-		}
-		return code
-	}
-	if t.table[descriptor] != nil {
-		// Descriptor found but method missing — save and return.
-		if modified {
-			t.saveCache(ctx)
-		}
-		return 0
-	}
-
-	// Phase 2: fall back to compiled version tables.
-	logger.Debugf(ctx, "versionaware: %s not in JARs, trying compiled tables", descriptor)
-	codes := t.lookupCompiledDescriptor(descriptor)
-	if codes != nil {
-		logger.Debugf(ctx, "versionaware: lazy extracted %s from compiled tables (%d methods)", descriptor, len(codes))
-		t.table[descriptor] = make(map[string]binder.TransactionCode, len(codes))
-		for m, c := range codes {
-			t.table[descriptor][m] = binder.TransactionCode(c)
-		}
-		t.saveCache(ctx)
-		return t.table.Resolve(descriptor, method)
-	}
-
-	// Not found in any source. Cache negative result so subsequent
-	// calls skip the expensive lookup and fall back to the hardcoded
-	// transaction code in the generated proxy.
-	logger.Debugf(ctx, "versionaware: %s not found in any source", descriptor)
-	t.table[descriptor] = make(map[string]binder.TransactionCode)
-	if modified {
-		t.saveCache(ctx)
-	}
-	return 0
-}
-
-// saveCache persists the current table and scanned JAR list to disk.
-// Must be called with t.mu held.
-func (t *Transport) saveCache(ctx context.Context) {
-	if t.cachePath == "" {
-		return
-	}
-	fingerprint := resolvedTableFingerprint(t.apiLevel, t.Revision)
-	scannedJARs := make([]string, 0, len(t.ScannedJARs))
-	for jar := range t.ScannedJARs {
-		scannedJARs = append(scannedJARs, jar)
-	}
-	if !saveCachedTable(ctx, t.cachePath, fingerprint, t.table, scannedJARs) {
-		t.cachePath = ""
-		return
-	}
-	logger.Debugf(ctx, "versionaware: cache updated (%d interfaces, %d scanned JARs)", len(t.table), len(t.ScannedJARs))
+	metadata, err := t.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(method))
+	return metadata.Code, err
 }
 
 // supportedAPILevels returns the list of API levels that have version tables.
@@ -637,223 +213,6 @@ func supportedAPILevels() []int {
 	}
 	sort.Ints(levels)
 	return levels
-}
-
-// lookupCompiledDescriptor searches compiled version tables for a single
-// descriptor. If t.Revision is set, only that revision is checked;
-// otherwise all revisions for the API level are tried (first match wins).
-// Used as a fallback for interfaces not found in framework JARs
-// (e.g., HAL interfaces).
-func (t *Transport) lookupCompiledDescriptor(
-	descriptor string,
-) dex.TransactionCodes {
-	// Fast path: exact revision known.
-	if t.Revision != "" {
-		compiled, ok := Tables[t.Revision]
-		if !ok {
-			return nil
-		}
-		methods := compiled.MethodsForDescriptor(descriptor)
-		if methods == nil {
-			return nil
-		}
-		codes := make(dex.TransactionCodes, len(methods))
-		for _, m := range methods {
-			codes[m.Method] = uint32(m.Code)
-		}
-		return codes
-	}
-
-	// Slow path: iterate all revisions for the API level.
-	// If the detected API level has no tables, fall back to
-	// DefaultAPILevel's tables (the codes were generated from
-	// the same AIDL sources as the proxy code).
-	for _, level := range []int{t.apiLevel, DefaultAPILevel} {
-		for _, rev := range Revisions[level] {
-			compiled, ok := Tables[rev]
-			if !ok {
-				continue
-			}
-			methods := compiled.MethodsForDescriptor(descriptor)
-			if methods == nil {
-				continue
-			}
-			codes := make(dex.TransactionCodes, len(methods))
-			for _, m := range methods {
-				codes[m.Method] = uint32(m.Code)
-			}
-			return codes
-		}
-	}
-	return nil
-}
-
-// jarDirectories returns all directories that may contain framework JARs:
-// /system/framework/ plus javalib/ inside each mounted APEX module.
-// APEX modules are discovered from /proc/mounts because SELinux blocks
-// readdir on /apex/ for unprivileged processes.
-func jarDirectories() []string {
-	dirs := []string{frameworkJARDir}
-
-	data, err := os.ReadFile("/proc/mounts")
-	if err != nil {
-		return dirs
-	}
-
-	seen := map[string]bool{}
-	for _, line := range strings.Split(string(data), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) < 2 {
-			continue
-		}
-		mountPoint := fields[1]
-
-		// Skip versioned mounts (e.g. /apex/com.android.bt@361099999);
-		// prefer the unversioned symlink (/apex/com.android.bt).
-		if !strings.HasPrefix(mountPoint, apexMountPrefix) || strings.Contains(mountPoint, "@") {
-			continue
-		}
-
-		javalibDir := mountPoint + "/javalib"
-		if seen[javalibDir] {
-			continue
-		}
-		seen[javalibDir] = true
-
-		if info, err := os.Stat(javalibDir); err == nil && info.IsDir() {
-			dirs = append(dirs, javalibDir)
-		}
-	}
-
-	return dirs
-}
-
-// frameworkJARsAvailable returns true if at least one JAR directory is
-// readable and contains a .jar file. This is a cheap check (readdir only,
-// no ZIP parsing) to decide whether lazy DEX extraction is possible.
-func frameworkJARsAvailable() bool {
-	for _, dir := range jarDirectories() {
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			continue
-		}
-		for _, entry := range entries {
-			if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".jar") {
-				return true
-			}
-		}
-	}
-	return false
-}
-
-// frameworkFingerprint returns a string identifying the current set of
-// framework JARs by their names and sizes. Changes when the OS is updated.
-func frameworkFingerprint() string {
-	var b strings.Builder
-	for _, dir := range jarDirectories() {
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			continue
-		}
-		for _, entry := range entries {
-			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".jar") {
-				continue
-			}
-			info, err := entry.Info()
-			if err != nil {
-				continue
-			}
-			fmt.Fprintf(&b, "%s/%s:%d;", dir, entry.Name(), info.Size())
-		}
-	}
-	if b.Len() == 0 {
-		return "no-jars"
-	}
-	return b.String()
-}
-
-// loadCachedTable reads a cached table from the given path.
-// Returns nil if cache is missing, corrupted, or fingerprint doesn't match.
-// The returned cachedTable contains both the VersionTable and the list
-// of previously scanned JARs.
-func loadCachedTable(
-	cachePath string,
-	fingerprint string,
-) *cachedTable {
-	data, err := os.ReadFile(cachePath)
-	if err != nil {
-		return nil
-	}
-
-	var cached cachedTable
-	if err := gob.NewDecoder(bytes.NewReader(data)).Decode(&cached); err != nil {
-		return nil
-	}
-	if cached.Fingerprint != fingerprint {
-		return nil
-	}
-
-	table := VersionTable{}
-	for desc, methods := range cached.Table {
-		table[desc] = make(map[string]binder.TransactionCode)
-		for method, code := range methods {
-			table[desc][method] = binder.TransactionCode(code)
-		}
-	}
-	return &cachedTable{
-		Fingerprint:   cached.Fingerprint,
-		ResolvedTable: table,
-		ScannedJARs:   cached.ScannedJARs,
-	}
-}
-
-// saveCachedTable writes a VersionTable and scanned JAR list to the given
-// path with an atomic write (temp file + rename). It returns false, after one
-// debug log, when the location cannot be written; callers then keep the
-// table in memory only and stop trying (Android's /tmp is read-only).
-func saveCachedTable(
-	ctx context.Context,
-	cachePath string,
-	fingerprint string,
-	table VersionTable,
-	scannedJARs []string,
-) bool {
-	unwritable := func(err error) bool {
-		logger.Debugf(ctx, "versionaware: cache %s is not writable, keeping transaction codes in memory: %v", cachePath, err)
-		return false
-	}
-	if err := os.MkdirAll(filepath.Dir(cachePath), 0o755); err != nil {
-		return unwritable(err)
-	}
-
-	raw := make(map[string]map[string]uint32)
-	for desc, methods := range table {
-		raw[desc] = make(map[string]uint32)
-		for method, code := range methods {
-			raw[desc][method] = uint32(code)
-		}
-	}
-
-	cached := cachedTable{
-		Fingerprint: fingerprint,
-		Table:       raw,
-		ScannedJARs: scannedJARs,
-	}
-
-	var buf bytes.Buffer
-	if err := gob.NewEncoder(&buf).Encode(cached); err != nil {
-		logger.Warnf(ctx, "versionaware: saveCachedTable: gob encode: %v", err)
-		return true
-	}
-
-	tmpPath := cachePath + ".tmp"
-	if err := os.WriteFile(tmpPath, buf.Bytes(), 0o644); err != nil {
-		return unwritable(err)
-	}
-	if err := os.Rename(tmpPath, cachePath); err != nil {
-		return unwritable(err)
-	}
-	return true
 }
 
 // filterRevisionsBySOMethodSet reads BpServiceManager symbols from
@@ -1353,12 +712,46 @@ func (t *Transport) ProtocolCapabilities() binder.ProtocolCapabilities {
 	}
 }
 
-// ActiveTable returns the current version table.
-// The returned map must not be modified by the caller.
-func (t *Transport) ActiveTable() VersionTable {
+// ActiveTable returns a snapshot for transaction-name display, not method resolution.
+//
+// Example: annotate a known numeric code in CLI output.
+func (t *Transport) ActiveTable(ctx context.Context) (VersionTable, error) {
+	if _, _, err := t.deviceMethodSource(ctx, ""); err != nil {
+		return nil, fmt.Errorf("load device method inventory: %w", err)
+	}
 	t.mu.RLock()
 	defer t.mu.RUnlock()
-	return t.table
+	table := VersionTable{}
+	if compiled := Tables[t.Revision]; compiled != nil {
+		table = compiled.ToVersionTable()
+	}
+	for descriptor, source := range t.sourceMethods {
+		delete(table, descriptor)
+		if source.Conflict != "" {
+			continue
+		}
+		codes := make(map[string]binder.TransactionCode, len(source.Codes))
+		for method, code := range source.Codes {
+			codes[method] = binder.TransactionCode(code)
+		}
+		table[descriptor] = codes
+	}
+	for descriptor, codes := range t.supplemental {
+		if _, exists := table[descriptor]; exists {
+			continue
+		}
+		if _, exists := t.sourceMethods[descriptor]; exists {
+			continue
+		}
+		table[descriptor] = maps.Clone(codes)
+	}
+	for descriptor, codes := range t.overrides {
+		if table[descriptor] == nil {
+			table[descriptor] = make(map[string]binder.TransactionCode, len(codes))
+		}
+		maps.Copy(table[descriptor], codes)
+	}
+	return table, nil
 }
 
 // Verify Transport implements binder.VersionAwareTransport.

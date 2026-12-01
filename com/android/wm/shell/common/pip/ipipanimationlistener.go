@@ -57,12 +57,22 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
 	if _paramMap == nil {
 	} else {
@@ -100,12 +110,22 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(cornerRadius)
@@ -147,12 +167,22 @@ func (p *PipAnimationListenerProxy) OnExpandPip(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
 	if _paramMap == nil {
 	} else {

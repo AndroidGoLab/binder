@@ -16,47 +16,6 @@ import (
 // Example: errors.Is(err, binder.ErrSignatureMismatch) after a proxy call.
 var ErrSignatureMismatch = errors.New("binder: device method signature cannot be marshaled")
 
-// MatchParamsToSignature determines which compiled parameters to write
-// and in what order, given the device's expected method signature.
-//
-// compiledDescs is the DEX type descriptor for each compiled parameter
-// (in the order the proxy method declares them). deviceSig is the
-// device's expected parameter type descriptors.
-//
-// Returns a slice of compiled parameter indices in device order.
-// Each element is an index into compiledDescs. A device-expected type
-// with no match among compiled params is -1; the caller writes its
-// default with WriteDeviceOnlyDefault.
-//
-// The matching is greedy left-to-right: for each device param type,
-// the first unused compiled param with that type is selected. This
-// handles the common case where params are added or removed between
-// API levels but the relative order of shared types is preserved.
-func MatchParamsToSignature(
-	compiledDescs []string,
-	deviceSig []string,
-) []int {
-	result := make([]int, len(deviceSig))
-	used := make([]bool, len(compiledDescs))
-
-	for di, devType := range deviceSig {
-		found := false
-		for ci, compType := range compiledDescs {
-			if !used[ci] && compType == devType {
-				result[di] = ci
-				used[ci] = true
-				found = true
-				break
-			}
-		}
-		if !found {
-			result[di] = -1
-		}
-	}
-
-	return result
-}
-
 // SignatureMatches returns true if the compiled parameter descriptors
 // match the device signature exactly (same length, same types in order).
 // When true, the proxy can write all params normally without adaptation.
@@ -123,6 +82,31 @@ func PlanMethodParameters(
 		}
 	}
 	return plan, nil
+}
+
+// MethodParameterPlanUsesBinderDefault reports whether a changed layout inserts a null Binder.
+//
+// Example: request the target API profile only for an adaptive Binder slot.
+func MethodParameterPlanUsesBinderDefault(
+	plan []int,
+	signature []string,
+) bool {
+	for i, index := range plan {
+		if index == -1 && deviceOnlyDefault(signature[i]) == binderDeviceDefault {
+			return true
+		}
+	}
+	return false
+}
+
+// CheckBinderDefaultAPI rejects unknown or unsupported Binder reference layouts.
+//
+// Example: refuse to invent a stability word when a connection supplies no API.
+func CheckBinderDefaultAPI(api int) error {
+	if api < APILevelAndroid10 {
+		return fmt.Errorf("%w: no Binder reference layout for target API %d", ErrSignatureMismatch, api)
+	}
+	return nil
 }
 
 // deviceDefault is a representable default for a device-only AIDL in parameter.

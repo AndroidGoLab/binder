@@ -68,6 +68,11 @@ func (p *LnbProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,12 +145,22 @@ func (p *LnbProxy) SetVoltage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetVoltage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetVoltage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetVoltage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILnb)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(voltage))
@@ -196,12 +211,22 @@ func (p *LnbProxy) SetTone(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetTone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetTone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetTone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILnb)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(tone))
@@ -252,12 +277,22 @@ func (p *LnbProxy) SetSatellitePosition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetSatellitePosition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSetSatellitePosition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSetSatellitePosition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILnb)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(position))
@@ -308,12 +343,22 @@ func (p *LnbProxy) SendDiseqcMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSendDiseqcMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbSendDiseqcMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbSendDiseqcMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILnb)
 	if _paramMap == nil {
 		if diseqcMessage == nil {
@@ -371,12 +416,22 @@ func (p *LnbProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILnb+"."+MethodILnbClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILnb+"."+MethodILnbClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILnb)
 	if _paramMap == nil {
 	} else {

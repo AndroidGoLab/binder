@@ -86,12 +86,22 @@ func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockAttempt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockAttempt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockAttempt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 		_data.WriteBool(successful)
@@ -131,12 +141,22 @@ func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserRequestedUnlock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserRequestedUnlock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserRequestedUnlock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 		_data.WriteBool(dismissKeyguard)
@@ -175,12 +195,22 @@ func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserMayRequestUnlock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserMayRequestUnlock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUserMayRequestUnlock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 	} else {
@@ -217,12 +247,22 @@ func (p *TrustAgentServiceProxy) OnUnlockLockout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockLockout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockLockout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnUnlockLockout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 		_data.WriteInt32(timeoutMs)
@@ -261,12 +301,22 @@ func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTrustTimeout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTrustTimeout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTrustTimeout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 	} else {
@@ -302,12 +352,22 @@ func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 	} else {
@@ -343,12 +403,22 @@ func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceUnlocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceUnlocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnDeviceUnlocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 	} else {
@@ -386,6 +456,11 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnConfigure, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnConfigure, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -464,6 +539,11 @@ func (p *TrustAgentServiceProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -519,12 +599,22 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 		_data.WriteByteArray(token)
@@ -577,12 +667,22 @@ func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTokenStateReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTokenStateReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnTokenStateReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 		_data.WriteInt64(handle)
@@ -626,12 +726,22 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentService+"."+MethodITrustAgentServiceOnEscrowTokenRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	if _paramMap == nil {
 		_data.WriteInt64(handle)

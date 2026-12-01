@@ -56,12 +56,22 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	if _err != nil {
 		return _outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessInfoService)
 	if _paramMap == nil {
 		if pids == nil {
@@ -175,12 +185,22 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	if _err != nil {
 		return _outStates, _outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outStates, _outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessInfoService)
 	if _paramMap == nil {
 		if pids == nil {

@@ -98,12 +98,22 @@ func (p *PrintSpoolerProxy) RemoveObsoletePrintJobs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerRemoveObsoletePrintJobs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerRemoveObsoletePrintJobs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpooler+"."+MethodIPrintSpoolerRemoveObsoletePrintJobs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 	if _paramMap == nil {
 	} else {
@@ -144,6 +154,11 @@ func (p *PrintSpoolerProxy) GetPrintJobInfos(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrintSpoolerCallbacks;", "Landroid/content/ComponentName;", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetPrintJobInfos, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetPrintJobInfos, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -220,6 +235,11 @@ func (p *PrintSpoolerProxy) GetPrintJobInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetPrintJobInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetPrintJobInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -288,12 +308,22 @@ func (p *PrintSpoolerProxy) CreatePrintJob(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerCreatePrintJob, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerCreatePrintJob, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpooler+"."+MethodIPrintSpoolerCreatePrintJob, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -343,6 +373,11 @@ func (p *PrintSpoolerProxy) SetPrintJobState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "I", "Ljava/lang/String;", "Landroid/print/IPrintSpoolerCallbacks;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -416,12 +451,22 @@ func (p *PrintSpoolerProxy) SetProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -471,6 +516,11 @@ func (p *PrintSpoolerProxy) SetStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetStatus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -532,6 +582,11 @@ func (p *PrintSpoolerProxy) SetStatusRes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "I", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetStatusRes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetStatusRes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -597,6 +652,11 @@ func (p *PrintSpoolerProxy) OnCustomPrinterIconLoaded(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrinterId;", "Landroid/graphics/drawable/Icon;", "Landroid/print/IPrintSpoolerCallbacks;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerOnCustomPrinterIconLoaded, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerOnCustomPrinterIconLoaded, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -675,6 +735,11 @@ func (p *PrintSpoolerProxy) GetCustomPrinterIcon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetCustomPrinterIcon, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerGetCustomPrinterIcon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -742,6 +807,11 @@ func (p *PrintSpoolerProxy) ClearCustomPrinterIconCache(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerClearCustomPrinterIconCache, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerClearCustomPrinterIconCache, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -801,6 +871,11 @@ func (p *PrintSpoolerProxy) SetPrintJobTag(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "Ljava/lang/String;", "Landroid/print/IPrintSpoolerCallbacks;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobTag, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobTag, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -871,12 +946,22 @@ func (p *PrintSpoolerProxy) WritePrintJobData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerWritePrintJobData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerWritePrintJobData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpooler+"."+MethodIPrintSpoolerWritePrintJobData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
@@ -925,6 +1010,11 @@ func (p *PrintSpoolerProxy) SetClient(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrintSpoolerClient;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetClient, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetClient, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -980,12 +1070,22 @@ func (p *PrintSpoolerProxy) SetPrintJobCancelling(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobCancelling, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobCancelling, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpooler+"."+MethodIPrintSpoolerSetPrintJobCancelling, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1034,12 +1134,22 @@ func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerPruneApprovedPrintServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpooler+"."+MethodIPrintSpoolerPruneApprovedPrintServices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpooler+"."+MethodIPrintSpoolerPruneApprovedPrintServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 	if _paramMap == nil {
 		if servicesToKeep == nil {

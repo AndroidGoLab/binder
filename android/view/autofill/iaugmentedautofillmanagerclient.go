@@ -69,12 +69,22 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewCoordinates, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -141,12 +151,22 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -216,12 +236,22 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientAutofill, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -327,6 +357,11 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestShowFillUi, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -427,12 +462,22 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestHideFillUi, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -493,12 +538,22 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillManagerClient+"."+MethodIAugmentedAutofillManagerClientRequestAutofill, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillManagerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)

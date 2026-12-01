@@ -64,12 +64,22 @@ func (p *KeyMintOperationProxy) UpdateAad(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdateAad, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdateAad, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdateAad, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintOperation)
 	if _paramMap == nil {
 		if input == nil {
@@ -164,12 +174,22 @@ func (p *KeyMintOperationProxy) Update(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintOperation)
 	if _paramMap == nil {
 		if input == nil {
@@ -271,12 +291,22 @@ func (p *KeyMintOperationProxy) Finish(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintOperation)
 	if _paramMap == nil {
 		_data.WriteByteArray(input)
@@ -371,12 +401,22 @@ func (p *KeyMintOperationProxy) Abort(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationAbort, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationAbort, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintOperation+"."+MethodIKeyMintOperationAbort, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintOperation)
 	if _paramMap == nil {
 	} else {

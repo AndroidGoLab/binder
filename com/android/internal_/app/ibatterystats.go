@@ -349,12 +349,22 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -409,12 +419,22 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -468,12 +488,22 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -524,12 +554,22 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -580,12 +620,22 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -625,12 +675,22 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -669,12 +729,22 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -721,12 +791,22 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -763,12 +843,22 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -819,12 +909,22 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -875,12 +975,22 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -931,12 +1041,22 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -986,12 +1106,22 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1038,12 +1168,22 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1093,12 +1233,22 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt64(elapsedNanos)
@@ -1155,12 +1305,22 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		if queries == nil {
@@ -1253,12 +1413,22 @@ func (p *BatteryStatsProxy) IsCharging(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1310,12 +1480,22 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1367,12 +1547,22 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1424,12 +1614,22 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1481,12 +1681,22 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -1541,12 +1751,22 @@ func (p *BatteryStatsProxy) NoteEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -1604,12 +1824,22 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1664,12 +1894,22 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1724,12 +1964,22 @@ func (p *BatteryStatsProxy) NoteJobStart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1785,12 +2035,22 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1852,12 +2112,22 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1927,12 +2197,22 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2000,12 +2280,22 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2087,12 +2377,22 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2189,12 +2489,22 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2265,12 +2575,22 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -2329,12 +2649,22 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -2399,12 +2729,22 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -2463,12 +2803,22 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -2532,12 +2882,22 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2591,12 +2951,22 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2648,12 +3018,22 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2719,12 +3099,22 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(signalLevel)
@@ -2775,12 +3165,22 @@ func (p *BatteryStatsProxy) NoteScreenState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(state)
@@ -2831,12 +3231,22 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(brightness)
@@ -2888,12 +3298,22 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2948,12 +3368,22 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(reason)
@@ -3007,12 +3437,22 @@ func (p *BatteryStatsProxy) NoteInteractive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteBool(interactive)
@@ -3064,12 +3504,22 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(type_)
@@ -3125,12 +3575,22 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(powerState)
@@ -3186,12 +3646,22 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -3238,12 +3708,22 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -3291,12 +3771,22 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3357,12 +3847,22 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(dataType)
@@ -3425,12 +3925,22 @@ func (p *BatteryStatsProxy) NotePhoneState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(phoneState)
@@ -3480,12 +3990,22 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -3532,12 +4052,22 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -3585,12 +4115,22 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3648,12 +4188,22 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3719,12 +4269,22 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3782,12 +4342,22 @@ func (p *BatteryStatsProxy) NoteWifiState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(wifiState)
@@ -3842,12 +4412,22 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(supplState)
@@ -3901,12 +4481,22 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(newRssi)
@@ -3957,12 +4547,22 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4013,12 +4613,22 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4069,12 +4679,22 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4125,12 +4745,22 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4181,12 +4811,22 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4237,12 +4877,22 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4293,12 +4943,22 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4355,12 +5015,22 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4417,12 +5087,22 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4479,12 +5159,22 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4542,12 +5232,22 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4607,12 +5307,22 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4671,12 +5381,22 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(powerState)
@@ -4734,12 +5454,22 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -4806,12 +5536,22 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -4861,12 +5601,22 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -4931,12 +5681,22 @@ func (p *BatteryStatsProxy) SetBatteryState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(status)
@@ -5010,12 +5770,22 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5067,12 +5837,22 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5126,12 +5906,22 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5192,12 +5982,22 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5256,12 +6056,22 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5310,12 +6120,22 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5374,12 +6194,22 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5436,12 +6266,22 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5498,12 +6338,22 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5560,12 +6410,22 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5622,12 +6482,22 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {
@@ -5685,12 +6555,22 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -5751,12 +6631,22 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		if uid == nil {
@@ -5844,12 +6734,22 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5895,12 +6795,22 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5946,12 +6856,22 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -5997,12 +6917,22 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(delay)
@@ -6059,12 +6989,22 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteBool(online)
@@ -6119,12 +7059,22 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteInt32(level)
@@ -6178,12 +7128,22 @@ func (p *BatteryStatsProxy) UnplugBattery(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteBool(forceUpdate)
@@ -6234,12 +7194,22 @@ func (p *BatteryStatsProxy) ResetBattery(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 		_data.WriteBool(forceUpdate)
@@ -6289,12 +7259,22 @@ func (p *BatteryStatsProxy) SuspendBatteryInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	if _paramMap == nil {
 	} else {

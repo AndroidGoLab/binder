@@ -52,12 +52,22 @@ func (p *EuiccServiceDumpResultCallbackProxy) OnComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccServiceDumpResultCallback+"."+MethodIEuiccServiceDumpResultCallbackOnComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccServiceDumpResultCallback+"."+MethodIEuiccServiceDumpResultCallbackOnComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccServiceDumpResultCallback+"."+MethodIEuiccServiceDumpResultCallbackOnComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccServiceDumpResultCallback)
 	if _paramMap == nil {
 		_data.WriteString16(logs)

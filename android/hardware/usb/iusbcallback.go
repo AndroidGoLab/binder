@@ -74,12 +74,22 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyPortStatusChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyPortStatusChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyPortStatusChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		{
@@ -141,12 +151,22 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyRoleSwitchStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyRoleSwitchStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyRoleSwitchStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)
@@ -204,12 +224,22 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)
@@ -260,12 +290,22 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)
@@ -314,12 +354,22 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyContaminantEnabledStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyContaminantEnabledStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyContaminantEnabledStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)
@@ -370,12 +420,22 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyQueryPortStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyQueryPortStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyQueryPortStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)
@@ -424,12 +484,22 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyLimitPowerTransferStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyLimitPowerTransferStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyLimitPowerTransferStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)
@@ -480,12 +550,22 @@ func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyResetUsbPortStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyResetUsbPortStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbCallback+"."+MethodIUsbCallbackNotifyResetUsbPortStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUsbCallback)
 	if _paramMap == nil {
 		_data.WriteString16(portName)

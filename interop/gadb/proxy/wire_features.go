@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"io"
+	"time"
 
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -71,8 +72,12 @@ func writeWireFeatureQuery(
 	binary.BigEndian.PutUint32(frame[0:4], wireFeatureQueryMarker)
 	binary.BigEndian.PutUint32(frame[4:8], uint32(len(name)))
 	copy(frame[8:], name)
-	if _, err := w.Write(frame); err != nil {
+	n, err := w.Write(frame)
+	if err != nil {
 		return fmt.Errorf("writing wire feature query: %w", err)
+	}
+	if n != len(frame) {
+		return fmt.Errorf("writing wire feature query: %w", io.ErrShortWrite)
 	}
 	return nil
 }
@@ -115,7 +120,7 @@ func writeWireFeatureAnswer(
 //
 // Example: state, err := readWireFeatureAnswer(conn).
 func readWireFeatureAnswer(r io.Reader) (wireFeatureState, error) {
-	status, data, err := ReadResponse(r)
+	status, data, err := readResponse(r, 5)
 	if err != nil {
 		return wireFeatureUnknown, err
 	}
@@ -143,15 +148,28 @@ func (f remoteWireFeatures) Feature(name string) (enabled, known bool) {
 	rt := f.transport
 	rt.mu.Lock()
 	defer rt.mu.Unlock()
+	if rt.retired != nil || name == "" || len(name) > maxWireFeatureNameLen {
+		return false, false
+	}
 
 	if state, ok := rt.featureAnswers[name]; ok {
 		return state.answer()
 	}
+	if err := rt.conn.SetDeadline(time.Now().Add(methodMetadataTimeout)); err != nil {
+		rt.retire(err)
+		return false, false
+	}
 	if err := writeWireFeatureQuery(rt.conn, name); err != nil {
+		rt.retire(err)
 		return false, false
 	}
 	state, err := readWireFeatureAnswer(rt.conn)
 	if err != nil {
+		rt.retire(err)
+		return false, false
+	}
+	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
+		rt.retire(err)
 		return false, false
 	}
 	rt.featureAnswers[name] = state

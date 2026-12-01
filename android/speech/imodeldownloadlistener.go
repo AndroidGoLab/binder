@@ -61,12 +61,22 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 	if _paramMap == nil {
 		_data.WriteInt32(completedPercent)
@@ -105,12 +115,22 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 	if _paramMap == nil {
 	} else {
@@ -146,12 +166,22 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 	if _paramMap == nil {
 	} else {
@@ -188,12 +218,22 @@ func (p *ModelDownloadListenerProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)

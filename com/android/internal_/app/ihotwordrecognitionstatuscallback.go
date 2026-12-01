@@ -92,12 +92,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -152,12 +162,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -203,12 +223,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -254,12 +284,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -305,12 +345,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -356,12 +406,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -407,12 +467,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -458,12 +528,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteString16(errorMessage)
@@ -502,12 +582,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 	} else {
@@ -543,12 +633,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 	} else {
@@ -585,12 +685,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(status)
@@ -629,12 +739,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 	} else {
@@ -672,12 +792,22 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	if _paramMap == nil {
 		_data.WriteString16(filename)

@@ -86,12 +86,22 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 	} else {
@@ -143,12 +153,22 @@ func (p *BootControlProxy) GetCurrentSlot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 	} else {
@@ -200,12 +220,22 @@ func (p *BootControlProxy) GetNumberSlots(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 	} else {
@@ -257,12 +287,22 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 	} else {
@@ -316,12 +356,22 @@ func (p *BootControlProxy) GetSuffix(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSuffix, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSuffix, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlGetSuffix, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -377,12 +427,22 @@ func (p *BootControlProxy) IsSlotBootable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -438,12 +498,22 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -498,12 +568,22 @@ func (p *BootControlProxy) MarkBootSuccessful(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 	} else {
@@ -551,12 +631,22 @@ func (p *BootControlProxy) SetActiveBootSlot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -607,12 +697,22 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -663,12 +763,22 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(status))

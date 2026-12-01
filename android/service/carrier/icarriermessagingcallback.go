@@ -64,12 +64,22 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)
@@ -110,12 +120,22 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)
@@ -159,12 +179,22 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)
@@ -222,12 +252,22 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)
@@ -270,12 +310,22 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)

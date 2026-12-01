@@ -70,6 +70,11 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGenerateDisplayHash, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,6 +157,11 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceVerifyDisplayHash, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -220,6 +230,11 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetDisplayHashAlgorithms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -275,6 +290,11 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayHashingService+"."+MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

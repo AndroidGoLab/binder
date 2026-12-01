@@ -59,6 +59,11 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,6 +129,11 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/musicrecognition/IMusicRecognitionAttributionTagCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

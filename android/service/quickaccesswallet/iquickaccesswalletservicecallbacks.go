@@ -62,12 +62,22 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletServiceCallbacks)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -113,6 +123,11 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsFailure(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quickaccesswallet/GetWalletCardsError;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnGetWalletCardsFailure, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -169,12 +184,22 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnWalletServiceEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnWalletServiceEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletServiceCallbacks)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -220,6 +245,11 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnTargetActivityPendingIntentRe
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletServiceCallbacks+"."+MethodIQuickAccessWalletServiceCallbacksOnTargetActivityPendingIntentReceived, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

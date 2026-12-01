@@ -55,12 +55,22 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIConfig)
 	if _paramMap == nil {
 	} else {
@@ -117,12 +127,22 @@ func (p *ConfigProxy) GetEngineConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConfig+"."+MethodIConfigGetEngineConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIConfig)
 	if _paramMap == nil {
 	} else {

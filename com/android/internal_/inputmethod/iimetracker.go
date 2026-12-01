@@ -76,12 +76,22 @@ func (p *ImeTrackerProxy) OnStart(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	if _paramMap == nil {
 		_data.WriteString16(tag)
@@ -159,6 +169,11 @@ func (p *ImeTrackerProxy) OnProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -216,12 +231,22 @@ func (p *ImeTrackerProxy) OnFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -271,12 +296,22 @@ func (p *ImeTrackerProxy) OnCancelled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnCancelled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -325,12 +360,22 @@ func (p *ImeTrackerProxy) OnShown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnShown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -376,12 +421,22 @@ func (p *ImeTrackerProxy) OnHidden(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerOnHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -426,12 +481,22 @@ func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImeTracker+"."+MethodIImeTrackerHasPendingImeVisibilityRequests, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	if _paramMap == nil {
 	} else {

@@ -57,6 +57,11 @@ func (p *GeocodeProviderProxy) ForwardGeocode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderForwardGeocode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderForwardGeocode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,6 +125,11 @@ func (p *GeocodeProviderProxy) ReverseGeocode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/provider/ReverseGeocodeRequest;", "Landroid/location/provider/IGeocodeCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderReverseGeocode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGeocodeProvider+"."+MethodIGeocodeProviderReverseGeocode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

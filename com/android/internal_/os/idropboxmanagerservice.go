@@ -67,12 +67,22 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(tag)
@@ -131,12 +141,22 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(tag)
@@ -193,12 +213,22 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(tag)
@@ -256,12 +286,22 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(tag)
@@ -330,6 +370,13 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -337,6 +384,9 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
 	if _paramMap == nil {
 		_data.WriteString16(tag)

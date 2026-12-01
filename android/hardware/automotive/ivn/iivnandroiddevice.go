@@ -66,12 +66,22 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	if _paramMap == nil {
 	} else {
@@ -123,12 +133,22 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	if _paramMap == nil {
 	} else {
@@ -194,12 +214,22 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	if _paramMap == nil {
 		_data.WriteInt32(zoneId)
@@ -255,12 +285,22 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	if _paramMap == nil {
 		_data.WriteInt32(androidDeviceId)
@@ -333,12 +373,22 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	if _paramMap == nil {
 	} else {
@@ -396,12 +446,22 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 	if _paramMap == nil {
 		_data.WriteInt32(androidDeviceId)

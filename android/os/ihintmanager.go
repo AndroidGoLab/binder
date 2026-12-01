@@ -64,6 +64,11 @@ func (p *HintManagerProxy) CreateHintSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,12 +168,22 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	if _paramMap == nil {
 	} else {
@@ -222,6 +237,11 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IHintSession;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -312,6 +332,11 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IHintSession;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

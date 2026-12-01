@@ -57,12 +57,22 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 	if _paramMap == nil {
 	} else {
@@ -100,6 +110,11 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/media/soundtrigger_middleware/IAcknowledgeEvent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -156,12 +171,22 @@ func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 	if _paramMap == nil {
 	} else {

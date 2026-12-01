@@ -98,12 +98,22 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
@@ -162,6 +172,11 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ISensorPrivacyListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -236,6 +251,11 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -308,6 +328,11 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ISensorPrivacyListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -382,6 +407,11 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -453,12 +483,22 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 	} else {
@@ -511,12 +551,22 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(sensor)
@@ -573,12 +623,22 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
@@ -637,12 +697,22 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -695,6 +765,13 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -702,6 +779,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -763,6 +843,13 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -770,6 +857,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -828,12 +918,22 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 	} else {
@@ -905,12 +1005,22 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
@@ -971,6 +1081,13 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -978,6 +1095,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1039,6 +1159,13 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1046,6 +1173,9 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1105,12 +1235,22 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

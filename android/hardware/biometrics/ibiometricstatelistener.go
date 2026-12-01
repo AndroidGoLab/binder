@@ -58,12 +58,22 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(newState)
@@ -103,12 +113,22 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(action)
@@ -149,6 +169,13 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -156,6 +183,9 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

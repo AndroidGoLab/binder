@@ -105,6 +105,11 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceRegisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,12 +186,22 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubHandles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 	} else {
@@ -252,12 +267,22 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(contextHubHandle)
@@ -319,12 +344,22 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceLoadNanoApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceLoadNanoApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceLoadNanoApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(contextHubHandle)
@@ -389,12 +424,22 @@ func (p *ContextHubServiceProxy) UnloadNanoApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceUnloadNanoApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceUnloadNanoApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceUnloadNanoApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(nanoAppHandle)
@@ -450,12 +495,22 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceGetNanoAppInstanceInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(nanoAppHandle)
@@ -517,12 +572,22 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceFindNanoAppOnHub, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(contextHubHandle)
@@ -602,12 +667,22 @@ func (p *ContextHubServiceProxy) SendMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceSendMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceSendMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceSendMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(contextHubHandle)
@@ -677,6 +752,11 @@ func (p *ContextHubServiceProxy) CreateClient(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IContextHubClientCallback;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreateClient, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -771,6 +851,11 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceCreatePendingIntentClient, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -862,12 +947,22 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceGetContextHubs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 	} else {
@@ -940,6 +1035,11 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IContextHubTransactionCallback;", "Landroid/hardware/location/NanoAppBinary;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceLoadNanoAppOnHub, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceLoadNanoAppOnHub, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1028,6 +1128,11 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceUnloadNanoAppFromHub, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceUnloadNanoAppFromHub, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1108,6 +1213,11 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IContextHubTransactionCallback;", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceEnableNanoApp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceEnableNanoApp, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1190,6 +1300,11 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceDisableNanoApp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceDisableNanoApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1270,6 +1385,11 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceQueryNanoApps, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceQueryNanoApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1345,12 +1465,22 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceGetPreloadedNanoAppIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1425,12 +1555,22 @@ func (p *ContextHubServiceProxy) SetTestMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceSetTestMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContextHubService+"."+MethodIContextHubServiceSetTestMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubService+"."+MethodIContextHubServiceSetTestMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	if _paramMap == nil {
 		_data.WriteBool(enable)

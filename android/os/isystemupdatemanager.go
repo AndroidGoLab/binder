@@ -55,6 +55,11 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerRetrieveSystemUpdateInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,12 +135,22 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemUpdateManager+"."+MethodISystemUpdateManagerUpdateSystemUpdateInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISystemUpdateManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

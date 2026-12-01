@@ -63,6 +63,11 @@ func (p *DreamOverlayClientProxy) StartDream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientStartDream, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientStartDream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,12 +154,22 @@ func (p *DreamOverlayClientProxy) WakeUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientWakeUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientWakeUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientWakeUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayClient)
 	if _paramMap == nil {
 	} else {
@@ -201,12 +216,22 @@ func (p *DreamOverlayClientProxy) EndDream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientEndDream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientEndDream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamOverlayClient+"."+MethodIDreamOverlayClientEndDream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayClient)
 	if _paramMap == nil {
 	} else {

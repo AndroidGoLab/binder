@@ -64,12 +64,22 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -125,12 +135,22 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	if _paramMap == nil {
 	} else {
@@ -188,12 +208,22 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	if _paramMap == nil {
 		_data.WriteInt32(bufferCount)
@@ -244,6 +274,11 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArrayStream;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -316,12 +351,22 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	if _paramMap == nil {
 	} else {

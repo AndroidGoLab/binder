@@ -59,6 +59,11 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowId+"."+MethodIWindowIdRegisterFocusObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowId+"."+MethodIWindowIdRegisterFocusObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -132,6 +137,11 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowId+"."+MethodIWindowIdUnregisterFocusObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowId+"."+MethodIWindowIdUnregisterFocusObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -203,12 +213,22 @@ func (p *WindowIdProxy) IsFocused(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowId+"."+MethodIWindowIdIsFocused, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowId+"."+MethodIWindowIdIsFocused, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowId+"."+MethodIWindowIdIsFocused, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWindowId)
 	if _paramMap == nil {
 	} else {

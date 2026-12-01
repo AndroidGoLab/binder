@@ -77,6 +77,11 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,6 +138,11 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/ondeviceintelligence/IFeatureCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -191,6 +201,11 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -245,6 +260,11 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/app/ondeviceintelligence/IFeatureDetailsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -309,12 +329,22 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
 	if _paramMap == nil {
 		_data.WriteString16(fileName)
@@ -364,6 +394,11 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -431,6 +466,11 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/ICancellationSignal;", "Landroid/app/ondeviceintelligence/IDownloadCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -501,6 +541,11 @@ func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/ondeviceintelligence/IRemoteProcessingService;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

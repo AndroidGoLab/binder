@@ -107,12 +107,22 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -156,12 +166,22 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -208,12 +228,22 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -260,12 +290,22 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -309,12 +349,22 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -357,12 +407,22 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -403,12 +463,22 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -455,12 +525,22 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -504,12 +584,22 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -552,12 +642,22 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -598,12 +698,22 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -650,12 +760,22 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -699,12 +819,22 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -747,12 +877,22 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -793,12 +933,22 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -845,12 +995,22 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -893,12 +1053,22 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
@@ -938,12 +1108,22 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)

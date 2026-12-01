@@ -56,6 +56,11 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,6 +145,11 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ExternalVibration;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStop, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExternalVibratorService+"."+MethodIExternalVibratorServiceOnExternalVibrationStop, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

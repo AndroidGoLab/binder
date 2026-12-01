@@ -122,12 +122,22 @@ func (p *WifiNanIfaceProxy) GetName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 	} else {
@@ -182,12 +192,22 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceConfigRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceConfigRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceConfigRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -257,12 +277,22 @@ func (p *WifiNanIfaceProxy) CreateDataInterfaceRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceCreateDataInterfaceRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceCreateDataInterfaceRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceCreateDataInterfaceRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -317,12 +347,22 @@ func (p *WifiNanIfaceProxy) DeleteDataInterfaceRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDeleteDataInterfaceRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDeleteDataInterfaceRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDeleteDataInterfaceRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -376,12 +416,22 @@ func (p *WifiNanIfaceProxy) DisableRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDisableRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDisableRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceDisableRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -434,12 +484,22 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceEnableRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceEnableRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceEnableRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -508,12 +568,22 @@ func (p *WifiNanIfaceProxy) GetCapabilitiesRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetCapabilitiesRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetCapabilitiesRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceGetCapabilitiesRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -565,12 +635,22 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateDataPathRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateDataPathRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateDataPathRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -630,6 +710,11 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/IWifiNanIfaceEventCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRegisterEventCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRegisterEventCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -704,12 +789,22 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToDataPathIndicationRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToDataPathIndicationRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToDataPathIndicationRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -770,12 +865,22 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartPublishRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartPublishRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartPublishRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -836,12 +941,22 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartSubscribeRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartSubscribeRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStartSubscribeRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -902,12 +1017,22 @@ func (p *WifiNanIfaceProxy) StopPublishRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopPublishRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopPublishRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopPublishRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -962,12 +1087,22 @@ func (p *WifiNanIfaceProxy) StopSubscribeRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopSubscribeRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopSubscribeRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceStopSubscribeRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1022,12 +1157,22 @@ func (p *WifiNanIfaceProxy) TerminateDataPathRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminateDataPathRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminateDataPathRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminateDataPathRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1082,12 +1227,22 @@ func (p *WifiNanIfaceProxy) SuspendRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceSuspendRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceSuspendRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceSuspendRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1142,12 +1297,22 @@ func (p *WifiNanIfaceProxy) ResumeRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceResumeRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceResumeRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceResumeRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1202,12 +1367,22 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTransmitFollowupRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTransmitFollowupRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTransmitFollowupRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1268,12 +1443,22 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiatePairingRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiatePairingRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiatePairingRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1334,12 +1519,22 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToPairingIndicationRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToPairingIndicationRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToPairingIndicationRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1400,12 +1595,22 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateBootstrappingRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateBootstrappingRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceInitiateBootstrappingRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1466,12 +1671,22 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))
@@ -1532,12 +1747,22 @@ func (p *WifiNanIfaceProxy) TerminatePairingRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminatePairingRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminatePairingRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiNanIface+"."+MethodIWifiNanIfaceTerminatePairingRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(cmdId))

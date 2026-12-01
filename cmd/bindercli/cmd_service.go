@@ -181,18 +181,13 @@ func newServiceTransactCmd() *cobra.Command {
 					return fmt.Errorf("resolving method name %q: %w", codeArg, descErr)
 				}
 
-				table, tableErr := getActiveTable(conn)
-				if tableErr != nil {
-					return fmt.Errorf("resolving method name %q: %w", codeArg, tableErr)
-				}
-
 				methodName := kebabToMethod(codeArg, descriptor)
 
-				resolved, ok := resolveMethodToCode(table, descriptor, methodName)
-				if !ok {
-					return fmt.Errorf("method %q not found on interface %s", codeArg, descriptor)
+				metadata, err := svc.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(methodName))
+				if err != nil {
+					return fmt.Errorf("resolving method %q on interface %s: %w", methodName, descriptor, err)
 				}
-				txCode = resolved
+				txCode = metadata.Code
 			}
 
 			reply, err := svc.Transact(ctx, txCode, 0, data)
@@ -395,11 +390,6 @@ camelCase or kebab-case) and resolved to a transaction code.`,
 				return err
 			}
 
-			table, err := getActiveTable(conn)
-			if err != nil {
-				return err
-			}
-
 			mode, err := cmd.Root().PersistentFlags().GetString("format")
 			if err != nil {
 				return fmt.Errorf("reading --format flag: %w", err)
@@ -409,6 +399,10 @@ camelCase or kebab-case) and resolved to a transaction code.`,
 
 			// Try parsing as numeric transaction code first.
 			if code, parseErr := strconv.ParseUint(query, 0, 32); parseErr == nil {
+				table, err := getActiveTable(ctx, conn)
+				if err != nil {
+					return err
+				}
 				methodName, ok := resolveCodeToMethod(table, descriptor, binder.TransactionCode(code))
 				if !ok {
 					return fmt.Errorf("no method found for code %#x on %s", code, descriptor)
@@ -424,10 +418,15 @@ camelCase or kebab-case) and resolved to a transaction code.`,
 			// Treat as method name -- support kebab-case via registry lookup.
 			methodName := kebabToMethod(query, descriptor)
 
-			code, ok := resolveMethodToCode(table, descriptor, methodName)
+			transport, ok := conn.Transport.(binder.MethodResolver)
 			if !ok {
-				return fmt.Errorf("method %q not found on %s", query, descriptor)
+				return fmt.Errorf("transport has no named method resolver")
 			}
+			metadata, err := transport.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(methodName))
+			if err != nil {
+				return fmt.Errorf("resolving method %q on interface %s: %w", methodName, descriptor, err)
+			}
+			code := metadata.Code
 
 			f.Result(map[string]any{
 				"descriptor": descriptor,

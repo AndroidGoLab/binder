@@ -135,12 +135,22 @@ func (p *BackupTransportProxy) Name(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -186,6 +196,11 @@ func (p *BackupTransportProxy) ConfigurationIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportConfigurationIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportConfigurationIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -242,12 +257,22 @@ func (p *BackupTransportProxy) CurrentDestinationString(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCurrentDestinationString, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCurrentDestinationString, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportCurrentDestinationString, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -293,6 +318,11 @@ func (p *BackupTransportProxy) DataManagementIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -350,6 +380,11 @@ func (p *BackupTransportProxy) DataManagementIntentLabel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntentLabel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportDataManagementIntentLabel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -405,12 +440,22 @@ func (p *BackupTransportProxy) TransportDirName(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportTransportDirName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportTransportDirName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportTransportDirName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -456,12 +501,22 @@ func (p *BackupTransportProxy) RequestBackupTime(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportRequestBackupTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportRequestBackupTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportRequestBackupTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -507,6 +562,11 @@ func (p *BackupTransportProxy) InitializeDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/backup/ITransportStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportInitializeDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportInitializeDevice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -564,6 +624,11 @@ func (p *BackupTransportProxy) PerformBackup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/PackageInfo;", "Landroid/os/ParcelFileDescriptor;", "I", "Lcom/android/internal/backup/ITransportStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportPerformBackup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportPerformBackup, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -635,6 +700,11 @@ func (p *BackupTransportProxy) ClearBackupData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportClearBackupData, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportClearBackupData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -698,6 +768,11 @@ func (p *BackupTransportProxy) FinishBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportFinishBackup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportFinishBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -751,12 +826,22 @@ func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetAvailableRestoreSets, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetAvailableRestoreSets, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetAvailableRestoreSets, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -802,12 +887,22 @@ func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetCurrentRestoreSet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetCurrentRestoreSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetCurrentRestoreSet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -855,6 +950,11 @@ func (p *BackupTransportProxy) StartRestore(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "[Landroid/content/pm/PackageInfo;", "Lcom/android/internal/backup/ITransportStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportStartRestore, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportStartRestore, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -935,12 +1035,22 @@ func (p *BackupTransportProxy) NextRestorePackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportNextRestorePackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportNextRestorePackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportNextRestorePackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -987,6 +1097,11 @@ func (p *BackupTransportProxy) GetRestoreData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Lcom/android/internal/backup/ITransportStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetRestoreData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetRestoreData, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1045,6 +1160,11 @@ func (p *BackupTransportProxy) FinishRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportFinishRestore, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportFinishRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1098,12 +1218,22 @@ func (p *BackupTransportProxy) RequestFullBackupTime(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportRequestFullBackupTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportRequestFullBackupTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportRequestFullBackupTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1152,6 +1282,11 @@ func (p *BackupTransportProxy) PerformFullBackup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/PackageInfo;", "Landroid/os/ParcelFileDescriptor;", "I", "Lcom/android/internal/backup/ITransportStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportPerformFullBackup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportPerformFullBackup, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1223,6 +1358,11 @@ func (p *BackupTransportProxy) CheckFullBackupSize(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCheckFullBackupSize, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCheckFullBackupSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1281,6 +1421,11 @@ func (p *BackupTransportProxy) SendBackupData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportSendBackupData, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportSendBackupData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1338,6 +1483,11 @@ func (p *BackupTransportProxy) CancelFullBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCancelFullBackup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportCancelFullBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1393,12 +1543,22 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportIsAppEligibleForBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportIsAppEligibleForBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportIsAppEligibleForBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1458,12 +1618,22 @@ func (p *BackupTransportProxy) GetBackupQuota(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupQuota, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupQuota, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupQuota, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1516,6 +1686,11 @@ func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Lcom/android/internal/backup/ITransportStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetNextFullRestoreDataChunk, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetNextFullRestoreDataChunk, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1574,6 +1749,11 @@ func (p *BackupTransportProxy) AbortFullRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportAbortFullRestore, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportAbortFullRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1627,12 +1807,22 @@ func (p *BackupTransportProxy) GetTransportFlags(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetTransportFlags, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetTransportFlags, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupTransport+"."+MethodIBackupTransportGetTransportFlags, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupTransport)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1678,6 +1868,11 @@ func (p *BackupTransportProxy) GetBackupManagerMonitor(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupManagerMonitor, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupTransport+"."+MethodIBackupTransportGetBackupManagerMonitor, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

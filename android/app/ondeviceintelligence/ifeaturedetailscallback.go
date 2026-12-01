@@ -56,12 +56,22 @@ func (p *FeatureDetailsCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFeatureDetailsCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -120,12 +130,22 @@ func (p *FeatureDetailsCallbackProxy) OnFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFeatureDetailsCallback+"."+MethodIFeatureDetailsCallbackOnFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFeatureDetailsCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)

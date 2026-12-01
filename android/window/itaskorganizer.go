@@ -79,6 +79,11 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerAddStartingWindow, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerAddStartingWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,12 +139,22 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerRemoveStartingWindow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerRemoveStartingWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerRemoveStartingWindow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -185,12 +200,22 @@ func (p *TaskOrganizerProxy) CopySplashScreenView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerCopySplashScreenView, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerCopySplashScreenView, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerCopySplashScreenView, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -230,12 +255,22 @@ func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnAppSplashScreenViewRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnAppSplashScreenViewRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnAppSplashScreenViewRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -276,12 +311,22 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskAppeared, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskAppeared, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskAppeared, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -336,12 +381,22 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskVanished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskVanished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskVanished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -387,12 +442,22 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnTaskInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -438,12 +503,22 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnBackPressedOnTaskRoot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnBackPressedOnTaskRoot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnBackPressedOnTaskRoot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -489,12 +564,22 @@ func (p *TaskOrganizerProxy) OnImeDrawnOnTask(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnImeDrawnOnTask, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnImeDrawnOnTask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizer+"."+MethodITaskOrganizerOnImeDrawnOnTask, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)

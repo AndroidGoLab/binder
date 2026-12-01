@@ -52,12 +52,22 @@ func (p *BackAnimationFinishedCallbackProxy) OnAnimationFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackAnimationFinishedCallback+"."+MethodIBackAnimationFinishedCallbackOnAnimationFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackAnimationFinishedCallback+"."+MethodIBackAnimationFinishedCallbackOnAnimationFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimationFinishedCallback+"."+MethodIBackAnimationFinishedCallbackOnAnimationFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackAnimationFinishedCallback)
 	if _paramMap == nil {
 		_data.WriteBool(triggerBack)

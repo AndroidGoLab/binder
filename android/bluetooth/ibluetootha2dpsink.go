@@ -79,6 +79,11 @@ func (p *BluetoothA2dpSinkProxy) Connect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,6 +174,11 @@ func (p *BluetoothA2dpSinkProxy) Disconnect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkDisconnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -257,6 +267,11 @@ func (p *BluetoothA2dpSinkProxy) GetConnectedDevices(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetConnectedDevices, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetConnectedDevices, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -356,6 +371,11 @@ func (p *BluetoothA2dpSinkProxy) GetDevicesMatchingConnectionStates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetDevicesMatchingConnectionStates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetDevicesMatchingConnectionStates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -473,6 +493,11 @@ func (p *BluetoothA2dpSinkProxy) GetConnectionState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetConnectionState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -562,6 +587,11 @@ func (p *BluetoothA2dpSinkProxy) GetAudioConfig(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetAudioConfig, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetAudioConfig, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -659,6 +689,11 @@ func (p *BluetoothA2dpSinkProxy) SetConnectionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkSetConnectionPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkSetConnectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -752,6 +787,11 @@ func (p *BluetoothA2dpSinkProxy) GetConnectionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetConnectionPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkGetConnectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -841,6 +881,11 @@ func (p *BluetoothA2dpSinkProxy) IsA2dpPlaying(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkIsA2dpPlaying, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dpSink+"."+MethodIBluetoothA2dpSinkIsA2dpPlaying, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

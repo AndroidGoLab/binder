@@ -68,6 +68,11 @@ func (p *DataLoaderProxy) Create(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderCreate, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderCreate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,12 +147,22 @@ func (p *DataLoaderProxy) Start(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -187,12 +202,22 @@ func (p *DataLoaderProxy) Stop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -232,12 +257,22 @@ func (p *DataLoaderProxy) Destroy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -279,12 +314,22 @@ func (p *DataLoaderProxy) PrepareImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(id)

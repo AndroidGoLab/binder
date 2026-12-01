@@ -78,6 +78,11 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnConnected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -136,12 +141,22 @@ func (p *ContentCaptureServiceProxy) OnDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	if _paramMap == nil {
 	} else {
@@ -182,6 +197,11 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/contentcapture/ContentCaptureContext;", "I", "I", "Lcom/android/internal/os/IResultReceiver;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionStarted, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionStarted, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -254,12 +274,22 @@ func (p *ContentCaptureServiceProxy) OnSessionFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnSessionFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -300,6 +330,11 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/service/contentcapture/SnapshotData;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivitySnapshot, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivitySnapshot, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -359,12 +394,22 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataRemovalRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataRemovalRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataRemovalRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -411,6 +456,11 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/contentcapture/DataShareRequest;", "Landroid/service/contentcapture/IDataShareCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataShared, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnDataShared, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -474,12 +524,22 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivityEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivityEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentCaptureService+"."+MethodIContentCaptureServiceOnActivityEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

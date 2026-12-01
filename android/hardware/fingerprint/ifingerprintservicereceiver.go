@@ -83,12 +83,22 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -138,12 +148,22 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(acquiredInfo)
@@ -187,6 +207,13 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -194,6 +221,9 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -246,6 +276,13 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -253,6 +290,9 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -297,12 +337,22 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 	} else {
@@ -340,12 +390,22 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)
@@ -389,12 +449,22 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -444,6 +514,13 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -451,6 +528,9 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -496,12 +576,22 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -541,12 +631,22 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -585,12 +685,22 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsOverlayShown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 	if _paramMap == nil {
 	} else {

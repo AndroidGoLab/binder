@@ -89,6 +89,11 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionEnableWindowMagnification, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionEnableWindowMagnification, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -161,12 +166,22 @@ func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetScaleForWindowMagnification, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetScaleForWindowMagnification, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetScaleForWindowMagnification, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -210,6 +225,11 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/accessibility/IRemoteMagnificationAnimationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionDisableWindowMagnification, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionDisableWindowMagnification, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -269,12 +289,22 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifier, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifier, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifier, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -323,6 +353,11 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "F", "F", "Landroid/view/accessibility/IRemoteMagnificationAnimationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifierToPosition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionMoveWindowMagnifierToPosition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -387,12 +422,22 @@ func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionShowMagnificationButton, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionShowMagnificationButton, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionShowMagnificationButton, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -435,12 +480,22 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationButton, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationButton, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationButton, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -480,12 +535,22 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -525,6 +590,11 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/accessibility/IMagnificationConnectionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetConnectionCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionSetConnectionCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -580,6 +650,13 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnUserMagnificationScaleChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnUserMagnificationScaleChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -587,6 +664,9 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnUserMagnificationScaleChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -633,12 +713,22 @@ func (p *MagnificationConnectionProxy) OnFullscreenMagnificationActivationChange
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnection+"."+MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)

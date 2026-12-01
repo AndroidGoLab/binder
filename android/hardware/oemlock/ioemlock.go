@@ -63,12 +63,22 @@ func (p *OemLockProxy) GetName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockGetName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockGetName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockGetName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	if _paramMap == nil {
 	} else {
@@ -120,12 +130,22 @@ func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	if _paramMap == nil {
 	} else {
@@ -177,12 +197,22 @@ func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	if _paramMap == nil {
 	} else {
@@ -236,12 +266,22 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	if _paramMap == nil {
 		_data.WriteBool(allowed)
@@ -309,12 +349,22 @@ func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOemLock)
 	if _paramMap == nil {
 		_data.WriteBool(allowed)

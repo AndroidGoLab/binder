@@ -60,12 +60,22 @@ func (p *AutofillWindowPresenterProxy) Show(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterShow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterShow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterShow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAutofillWindowPresenter)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -126,12 +136,22 @@ func (p *AutofillWindowPresenterProxy) Hide(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterHide, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterHide, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAutofillWindowPresenter+"."+MethodIAutofillWindowPresenterHide, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAutofillWindowPresenter)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

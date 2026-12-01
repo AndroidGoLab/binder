@@ -93,6 +93,11 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -159,6 +164,11 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -212,6 +222,11 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -267,6 +282,11 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -326,6 +346,11 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -383,6 +408,11 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -443,6 +473,11 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -508,6 +543,11 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -565,6 +605,11 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -619,6 +664,11 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -678,6 +728,11 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -735,6 +790,11 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -794,6 +854,11 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "F"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

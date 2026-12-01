@@ -68,12 +68,22 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	if _paramMap == nil {
 	} else {
@@ -121,12 +131,22 @@ func (p *GatekeeperProxy) DeleteUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -180,12 +200,22 @@ func (p *GatekeeperProxy) Enroll(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -282,12 +312,22 @@ func (p *GatekeeperProxy) Verify(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)

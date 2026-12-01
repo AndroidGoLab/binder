@@ -55,12 +55,22 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITetheredInterfaceCallback)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -99,12 +109,22 @@ func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITetheredInterfaceCallback+"."+MethodITetheredInterfaceCallbackOnUnavailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITetheredInterfaceCallback)
 	if _paramMap == nil {
 	} else {

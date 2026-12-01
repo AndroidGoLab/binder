@@ -60,6 +60,11 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -119,12 +124,22 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSessionCallback)
 	if _paramMap == nil {
 	} else {
@@ -161,12 +176,22 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSessionCallback)
 	if _paramMap == nil {
 		_data.WriteString16(errorInfo)

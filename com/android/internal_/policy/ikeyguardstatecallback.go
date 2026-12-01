@@ -61,6 +61,13 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -68,6 +75,9 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
 	if _paramMap == nil {
 		_data.WriteBool(showing)
@@ -121,12 +131,22 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
 	if _paramMap == nil {
 		_data.WriteBool(simSecure)
@@ -177,12 +197,22 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
 	if _paramMap == nil {
 		_data.WriteBool(inputRestricted)
@@ -233,12 +263,22 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
 	if _paramMap == nil {
 		_data.WriteBool(trusted)

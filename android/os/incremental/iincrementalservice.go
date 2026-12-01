@@ -147,12 +147,22 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -210,12 +220,22 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -285,12 +305,22 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -357,6 +387,11 @@ func (p *IncrementalServiceProxy) StartLoading(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/pm/DataLoaderParamsParcel;", "Landroid/content/pm/IDataLoaderStatusListener;", "Landroid/os/incremental/StorageHealthCheckParams;", "Landroid/os/incremental/IStorageHealthListener;", "[Landroid/os/incremental/PerUidReadTimeouts;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -486,12 +521,22 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -545,12 +590,22 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -616,12 +671,22 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -681,12 +746,22 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -746,12 +821,22 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -814,12 +899,22 @@ func (p *IncrementalServiceProxy) MakeFile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -897,12 +992,22 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -973,12 +1078,22 @@ func (p *IncrementalServiceProxy) MakeLink(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(sourceStorageId)
@@ -1044,12 +1159,22 @@ func (p *IncrementalServiceProxy) Unlink(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1109,12 +1234,22 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1173,12 +1308,22 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1234,12 +1379,22 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1296,12 +1451,22 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1361,12 +1526,22 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1425,12 +1600,22 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1481,12 +1666,22 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1541,12 +1736,22 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1614,12 +1819,22 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1676,6 +1891,11 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/incremental/IStorageLoadingProgressListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1757,12 +1977,22 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)
@@ -1818,12 +2048,22 @@ func (p *IncrementalServiceProxy) GetMetrics(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	if _paramMap == nil {
 		_data.WriteInt32(storageId)

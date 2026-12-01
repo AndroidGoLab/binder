@@ -74,12 +74,22 @@ func (p *AdapterProxy) OffToBleOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	if _paramMap == nil {
 		_data.WriteBool(quietMode)
@@ -121,12 +131,22 @@ func (p *AdapterProxy) OnToBleOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	if _paramMap == nil {
 	} else {
@@ -162,12 +182,22 @@ func (p *AdapterProxy) BleOnToOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	if _paramMap == nil {
 	} else {
@@ -203,12 +233,22 @@ func (p *AdapterProxy) BleOnToOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	if _paramMap == nil {
 	} else {
@@ -245,6 +285,11 @@ func (p *AdapterProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -300,6 +345,11 @@ func (p *AdapterProxy) UnregisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -352,12 +402,22 @@ func (p *AdapterProxy) UnregAllGattClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	if _paramMap == nil {
 	} else {
@@ -393,12 +453,22 @@ func (p *AdapterProxy) KillBluetoothProcess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 	if _paramMap == nil {
 	} else {

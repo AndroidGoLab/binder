@@ -59,6 +59,11 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralResolveInfoList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralResolveInfoList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,6 +139,11 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IRemoteCallback;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralIntentFilterList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEphemeralResolver+"."+MethodIEphemeralResolverGetEphemeralIntentFilterList, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -126,6 +126,13 @@ func (p *VpnManagerProxy) PrepareVpn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -133,6 +140,9 @@ func (p *VpnManagerProxy) PrepareVpn(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(oldPackage)
@@ -195,6 +205,13 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -202,6 +219,9 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -258,6 +278,11 @@ func (p *VpnManagerProxy) EstablishVpn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/net/VpnConfig;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -339,12 +364,22 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -404,12 +439,22 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -468,12 +513,22 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		if networks == nil {
@@ -550,12 +605,22 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -620,12 +685,22 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -676,12 +751,22 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -737,12 +822,22 @@ func (p *VpnManagerProxy) StopVpnProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -793,12 +888,22 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -860,6 +965,13 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -867,6 +979,9 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -942,6 +1057,13 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -949,6 +1071,9 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1020,6 +1145,13 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1027,6 +1159,9 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1087,6 +1222,13 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1094,6 +1236,9 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1171,6 +1316,13 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1178,6 +1330,9 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1232,6 +1387,13 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1239,6 +1401,9 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1293,6 +1458,13 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1300,6 +1472,9 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1367,12 +1542,22 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 	} else {
@@ -1424,12 +1609,22 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 	} else {
@@ -1482,12 +1677,22 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1543,6 +1748,11 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1622,12 +1832,22 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 	} else {
@@ -1679,6 +1899,11 @@ func (p *VpnManagerProxy) GetVpnConfig(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1758,12 +1983,22 @@ func (p *VpnManagerProxy) FactoryReset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	if _paramMap == nil {
 	} else {

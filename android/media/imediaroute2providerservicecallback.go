@@ -64,12 +64,22 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyProviderUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -116,12 +126,22 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(requestId)
@@ -170,12 +190,22 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderServiceCallback)
 	if _paramMap == nil {
 		if sessionInfo == nil {
@@ -235,12 +265,22 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionReleased(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -287,12 +327,22 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyRequestFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRoute2ProviderServiceCallback+"."+MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(requestId)

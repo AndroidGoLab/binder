@@ -62,12 +62,22 @@ func (p *BurstProxy) ExecuteSynchronously(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBurst)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -156,12 +166,22 @@ func (p *BurstProxy) ReleaseMemoryResource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBurst)
 	if _paramMap == nil {
 		_data.WriteInt64(memoryIdentifierToken)
@@ -215,12 +235,22 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBurst)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

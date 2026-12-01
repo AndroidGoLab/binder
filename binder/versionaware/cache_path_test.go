@@ -1,12 +1,9 @@
 package versionaware
 
 import (
-	"context"
-	"os"
 	"path/filepath"
 	"testing"
 
-	"github.com/AndroidGoLab/binder/binder"
 	"github.com/stretchr/testify/require"
 )
 
@@ -19,23 +16,25 @@ func TestDefaultCachePathHonoursTMPDIR(t *testing.T) {
 	require.Equal(t, filepath.Join(dir, ".binder_cache", "codes.gob"), Options{}.config().CachePath)
 }
 
-// TestUnwritableCacheFallsBackToMemory: a location that cannot be written
-// reports false, and a Transport stops using it after the first attempt, so
-// the one debug log is never repeated.
-func TestUnwritableCacheFallsBackToMemory(t *testing.T) {
-	parent := t.TempDir()
-	blocker := filepath.Join(parent, "file")
-	require.NoError(t, os.WriteFile(blocker, nil, 0o644))
-	unwritable := filepath.Join(blocker, ".binder_cache", "codes.gob")
-	table := VersionTable{"android.os.IServiceManager": {"checkService": binder.TransactionCode(2)}}
-
-	require.False(t, saveCachedTable(context.Background(), unwritable, "fp", table, nil))
-	writable := filepath.Join(parent, "ok", "codes.gob")
-	require.True(t, saveCachedTable(context.Background(), writable, "fp", table, nil))
-
-	tr := &Transport{cachePath: unwritable, table: table, ScannedJARs: map[string]bool{}}
-	tr.saveCache(context.Background())
-	require.Empty(t, tr.cachePath, "transport keeps retrying an unwritable cache")
-	tr.saveCache(context.Background()) // no path: no second attempt or log
-	require.NotNil(t, tr.table)
+// TestMethodCacheRoundTrip verifies current snapshots retain parameter presence.
+func TestMethodCacheRoundTrip(t *testing.T) {
+	t.Parallel()
+	path := filepath.Join(t.TempDir(), "codes.gob")
+	want := map[string]sourceInterface{"test.IService": {
+		Path:       "framework.jar",
+		Codes:      map[string]uint32{"empty": 42, "unknown": 43},
+		Signatures: map[string][]string{"empty": {}},
+	}}
+	require.NoError(t, writeMethodCache(path, "current epoch", want))
+	require.Nil(t, readMethodCache(t.Context(), path, "replaced epoch"))
+	tr := &Transport{sourceMethods: readMethodCache(t.Context(), path, "current epoch")}
+	empty, err := tr.ResolveMethod(t.Context(), "test.IService", "empty")
+	require.NoError(t, err)
+	require.EqualValues(t, 42, empty.Code)
+	require.NotNil(t, empty.Signature)
+	require.Empty(t, empty.Signature)
+	unknown, err := tr.ResolveMethod(t.Context(), "test.IService", "unknown")
+	require.NoError(t, err)
+	require.EqualValues(t, 43, unknown.Code)
+	require.Nil(t, unknown.Signature)
 }

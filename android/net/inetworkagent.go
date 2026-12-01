@@ -104,6 +104,11 @@ func (p *NetworkAgentProxy) OnRegistered(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnRegistered, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnRegistered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,12 +161,22 @@ func (p *NetworkAgentProxy) OnDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 	} else {
@@ -197,12 +212,22 @@ func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnBandwidthUpdateRequested, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnBandwidthUpdateRequested, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnBandwidthUpdateRequested, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 	} else {
@@ -240,12 +265,22 @@ func (p *NetworkAgentProxy) OnValidationStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnValidationStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnValidationStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnValidationStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(validationStatus)
@@ -288,12 +323,22 @@ func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnSaveAcceptUnvalidated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnSaveAcceptUnvalidated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnSaveAcceptUnvalidated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteBool(acceptUnvalidated)
@@ -338,12 +383,22 @@ func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartNattSocketKeepalive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartNattSocketKeepalive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartNattSocketKeepalive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -394,12 +449,22 @@ func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartTcpSocketKeepalive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartTcpSocketKeepalive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStartTcpSocketKeepalive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -445,12 +510,22 @@ func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnStopSocketKeepalive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnStopSocketKeepalive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnStopSocketKeepalive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -490,12 +565,22 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnSignalStrengthThresholdsUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnSignalStrengthThresholdsUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnSignalStrengthThresholdsUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		if thresholds == nil {
@@ -548,12 +633,22 @@ func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnPreventAutomaticReconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnPreventAutomaticReconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnPreventAutomaticReconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 	} else {
@@ -594,12 +689,22 @@ func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddNattKeepalivePacketFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddNattKeepalivePacketFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddNattKeepalivePacketFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -646,12 +751,22 @@ func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddTcpKeepalivePacketFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddTcpKeepalivePacketFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnAddTcpKeepalivePacketFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -694,12 +809,22 @@ func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnRemoveKeepalivePacketFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnRemoveKeepalivePacketFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnRemoveKeepalivePacketFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(slot)
@@ -743,12 +868,22 @@ func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosFilterCallbackRegistered, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosFilterCallbackRegistered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosFilterCallbackRegistered, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(qosCallbackId)
@@ -791,12 +926,22 @@ func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosCallbackUnregistered, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosCallbackUnregistered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnQosCallbackUnregistered, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(qosCallbackId)
@@ -835,12 +980,22 @@ func (p *NetworkAgentProxy) OnNetworkCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 	} else {
@@ -876,12 +1031,22 @@ func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkDestroyed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkDestroyed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnNetworkDestroyed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 	} else {
@@ -919,12 +1084,22 @@ func (p *NetworkAgentProxy) OnDscpPolicyStatusUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnDscpPolicyStatusUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkAgent+"."+MethodINetworkAgentOnDscpPolicyStatusUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkAgent+"."+MethodINetworkAgentOnDscpPolicyStatusUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(policyId)

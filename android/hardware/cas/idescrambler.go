@@ -66,12 +66,22 @@ func (p *DescramblerProxy) Descramble(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerDescramble, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerDescramble, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerDescramble, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(scramblingControl))
@@ -169,12 +179,22 @@ func (p *DescramblerProxy) Release(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRelease, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRelease, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerRelease, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	if _paramMap == nil {
 	} else {
@@ -222,12 +242,22 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	if _paramMap == nil {
 		_data.WriteString16(mime)
@@ -283,12 +313,22 @@ func (p *DescramblerProxy) SetMediaCasSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 	if _paramMap == nil {
 		if sessionId == nil {

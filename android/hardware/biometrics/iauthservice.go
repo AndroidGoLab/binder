@@ -105,6 +105,11 @@ func (p *AuthServiceProxy) CreateTestSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCreateTestSession, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -191,6 +196,13 @@ func (p *AuthServiceProxy) GetSensorProperties(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -198,6 +210,9 @@ func (p *AuthServiceProxy) GetSensorProperties(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetSensorProperties, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -270,12 +285,22 @@ func (p *AuthServiceProxy) GetUiPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetUiPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetUiPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetUiPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 	} else {
@@ -331,6 +356,11 @@ func (p *AuthServiceProxy) Authenticate(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J", "I", "Landroid/hardware/biometrics/IBiometricServiceReceiver;", "Ljava/lang/String;", "Landroid/hardware/biometrics/PromptInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceAuthenticate, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceAuthenticate, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -437,6 +467,11 @@ func (p *AuthServiceProxy) CancelAuthentication(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCancelAuthentication, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCancelAuthentication, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -516,6 +551,13 @@ func (p *AuthServiceProxy) CanAuthenticate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCanAuthenticate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceCanAuthenticate, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -523,6 +565,9 @@ func (p *AuthServiceProxy) CanAuthenticate(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceCanAuthenticate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -584,6 +629,13 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetLastAuthenticationTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetLastAuthenticationTime, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -591,6 +643,9 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetLastAuthenticationTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -648,6 +703,13 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceHasEnrolledBiometrics, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceHasEnrolledBiometrics, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -655,6 +717,9 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceHasEnrolledBiometrics, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -713,6 +778,11 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/IBiometricEnabledOnKeyguardCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceRegisterEnabledOnKeyguardCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceRegisterEnabledOnKeyguardCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -787,6 +857,11 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceRegisterAuthenticationStateListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceRegisterAuthenticationStateListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -859,6 +934,11 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/AuthenticationStateListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceUnregisterAuthenticationStateListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceUnregisterAuthenticationStateListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -933,6 +1013,11 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/hardware/biometrics/IInvalidationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceInvalidateAuthenticatorIds, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceInvalidateAuthenticatorIds, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1012,6 +1097,13 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1019,6 +1111,9 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceGetAuthenticatorIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1089,6 +1184,11 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "I", "[B"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceResetLockoutTimeBound, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceResetLockoutTimeBound, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1175,6 +1275,13 @@ func (p *AuthServiceProxy) ResetLockout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceResetLockout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceResetLockout, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1182,6 +1289,9 @@ func (p *AuthServiceProxy) ResetLockout(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthService+"."+MethodIAuthServiceResetLockout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1235,6 +1345,11 @@ func (p *AuthServiceProxy) GetButtonLabel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetButtonLabel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetButtonLabel, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1317,6 +1432,11 @@ func (p *AuthServiceProxy) GetPromptMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetPromptMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetPromptMessage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1397,6 +1517,11 @@ func (p *AuthServiceProxy) GetSettingName(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSettingName, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthService+"."+MethodIAuthServiceGetSettingName, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

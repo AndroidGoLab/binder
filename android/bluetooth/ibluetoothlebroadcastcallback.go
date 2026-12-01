@@ -77,12 +77,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -125,12 +135,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -171,12 +191,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -219,12 +249,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -265,12 +305,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -314,12 +364,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -363,12 +423,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -412,12 +482,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -461,12 +541,22 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(broadcastId)

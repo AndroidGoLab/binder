@@ -67,12 +67,22 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
@@ -122,12 +132,22 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
@@ -175,12 +195,22 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	if _paramMap == nil {
 	} else {
@@ -218,12 +248,22 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
@@ -266,12 +306,22 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)

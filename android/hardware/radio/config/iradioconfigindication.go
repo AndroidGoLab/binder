@@ -57,12 +57,22 @@ func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationSimSlotsStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationSimSlotsStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationSimSlotsStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioConfigIndication)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -121,12 +131,22 @@ func (p *RadioConfigIndicationProxy) OnSimultaneousCallingSupportChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioConfigIndication+"."+MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioConfigIndication)
 	if _paramMap == nil {
 		{

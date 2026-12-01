@@ -83,6 +83,11 @@ func (p *RingtonePlayerProxy) Play(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,6 +170,11 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "Landroid/media/AudioAttributes;", "F", "Z", "Landroid/media/VolumeShaper$Configuration;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -261,6 +271,11 @@ func (p *RingtonePlayerProxy) Stop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -314,6 +329,11 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -396,6 +416,11 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -462,6 +487,11 @@ func (p *RingtonePlayerProxy) PlayAsync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Landroid/os/UserHandle;", "Z", "Landroid/media/AudioAttributes;", "F"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -541,12 +571,22 @@ func (p *RingtonePlayerProxy) StopAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 	if _paramMap == nil {
 	} else {
@@ -583,6 +623,11 @@ func (p *RingtonePlayerProxy) GetTitle(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -663,6 +708,11 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

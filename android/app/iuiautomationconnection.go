@@ -115,6 +115,11 @@ func (p *UiAutomationConnectionProxy) Connect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,12 +194,22 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 	} else {
@@ -244,12 +259,22 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -317,12 +342,22 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -379,12 +414,22 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteBool(waitForAnimations)
@@ -435,12 +480,22 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(rotation)
@@ -497,12 +552,22 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -574,12 +639,22 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -650,12 +725,22 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(windowId)
@@ -711,12 +796,22 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(windowId)
@@ -776,12 +871,22 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 	} else {
@@ -828,12 +933,22 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 	} else {
@@ -893,12 +1008,22 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteString16(command)
@@ -956,6 +1081,13 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -963,6 +1095,9 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1020,6 +1155,13 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1027,6 +1169,9 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1084,12 +1229,22 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1156,12 +1311,22 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 	} else {
@@ -1208,12 +1373,22 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 	} else {
@@ -1253,12 +1428,22 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 		_data.WriteString16(command)
@@ -1317,12 +1502,22 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	if _paramMap == nil {
 	} else {

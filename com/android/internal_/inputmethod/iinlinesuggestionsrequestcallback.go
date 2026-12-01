@@ -74,12 +74,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 	} else {
@@ -117,6 +127,11 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/inputmethod/InlineSuggestionsRequest;", "Lcom/android/internal/inputmethod/IInlineSuggestionsResponseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -180,12 +195,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -231,12 +256,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 		_data.WriteBool(requestResult)
@@ -275,12 +310,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 	} else {
@@ -316,12 +361,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 	} else {
@@ -357,12 +412,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 	} else {
@@ -398,12 +463,22 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvali
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionsRequestCallback+"."+MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 	if _paramMap == nil {
 	} else {

@@ -281,6 +281,11 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLock, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,6 +396,11 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockWithUid, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockWithUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -487,6 +497,11 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLock, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -563,6 +578,11 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUids, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUids, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -654,12 +674,22 @@ func (p *PowerManagerProxy) SetPowerBoost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerBoost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerBoost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerBoost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(boost)
@@ -703,12 +733,22 @@ func (p *PowerManagerProxy) SetPowerMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -752,12 +792,22 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerModeChecked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerModeChecked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerModeChecked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -818,6 +868,11 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/WorkSource;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockWorkSource, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockWorkSource, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -905,6 +960,11 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -984,12 +1044,22 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsWakeLockLevelSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsWakeLockLevelSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsWakeLockLevelSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(level)
@@ -1048,12 +1118,22 @@ func (p *PowerManagerProxy) UserActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUserActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUserActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerUserActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -1115,6 +1195,13 @@ func (p *PowerManagerProxy) WakeUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerWakeUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerWakeUp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1122,6 +1209,9 @@ func (p *PowerManagerProxy) WakeUp(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerWakeUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt64(time)
@@ -1183,12 +1273,22 @@ func (p *PowerManagerProxy) GoToSleep(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleep, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleep, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleep, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt64(time)
@@ -1248,12 +1348,22 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleepWithDisplayId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleepWithDisplayId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGoToSleepWithDisplayId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -1313,12 +1423,22 @@ func (p *PowerManagerProxy) Nap(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerNap, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerNap, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerNap, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt64(time)
@@ -1369,12 +1489,22 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetBrightnessConstraint, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetBrightnessConstraint, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetBrightnessConstraint, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(constraint)
@@ -1429,12 +1559,22 @@ func (p *PowerManagerProxy) IsInteractive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsInteractive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsInteractive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsInteractive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -1487,12 +1627,22 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsDisplayInteractive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsDisplayInteractive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsDisplayInteractive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -1547,12 +1697,22 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAreAutoPowerSaveModesEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAreAutoPowerSaveModesEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerAreAutoPowerSaveModesEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -1604,12 +1764,22 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsPowerSaveMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsPowerSaveMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsPowerSaveMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -1662,12 +1832,22 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceType)
@@ -1728,12 +1908,22 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerSaveModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerSaveModeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetPowerSaveModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(mode)
@@ -1788,12 +1978,22 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsBatterySaverSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsBatterySaverSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsBatterySaverSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -1845,12 +2045,22 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetFullPowerSavePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetFullPowerSavePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetFullPowerSavePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -1908,12 +2118,22 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetFullPowerSavePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetFullPowerSavePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetFullPowerSavePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1976,12 +2196,22 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetDynamicPowerSaveHint, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetDynamicPowerSaveHint, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetDynamicPowerSaveHint, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(powerSaveHint)
@@ -2040,12 +2270,22 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSavePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSavePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSavePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2107,12 +2347,22 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSaveEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSaveEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAdaptivePowerSaveEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -2167,12 +2417,22 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveModeTrigger, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveModeTrigger, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetPowerSaveModeTrigger, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2226,12 +2486,22 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetBatteryDischargePrediction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetBatteryDischargePrediction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetBatteryDischargePrediction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2290,12 +2560,22 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetBatteryDischargePrediction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetBatteryDischargePrediction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetBatteryDischargePrediction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2352,12 +2632,22 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsBatteryDischargePredictionPersonalized, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsBatteryDischargePredictionPersonalized, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsBatteryDischargePredictionPersonalized, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2409,12 +2699,22 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsDeviceIdleMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsDeviceIdleMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsDeviceIdleMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2466,12 +2766,22 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsLightDeviceIdleMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsLightDeviceIdleMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLightDeviceIdleMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2523,12 +2833,22 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbySupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbySupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbySupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2580,12 +2900,22 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsLowPowerStandbyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2638,12 +2968,22 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -2694,12 +3034,22 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(activeDuringMaintenance)
@@ -2750,12 +3100,22 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerForceLowPowerStandbyActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerForceLowPowerStandbyActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerForceLowPowerStandbyActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(active)
@@ -2806,12 +3166,22 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetLowPowerStandbyPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		if policy != nil {
@@ -2875,12 +3245,22 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetLowPowerStandbyPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetLowPowerStandbyPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLowPowerStandbyPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2937,12 +3317,22 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsExemptFromLowPowerStandby, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsExemptFromLowPowerStandby, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsExemptFromLowPowerStandby, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -2995,12 +3385,22 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsReasonAllowedInLowPowerStandby, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsReasonAllowedInLowPowerStandby, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsReasonAllowedInLowPowerStandby, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)
@@ -3056,12 +3456,22 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteString16(feature)
@@ -3118,6 +3528,11 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireLowPowerStandbyPorts, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireLowPowerStandbyPorts, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3215,6 +3630,11 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReleaseLowPowerStandbyPorts, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReleaseLowPowerStandbyPorts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3286,12 +3706,22 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetActiveLowPowerStandbyPorts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetActiveLowPowerStandbyPorts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetActiveLowPowerStandbyPorts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -3364,12 +3794,22 @@ func (p *PowerManagerProxy) Reboot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReboot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReboot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerReboot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(confirm)
@@ -3427,12 +3867,22 @@ func (p *PowerManagerProxy) RebootSafeMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerRebootSafeMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerRebootSafeMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerRebootSafeMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(confirm)
@@ -3488,12 +3938,22 @@ func (p *PowerManagerProxy) Shutdown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerShutdown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerShutdown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerShutdown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(confirm)
@@ -3550,12 +4010,22 @@ func (p *PowerManagerProxy) Crash(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerCrash, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerCrash, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerCrash, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteString16(message)
@@ -3605,12 +4075,22 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetLastShutdownReason, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetLastShutdownReason, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLastShutdownReason, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -3662,12 +4142,22 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetLastSleepReason, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerGetLastSleepReason, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerGetLastSleepReason, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -3720,12 +4210,22 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetStayOnSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetStayOnSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetStayOnSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt32(val)
@@ -3776,12 +4276,22 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerBoostScreenBrightness, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerBoostScreenBrightness, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerBoostScreenBrightness, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteInt64(time)
@@ -3837,6 +4347,11 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/WorkSource;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockAsync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerAcquireWakeLockAsync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3914,6 +4429,11 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLockAsync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerReleaseWakeLockAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3971,6 +4491,11 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUidsAsync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerUpdateWakeLockUidsAsync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4041,12 +4566,22 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsScreenBrightnessBoosted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsScreenBrightnessBoosted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsScreenBrightnessBoosted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -4100,12 +4635,22 @@ func (p *PowerManagerProxy) SetAttentionLight(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetAttentionLight, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetAttentionLight, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetAttentionLight, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -4159,12 +4704,22 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetDozeAfterScreenOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSetDozeAfterScreenOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSetDozeAfterScreenOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -4214,12 +4769,22 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplayAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplayAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplayAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -4273,12 +4838,22 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSuppressAmbientDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerSuppressAmbientDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerSuppressAmbientDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteString16(token)
@@ -4332,12 +4907,22 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteString16(token)
@@ -4392,12 +4977,22 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {
@@ -4450,6 +5045,13 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4457,6 +5059,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 		_data.WriteString16(token)
@@ -4514,12 +5119,22 @@ func (p *PowerManagerProxy) ForceSuspend(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerForceSuspend, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerManager+"."+MethodIPowerManagerForceSuspend, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerManager+"."+MethodIPowerManagerForceSuspend, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	if _paramMap == nil {
 	} else {

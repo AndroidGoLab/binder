@@ -71,12 +71,22 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	if _paramMap == nil {
 		if networks == nil {
@@ -127,12 +137,22 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -175,12 +195,22 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	if _paramMap == nil {
 		if networks == nil {
@@ -231,12 +261,22 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -279,12 +319,22 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -323,12 +373,22 @@ func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 	if _paramMap == nil {
 	} else {

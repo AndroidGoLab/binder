@@ -56,12 +56,22 @@ func (p *EArcCallbackProxy) OnStateChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnStateChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEArcCallback)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(status))
@@ -105,12 +115,22 @@ func (p *EArcCallbackProxy) OnCapabilitiesReported(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArcCallback+"."+MethodIEArcCallbackOnCapabilitiesReported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEArcCallback)
 	if _paramMap == nil {
 		if rawCapabilities == nil {

@@ -75,6 +75,11 @@ func (p *BubblesProxy) RegisterBubbleListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,6 +133,11 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/bubbles/IBubblesListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -183,12 +193,22 @@ func (p *BubblesProxy) ShowBubble(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesShowBubble, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesShowBubble, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowBubble, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -237,12 +257,22 @@ func (p *BubblesProxy) RemoveBubble(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -281,12 +311,22 @@ func (p *BubblesProxy) RemoveAllBubbles(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	if _paramMap == nil {
 	} else {
@@ -322,12 +362,22 @@ func (p *BubblesProxy) CollapseBubbles(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	if _paramMap == nil {
 	} else {
@@ -365,12 +415,22 @@ func (p *BubblesProxy) OnBubbleDrag(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -414,12 +474,22 @@ func (p *BubblesProxy) ShowUserEducation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 	if _paramMap == nil {
 		_data.WriteInt32(positionX)

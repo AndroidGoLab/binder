@@ -54,12 +54,22 @@ func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackApplyCameraCompatTreatment, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICompatCameraControlCallback)
 	if _paramMap == nil {
 	} else {
@@ -95,12 +105,22 @@ func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompatCameraControlCallback+"."+MethodICompatCameraControlCallbackRevertCameraCompatTreatment, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICompatCameraControlCallback)
 	if _paramMap == nil {
 	} else {

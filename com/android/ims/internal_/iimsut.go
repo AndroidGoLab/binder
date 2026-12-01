@@ -109,12 +109,22 @@ func (p *ImsUtProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 	} else {
@@ -162,12 +172,22 @@ func (p *ImsUtProxy) QueryCallBarring(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarring, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarring, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCallBarring, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(cbType)
@@ -224,12 +244,22 @@ func (p *ImsUtProxy) QueryCallForward(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallForward, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallForward, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCallForward, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(condition)
@@ -287,12 +317,22 @@ func (p *ImsUtProxy) QueryCallWaiting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallWaiting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallWaiting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCallWaiting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 	} else {
@@ -344,12 +384,22 @@ func (p *ImsUtProxy) QueryCLIR(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIR, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIR, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCLIR, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 	} else {
@@ -401,12 +451,22 @@ func (p *ImsUtProxy) QueryCLIP(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIP, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIP, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCLIP, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 	} else {
@@ -458,12 +518,22 @@ func (p *ImsUtProxy) QueryCOLR(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLR, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLR, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCOLR, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 	} else {
@@ -515,12 +585,22 @@ func (p *ImsUtProxy) QueryCOLP(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLP, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLP, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCOLP, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 	} else {
@@ -573,6 +653,11 @@ func (p *ImsUtProxy) Transact(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtTransact, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtTransact, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -655,12 +740,22 @@ func (p *ImsUtProxy) UpdateCallBarring(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarring, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarring, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarring, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(cbType)
@@ -740,12 +835,22 @@ func (p *ImsUtProxy) UpdateCallForward(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallForward, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallForward, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCallForward, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(action)
@@ -814,12 +919,22 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallWaiting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallWaiting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCallWaiting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -878,12 +993,22 @@ func (p *ImsUtProxy) UpdateCLIR(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIR, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIR, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCLIR, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(clirMode)
@@ -939,12 +1064,22 @@ func (p *ImsUtProxy) UpdateCLIP(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIP, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIP, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCLIP, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -1000,12 +1135,22 @@ func (p *ImsUtProxy) UpdateCOLR(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLR, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLR, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCOLR, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(presentation)
@@ -1061,12 +1206,22 @@ func (p *ImsUtProxy) UpdateCOLP(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLP, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLP, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCOLP, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -1122,6 +1277,11 @@ func (p *ImsUtProxy) SetListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUtListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtSetListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtSetListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1196,12 +1356,22 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarringForServiceClass, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarringForServiceClass, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtQueryCallBarringForServiceClass, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(cbType)
@@ -1263,12 +1433,22 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringForServiceClass, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringForServiceClass, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringForServiceClass, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(cbType)
@@ -1351,12 +1531,22 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringWithPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringWithPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringWithPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	if _paramMap == nil {
 		_data.WriteInt32(cbType)

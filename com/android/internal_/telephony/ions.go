@@ -65,6 +65,13 @@ func (p *OnsProxy) SetEnable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsSetEnable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsSetEnable, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -72,6 +79,9 @@ func (p *OnsProxy) SetEnable(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetEnable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOns)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -129,6 +139,13 @@ func (p *OnsProxy) IsEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsIsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsIsEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -136,6 +153,9 @@ func (p *OnsProxy) IsEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsIsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOns)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -193,6 +213,11 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Lcom/android/internal/telephony/ISetOpportunisticDataCallback;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -275,6 +300,13 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -282,6 +314,9 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOns)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -341,6 +376,11 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Lcom/android/internal/telephony/IUpdateAvailableNetworksCallback;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

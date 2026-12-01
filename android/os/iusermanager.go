@@ -357,6 +357,13 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -364,6 +371,9 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -418,6 +428,13 @@ func (p *UserManagerProxy) GetProfileParentId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -425,6 +442,9 @@ func (p *UserManagerProxy) GetProfileParentId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -482,12 +502,22 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -554,12 +584,22 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -623,6 +663,13 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -630,6 +677,9 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -717,12 +767,22 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -786,12 +846,22 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -859,6 +929,13 @@ func (p *UserManagerProxy) SetUserEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -866,6 +943,9 @@ func (p *UserManagerProxy) SetUserEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -915,6 +995,13 @@ func (p *UserManagerProxy) SetUserAdmin(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -922,6 +1009,9 @@ func (p *UserManagerProxy) SetUserAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -971,6 +1061,13 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -978,6 +1075,9 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1027,6 +1127,13 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1034,6 +1141,9 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1083,6 +1193,13 @@ func (p *UserManagerProxy) RemoveUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1090,6 +1207,9 @@ func (p *UserManagerProxy) RemoveUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1144,6 +1264,13 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1151,6 +1278,9 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1206,6 +1336,13 @@ func (p *UserManagerProxy) SetUserName(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1213,6 +1350,9 @@ func (p *UserManagerProxy) SetUserName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1266,6 +1406,13 @@ func (p *UserManagerProxy) SetUserIcon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1273,6 +1420,9 @@ func (p *UserManagerProxy) SetUserIcon(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1331,6 +1481,13 @@ func (p *UserManagerProxy) GetUserIcon(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1338,6 +1495,9 @@ func (p *UserManagerProxy) GetUserIcon(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1392,12 +1552,22 @@ func (p *UserManagerProxy) GetPrimaryUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -1454,12 +1624,22 @@ func (p *UserManagerProxy) GetMainUserId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -1511,12 +1691,22 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -1568,12 +1758,22 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -1628,12 +1828,22 @@ func (p *UserManagerProxy) GetUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteBool(excludePartial)
@@ -1713,6 +1923,13 @@ func (p *UserManagerProxy) GetProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1720,6 +1937,9 @@ func (p *UserManagerProxy) GetProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1796,6 +2016,13 @@ func (p *UserManagerProxy) GetProfileIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1803,6 +2030,9 @@ func (p *UserManagerProxy) GetProfileIds(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1874,12 +2104,22 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -1935,12 +2175,22 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -1996,12 +2246,22 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -2057,6 +2317,13 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2064,6 +2331,9 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -2123,6 +2393,13 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2130,6 +2407,9 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userType)
@@ -2191,6 +2471,13 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2198,6 +2485,9 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2255,6 +2545,13 @@ func (p *UserManagerProxy) GetProfileParent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2262,6 +2559,9 @@ func (p *UserManagerProxy) GetProfileParent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2322,6 +2622,13 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2329,6 +2636,9 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2386,12 +2696,22 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -2444,6 +2764,13 @@ func (p *UserManagerProxy) IsUserOfType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2451,6 +2778,9 @@ func (p *UserManagerProxy) IsUserOfType(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2508,6 +2838,13 @@ func (p *UserManagerProxy) GetUserInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2515,6 +2852,9 @@ func (p *UserManagerProxy) GetUserInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2574,6 +2914,13 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2581,6 +2928,9 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2640,6 +2990,13 @@ func (p *UserManagerProxy) GetUserAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2647,6 +3004,9 @@ func (p *UserManagerProxy) GetUserAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2702,6 +3062,13 @@ func (p *UserManagerProxy) SetUserAccount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2709,6 +3076,9 @@ func (p *UserManagerProxy) SetUserAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2761,6 +3131,13 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2768,6 +3145,9 @@ func (p *UserManagerProxy) GetUserCreationTime(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2822,6 +3202,13 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2829,6 +3216,9 @@ func (p *UserManagerProxy) GetUserSwitchability(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2885,12 +3275,22 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteBool(showEvenIfNotActionable)
@@ -2948,6 +3348,13 @@ func (p *UserManagerProxy) IsRestricted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2955,6 +3362,9 @@ func (p *UserManagerProxy) IsRestricted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3009,6 +3419,13 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3016,6 +3433,9 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3070,6 +3490,13 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3077,6 +3504,9 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3132,12 +3562,22 @@ func (p *UserManagerProxy) GetUserHandle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(userSerialNumber)
@@ -3193,6 +3633,13 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3200,6 +3647,9 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
@@ -3258,6 +3708,13 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3265,6 +3722,9 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
@@ -3340,6 +3800,11 @@ func (p *UserManagerProxy) GetUserRestrictions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3420,6 +3885,13 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3427,6 +3899,9 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
@@ -3485,6 +3960,13 @@ func (p *UserManagerProxy) HasUserRestriction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3492,6 +3974,9 @@ func (p *UserManagerProxy) HasUserRestriction(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
@@ -3550,12 +4035,22 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
@@ -3612,6 +4107,13 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3619,6 +4121,9 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(setting)
@@ -3683,6 +4188,11 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IUserRestrictionsListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3757,6 +4267,13 @@ func (p *UserManagerProxy) SetUserRestriction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3764,6 +4281,9 @@ func (p *UserManagerProxy) SetUserRestriction(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -3821,6 +4341,11 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3904,6 +4429,11 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3982,6 +4512,11 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4066,6 +4601,11 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4139,6 +4679,11 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4215,6 +4760,13 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4222,6 +4774,9 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4279,6 +4834,13 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4286,6 +4848,9 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4340,12 +4905,22 @@ func (p *UserManagerProxy) GetGuestUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -4415,6 +4990,13 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4422,6 +5004,9 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4483,12 +5068,22 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(userName)
@@ -4582,6 +5177,13 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4589,6 +5191,9 @@ func (p *UserManagerProxy) SetSeedAccountData(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4656,6 +5261,13 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4663,6 +5275,9 @@ func (p *UserManagerProxy) GetSeedAccountName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4717,6 +5332,13 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4724,6 +5346,9 @@ func (p *UserManagerProxy) GetSeedAccountType(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4778,6 +5403,13 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4785,6 +5417,9 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4844,6 +5479,13 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4851,6 +5493,9 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -4902,12 +5547,22 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(accountName)
@@ -4967,12 +5622,22 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(accountName)
@@ -5030,6 +5695,13 @@ func (p *UserManagerProxy) GetProfileType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5037,6 +5709,9 @@ func (p *UserManagerProxy) GetProfileType(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5091,6 +5766,13 @@ func (p *UserManagerProxy) IsDemoUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5098,6 +5780,9 @@ func (p *UserManagerProxy) IsDemoUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5152,6 +5837,13 @@ func (p *UserManagerProxy) IsAdminUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5159,6 +5851,9 @@ func (p *UserManagerProxy) IsAdminUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5213,6 +5908,13 @@ func (p *UserManagerProxy) IsPreCreated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5220,6 +5922,9 @@ func (p *UserManagerProxy) IsPreCreated(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5278,6 +5983,13 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5285,6 +5997,9 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -5370,6 +6085,13 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5377,6 +6099,9 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5431,6 +6156,13 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5438,6 +6170,9 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5492,6 +6227,13 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5499,6 +6241,9 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5553,6 +6298,13 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5560,6 +6312,9 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5614,6 +6369,13 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5621,6 +6383,9 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5675,6 +6440,13 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5682,6 +6454,9 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5736,6 +6511,13 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5743,6 +6525,9 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5797,6 +6582,13 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5804,6 +6596,9 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5858,6 +6653,13 @@ func (p *UserManagerProxy) HasBadge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBadge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBadge, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5865,6 +6667,9 @@ func (p *UserManagerProxy) HasBadge(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasBadge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5919,6 +6724,13 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5926,6 +6738,9 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -5980,6 +6795,13 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5987,6 +6809,9 @@ func (p *UserManagerProxy) IsUserUnlocked(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6041,6 +6866,13 @@ func (p *UserManagerProxy) IsUserRunning(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6048,6 +6880,9 @@ func (p *UserManagerProxy) IsUserRunning(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6102,6 +6937,13 @@ func (p *UserManagerProxy) IsUserForeground(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6109,6 +6951,9 @@ func (p *UserManagerProxy) IsUserForeground(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6163,6 +7008,13 @@ func (p *UserManagerProxy) IsUserVisible(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6170,6 +7022,9 @@ func (p *UserManagerProxy) IsUserVisible(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6224,12 +7079,22 @@ func (p *UserManagerProxy) GetVisibleUsers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6294,12 +7159,22 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6351,12 +7226,22 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6408,6 +7293,13 @@ func (p *UserManagerProxy) IsUserNameSet(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6415,6 +7307,9 @@ func (p *UserManagerProxy) IsUserNameSet(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6469,6 +7364,13 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6476,6 +7378,9 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6533,6 +7438,11 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I", "Landroid/content/IntentSender;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -6625,12 +7535,22 @@ func (p *UserManagerProxy) GetUserName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6682,12 +7602,22 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6739,12 +7669,22 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6797,6 +7737,13 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6804,6 +7751,9 @@ func (p *UserManagerProxy) SetUserEphemeral(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6861,6 +7811,13 @@ func (p *UserManagerProxy) SetBootUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6868,6 +7825,9 @@ func (p *UserManagerProxy) SetBootUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -6917,12 +7877,22 @@ func (p *UserManagerProxy) GetBootUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 	} else {
@@ -6975,6 +7945,13 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6982,6 +7959,9 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

@@ -59,6 +59,11 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,6 +126,11 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

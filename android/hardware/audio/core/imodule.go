@@ -180,12 +180,22 @@ func (p *ModuleProxy) SetModuleDebug(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetModuleDebug, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetModuleDebug, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetModuleDebug, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -241,6 +251,11 @@ func (p *ModuleProxy) GetTelephony(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetTelephony, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -315,6 +330,11 @@ func (p *ModuleProxy) GetBluetooth(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetooth, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -387,6 +407,11 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothA2dp, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -461,6 +486,11 @@ func (p *ModuleProxy) GetBluetoothLe(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetBluetoothLe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -534,12 +564,22 @@ func (p *ModuleProxy) ConnectExternalDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleConnectExternalDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleConnectExternalDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -606,12 +646,22 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleDisconnectExternalDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleDisconnectExternalDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleDisconnectExternalDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -661,12 +711,22 @@ func (p *ModuleProxy) GetAudioPatches(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPatches, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPatches, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -737,12 +797,22 @@ func (p *ModuleProxy) GetAudioPort(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPort, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPort, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -802,12 +872,22 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPortConfigs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -877,12 +957,22 @@ func (p *ModuleProxy) GetAudioPorts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioPorts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioPorts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -952,12 +1042,22 @@ func (p *ModuleProxy) GetAudioRoutes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioRoutes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -1028,12 +1128,22 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAudioRoutesForAudioPort, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -1107,6 +1217,11 @@ func (p *ModuleProxy) OpenInputStream(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/IModule$OpenInputStreamArguments;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenInputStream, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1193,6 +1308,11 @@ func (p *ModuleProxy) OpenOutputStream(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleOpenOutputStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1276,12 +1396,22 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetSupportedPlaybackRateFactors, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -1339,12 +1469,22 @@ func (p *ModuleProxy) SetAudioPatch(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetAudioPatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1411,12 +1551,22 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	if _err != nil {
 		return _result, _outSuggested, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outSuggested, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetAudioPortConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1509,12 +1659,22 @@ func (p *ModuleProxy) ResetAudioPatch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleResetAudioPatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleResetAudioPatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleResetAudioPatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(patchId)
@@ -1565,12 +1725,22 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleResetAudioPortConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleResetAudioPortConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleResetAudioPortConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(portConfigId)
@@ -1620,12 +1790,22 @@ func (p *ModuleProxy) GetMasterMute(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMasterMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMasterMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMasterMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -1678,12 +1858,22 @@ func (p *ModuleProxy) SetMasterMute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetMasterMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetMasterMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMasterMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteBool(mute)
@@ -1733,12 +1923,22 @@ func (p *ModuleProxy) GetMasterVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMasterVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMasterVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMasterVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -1791,12 +1991,22 @@ func (p *ModuleProxy) SetMasterVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetMasterVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetMasterVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMasterVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteFloat32(volume)
@@ -1846,12 +2056,22 @@ func (p *ModuleProxy) GetMicMute(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMicMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -1904,12 +2124,22 @@ func (p *ModuleProxy) SetMicMute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetMicMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetMicMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetMicMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteBool(mute)
@@ -1959,12 +2189,22 @@ func (p *ModuleProxy) GetMicrophones(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMicrophones, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMicrophones, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -2035,12 +2275,22 @@ func (p *ModuleProxy) UpdateAudioMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleUpdateAudioMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleUpdateAudioMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateAudioMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
@@ -2091,12 +2341,22 @@ func (p *ModuleProxy) UpdateScreenRotation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleUpdateScreenRotation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleUpdateScreenRotation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateScreenRotation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(rotation))
@@ -2147,12 +2407,22 @@ func (p *ModuleProxy) UpdateScreenState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleUpdateScreenState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleUpdateScreenState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleUpdateScreenState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteBool(isTurnedOn)
@@ -2202,6 +2472,11 @@ func (p *ModuleProxy) GetSoundDose(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetSoundDose, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2275,12 +2550,22 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGenerateHwAvSyncId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGenerateHwAvSyncId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGenerateHwAvSyncId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -2333,12 +2618,22 @@ func (p *ModuleProxy) GetVendorParameters(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetVendorParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetVendorParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		{
@@ -2423,12 +2718,22 @@ func (p *ModuleProxy) SetVendorParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetVendorParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSetVendorParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSetVendorParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		{
@@ -2499,6 +2804,11 @@ func (p *ModuleProxy) AddDeviceEffect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/audio/effect/IEffect;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleAddDeviceEffect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleAddDeviceEffect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2577,6 +2887,11 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleRemoveDeviceEffect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleRemoveDeviceEffect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2652,12 +2967,22 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetMmapPolicyInfos, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(mmapPolicyType))
@@ -2730,12 +3055,22 @@ func (p *ModuleProxy) SupportsVariableLatency(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSupportsVariableLatency, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleSupportsVariableLatency, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleSupportsVariableLatency, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -2787,12 +3122,22 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAAudioMixerBurstCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAAudioMixerBurstCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAAudioMixerBurstCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -2844,12 +3189,22 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAAudioHardwareBurstMinUsec, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModuleGetAAudioHardwareBurstMinUsec, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModuleGetAAudioHardwareBurstMinUsec, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 	} else {
@@ -2902,12 +3257,22 @@ func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModulePrepareToDisconnectExternalDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIModule+"."+MethodIModulePrepareToDisconnectExternalDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIModule+"."+MethodIModulePrepareToDisconnectExternalDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIModule)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)

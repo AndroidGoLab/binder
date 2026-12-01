@@ -109,12 +109,22 @@ func (p *SpatializerProxy) Release(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRelease, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRelease, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRelease, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -161,12 +171,22 @@ func (p *SpatializerProxy) GetSupportedLevels(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -233,12 +253,22 @@ func (p *SpatializerProxy) SetLevel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(level))
@@ -288,12 +318,22 @@ func (p *SpatializerProxy) GetLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -346,12 +386,22 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -403,12 +453,22 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -475,12 +535,22 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(mode))
@@ -530,12 +600,22 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -588,12 +668,22 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -641,12 +731,22 @@ func (p *SpatializerProxy) SetGlobalTransform(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		{
@@ -707,12 +807,22 @@ func (p *SpatializerProxy) SetHeadSensor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
@@ -763,12 +873,22 @@ func (p *SpatializerProxy) SetScreenSensor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
@@ -819,12 +939,22 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteFloat32(physicalToLogicalAngle)
@@ -875,12 +1005,22 @@ func (p *SpatializerProxy) SetHingeAngle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteFloat32(hingeAngle)
@@ -931,12 +1071,22 @@ func (p *SpatializerProxy) SetFoldState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetFoldState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetFoldState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetFoldState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteBool(folded)
@@ -986,12 +1136,22 @@ func (p *SpatializerProxy) GetSupportedModes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {
@@ -1058,6 +1218,11 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerHeadTrackingCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1132,12 +1297,22 @@ func (p *SpatializerProxy) SetParameter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerSetParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteInt32(key)
@@ -1201,12 +1376,22 @@ func (p *SpatializerProxy) GetParameter(
 	if _err != nil {
 		return _outValue, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outValue, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 		_data.WriteInt32(key)
@@ -1283,12 +1468,22 @@ func (p *SpatializerProxy) GetOutput(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetOutput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetOutput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerGetOutput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	if _paramMap == nil {
 	} else {

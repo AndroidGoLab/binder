@@ -62,6 +62,11 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -139,12 +144,22 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnDomainSelected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(domain)
@@ -186,12 +201,22 @@ func (p *WwanSelectorCallbackProxy) OnCancel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWwanSelectorCallback+"."+MethodIWwanSelectorCallbackOnCancel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 	if _paramMap == nil {
 	} else {

@@ -166,6 +166,11 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientAsUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -246,6 +251,11 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -319,6 +329,11 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouterClient;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientGroupId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterClientGroupId, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -395,6 +410,11 @@ func (p *MediaRouterServiceProxy) GetState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouterClient;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -479,6 +499,11 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceIsPlaybackActive, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceIsPlaybackActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -558,6 +583,11 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetBluetoothA2dpOn, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetBluetoothA2dpOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -635,6 +665,11 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouterClient;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -717,6 +752,11 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSelectedRoute, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSelectedRoute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -797,6 +837,11 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouterClient;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestSetVolume, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestSetVolume, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -879,6 +924,11 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestUpdateVolume, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestUpdateVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -956,6 +1006,11 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemRoutes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1044,12 +1099,22 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	if _paramMap == nil {
 	} else {
@@ -1108,6 +1173,11 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterRouter2, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterRouter2, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1185,6 +1255,11 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterRouter2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterRouter2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1258,6 +1333,11 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningStateWithRouter2, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningStateWithRouter2, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1335,6 +1415,11 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2;", "Landroid/media/RouteDiscoveryPreference;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1418,6 +1503,11 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2;", "Landroid/media/RouteListingPreference;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteListingPreference, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteListingPreference, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1511,6 +1601,11 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithRouter2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithRouter2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1602,6 +1697,11 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2;", "I", "J", "Landroid/media/RoutingSessionInfo;", "Landroid/media/MediaRoute2Info;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithRouter2, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithRouter2, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1731,6 +1831,11 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithRouter2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithRouter2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1817,6 +1922,11 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2;", "Ljava/lang/String;", "Landroid/media/MediaRoute2Info;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithRouter2, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithRouter2, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1905,6 +2015,11 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithRouter2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithRouter2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1992,6 +2107,11 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithRouter2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithRouter2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2072,6 +2192,11 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithRouter2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithRouter2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2147,6 +2272,11 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetRemoteSessions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2243,12 +2373,22 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceGetSystemSessionInfoForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -2310,6 +2450,11 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterManager, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterManager, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2389,6 +2534,11 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterProxyRouter, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRegisterProxyRouter, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2478,6 +2628,11 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterManager, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUnregisterManager, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2553,6 +2708,11 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;", "I", "Landroid/media/MediaRoute2Info;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithManager, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetRouteVolumeWithManager, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2643,6 +2803,11 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceUpdateScanningState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2723,6 +2888,11 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;", "I", "Landroid/media/RoutingSessionInfo;", "Landroid/media/MediaRoute2Info;", "Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithManager, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceRequestCreateSessionWithManager, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2841,6 +3011,11 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithManager, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSelectRouteWithManager, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2931,6 +3106,11 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;", "I", "Ljava/lang/String;", "Landroid/media/MediaRoute2Info;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithManager, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceDeselectRouteWithManager, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3024,6 +3204,11 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMediaRouter2Manager;", "I", "Ljava/lang/String;", "Landroid/media/MediaRoute2Info;", "Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithManager, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceTransferToRouteWithManager, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3128,6 +3313,11 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithManager, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceSetSessionVolumeWithManager, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3212,6 +3402,11 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithManager, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceReleaseSessionWithManager, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3290,12 +3485,22 @@ func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceShowMediaOutputSwitcher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceShowMediaOutputSwitcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterService+"."+MethodIMediaRouterServiceShowMediaOutputSwitcher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

@@ -70,12 +70,22 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
@@ -115,12 +125,22 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(modeId)
@@ -161,12 +181,22 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -218,12 +248,22 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -281,12 +321,22 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -330,12 +380,22 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -378,12 +438,22 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	if _paramMap == nil {
 		{

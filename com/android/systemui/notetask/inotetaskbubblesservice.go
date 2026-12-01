@@ -57,12 +57,22 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceAreBubblesAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceAreBubblesAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceAreBubblesAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINoteTaskBubblesService)
 	if _paramMap == nil {
 	} else {
@@ -117,6 +127,11 @@ func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Landroid/os/UserHandle;", "Landroid/graphics/drawable/Icon;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceShowOrHideAppBubble, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINoteTaskBubblesService+"."+MethodINoteTaskBubblesServiceShowOrHideAppBubble, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

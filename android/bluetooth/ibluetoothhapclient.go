@@ -125,6 +125,11 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectedDevices, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectedDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -223,6 +228,11 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetDevicesMatchingConnectionStates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetDevicesMatchingConnectionStates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -340,6 +350,11 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -430,6 +445,11 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetConnectionPolicy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetConnectionPolicy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -524,6 +544,11 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetConnectionPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -613,6 +638,11 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetHapGroup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetHapGroup, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -704,6 +734,11 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetIndex, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -793,6 +828,11 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetActivePresetInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -890,6 +930,11 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPreset, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPreset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -960,6 +1005,11 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPresetForGroup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSelectPresetForGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1022,6 +1072,11 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPreset, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPreset, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1089,6 +1144,11 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPresetForGroup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToNextPresetForGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1148,6 +1208,11 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPreset, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPreset, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1215,6 +1280,11 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPresetForGroup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSwitchToPreviousPresetForGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1275,6 +1345,11 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetPresetInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetPresetInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1373,6 +1448,11 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetAllPresetInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetAllPresetInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1482,6 +1562,11 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetFeatures, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientGetFeatures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1574,6 +1659,11 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetName, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1648,6 +1738,11 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetNameForGroup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientSetPresetNameForGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1713,6 +1808,11 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothHapClientCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1796,6 +1896,11 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothHapClientCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClient+"."+MethodIBluetoothHapClientUnregisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -104,12 +104,22 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 	} else {
@@ -167,12 +177,22 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if data == nil {
@@ -232,12 +252,22 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		{
@@ -334,12 +364,22 @@ func (p *KeyMintDeviceProxy) ImportKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		{
@@ -452,12 +492,22 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if wrappedKeyData == nil {
@@ -574,12 +624,22 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if keyBlobToUpgrade == nil {
@@ -662,12 +722,22 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if keyBlob == nil {
@@ -725,12 +795,22 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 	} else {
@@ -777,12 +857,22 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 	} else {
@@ -833,6 +923,11 @@ func (p *KeyMintDeviceProxy) Begin(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/HardwareAuthToken;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -960,12 +1055,22 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		_data.WriteBool(passwordOnly)
@@ -1032,12 +1137,22 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 	} else {
@@ -1085,12 +1200,22 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if storageKeyBlob == nil {
@@ -1156,12 +1281,22 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if keyBlob == nil {
@@ -1264,12 +1399,22 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 	} else {
@@ -1322,12 +1467,22 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if challenge == nil {
@@ -1391,12 +1546,22 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	if _paramMap == nil {
 		if rootOfTrust == nil {

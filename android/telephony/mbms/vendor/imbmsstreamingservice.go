@@ -71,6 +71,11 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,12 +157,22 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -232,6 +247,11 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/telephony/mbms/IStreamingServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -318,6 +338,11 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -400,12 +425,22 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -459,12 +494,22 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)

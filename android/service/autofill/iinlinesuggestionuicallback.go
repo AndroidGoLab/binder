@@ -68,12 +68,22 @@ func (p *InlineSuggestionUiCallbackProxy) OnClick(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnClick, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnClick, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnClick, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 	if _paramMap == nil {
 	} else {
@@ -109,12 +119,22 @@ func (p *InlineSuggestionUiCallbackProxy) OnLongClick(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnLongClick, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnLongClick, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnLongClick, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 	if _paramMap == nil {
 	} else {
@@ -154,6 +174,11 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/autofill/IInlineSuggestionUi;", "Landroid/view/SurfaceControlViewHost$SurfacePackage;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnContent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnContent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -222,12 +247,22 @@ func (p *InlineSuggestionUiCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 	if _paramMap == nil {
 	} else {
@@ -265,6 +300,11 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -322,6 +362,11 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IntentSender;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnStartIntentSender, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnStartIntentSender, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

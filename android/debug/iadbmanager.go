@@ -95,12 +95,22 @@ func (p *AdbManagerProxy) AllowDebugging(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 		_data.WriteBool(alwaysAllow)
@@ -153,12 +163,22 @@ func (p *AdbManagerProxy) DenyDebugging(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -205,12 +225,22 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -259,12 +289,22 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 		_data.WriteBool(alwaysAllow)
@@ -317,12 +357,22 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -369,12 +419,22 @@ func (p *AdbManagerProxy) GetPairedDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -445,12 +505,22 @@ func (p *AdbManagerProxy) UnpairDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 		_data.WriteString16(fingerprint)
@@ -500,12 +570,22 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -554,12 +634,22 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 		_data.WriteString16(serviceName)
@@ -612,12 +702,22 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -669,12 +769,22 @@ func (p *AdbManagerProxy) DisablePairing(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -721,12 +831,22 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -778,12 +898,22 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 	if _paramMap == nil {
 	} else {
@@ -836,6 +966,11 @@ func (p *AdbManagerProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/debug/IAdbCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -909,6 +1044,11 @@ func (p *AdbManagerProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/debug/IAdbCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

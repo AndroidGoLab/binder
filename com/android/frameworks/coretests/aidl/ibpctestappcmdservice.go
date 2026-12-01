@@ -70,12 +70,22 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 		_data.WriteInt32(count)
@@ -126,12 +136,22 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 		_data.WriteInt32(count)
@@ -182,12 +202,22 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 		_data.WriteInt32(count)
@@ -238,12 +268,22 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 		_data.WriteInt32(count)
@@ -293,12 +333,22 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 	} else {
@@ -345,12 +395,22 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 	} else {
@@ -402,12 +462,22 @@ func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 	if _paramMap == nil {
 	} else {

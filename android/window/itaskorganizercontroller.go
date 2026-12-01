@@ -82,6 +82,11 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,6 +170,11 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -240,6 +250,11 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -323,6 +338,11 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -403,6 +423,11 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -519,12 +544,22 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -616,6 +651,11 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -696,6 +736,11 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -774,6 +819,11 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -849,6 +899,11 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

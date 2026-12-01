@@ -69,12 +69,22 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	if _paramMap == nil {
 		_data.WriteBool(isTun)
@@ -162,12 +172,22 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -228,6 +248,11 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/LinkProperties;", "Z", "[I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -327,12 +352,22 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)

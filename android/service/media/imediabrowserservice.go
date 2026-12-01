@@ -74,6 +74,11 @@ func (p *MediaBrowserServiceProxy) Connect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,6 +145,11 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceDisconnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -194,6 +204,11 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/service/media/IMediaBrowserServiceCallbacks;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscriptionDeprecated, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscriptionDeprecated, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -253,6 +268,11 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -311,6 +331,11 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;", "Landroid/service/media/IMediaBrowserServiceCallbacks;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceGetMediaItem, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceGetMediaItem, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -380,6 +405,11 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IBinder;", "Landroid/os/Bundle;", "Landroid/service/media/IMediaBrowserServiceCallbacks;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceAddSubscription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -455,6 +485,11 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IBinder;", "Landroid/service/media/IMediaBrowserServiceCallbacks;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaBrowserService+"."+MethodIMediaBrowserServiceRemoveSubscription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -64,12 +64,22 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -131,12 +141,22 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	if _paramMap == nil {
 		_data.WriteBool(valid)
@@ -207,12 +227,22 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -301,6 +331,11 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -381,12 +416,22 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	if _paramMap == nil {
 		_data.WriteInt32(callerType)

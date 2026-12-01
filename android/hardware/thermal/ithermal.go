@@ -81,12 +81,22 @@ func (p *ThermalProxy) GetCoolingDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermal+"."+MethodIThermalGetCoolingDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIThermal)
 	if _paramMap == nil {
 	} else {
@@ -157,12 +167,22 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermal+"."+MethodIThermalGetCoolingDevicesWithType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIThermal)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -235,12 +255,22 @@ func (p *ThermalProxy) GetTemperatures(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatures, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermal+"."+MethodIThermalGetTemperatures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIThermal)
 	if _paramMap == nil {
 	} else {
@@ -311,12 +341,22 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermal+"."+MethodIThermalGetTemperaturesWithType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIThermal)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -389,12 +429,22 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIThermal)
 	if _paramMap == nil {
 	} else {
@@ -465,12 +515,22 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermal+"."+MethodIThermalGetTemperatureThresholdsWithType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIThermal)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -545,6 +605,11 @@ func (p *ThermalProxy) RegisterThermalChangedCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalRegisterThermalChangedCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalRegisterThermalChangedCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -618,6 +683,11 @@ func (p *ThermalProxy) RegisterThermalChangedCallbackWithType(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/thermal/IThermalChangedCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalRegisterThermalChangedCallbackWithType, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalRegisterThermalChangedCallbackWithType, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -695,6 +765,11 @@ func (p *ThermalProxy) UnregisterThermalChangedCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalUnregisterThermalChangedCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalUnregisterThermalChangedCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -768,6 +843,11 @@ func (p *ThermalProxy) RegisterCoolingDeviceChangedCallbackWithType(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/thermal/ICoolingDeviceChangedCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalRegisterCoolingDeviceChangedCallbackWithType, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalRegisterCoolingDeviceChangedCallbackWithType, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -844,6 +924,11 @@ func (p *ThermalProxy) UnregisterCoolingDeviceChangedCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/thermal/ICoolingDeviceChangedCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalUnregisterCoolingDeviceChangedCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIThermal+"."+MethodIThermalUnregisterCoolingDeviceChangedCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

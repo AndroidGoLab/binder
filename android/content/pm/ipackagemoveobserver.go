@@ -58,6 +58,11 @@ func (p *PackageMoveObserverProxy) OnCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnCreated, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,12 +123,22 @@ func (p *PackageMoveObserverProxy) OnStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageMoveObserver+"."+MethodIPackageMoveObserverOnStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageMoveObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(moveId)

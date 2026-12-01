@@ -94,6 +94,11 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -175,12 +180,22 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -254,12 +269,22 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -319,12 +344,22 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -383,12 +418,22 @@ func (p *MbmsDownloadServiceProxy) Download(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -451,6 +496,11 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadStatusListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -540,6 +590,11 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -627,6 +682,11 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadProgressListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -716,6 +776,11 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -802,12 +867,22 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
@@ -881,12 +956,22 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -949,6 +1034,11 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/FileInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1038,12 +1128,22 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1105,12 +1205,22 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)

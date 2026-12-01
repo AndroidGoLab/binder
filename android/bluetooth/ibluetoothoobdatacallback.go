@@ -56,12 +56,22 @@ func (p *BluetoothOobDataCallbackProxy) OnOobData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnOobData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnOobData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnOobData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothOobDataCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(transport)
@@ -110,12 +120,22 @@ func (p *BluetoothOobDataCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothOobDataCallback+"."+MethodIBluetoothOobDataCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothOobDataCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)

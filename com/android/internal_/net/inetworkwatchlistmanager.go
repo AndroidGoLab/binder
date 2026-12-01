@@ -63,12 +63,22 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 	if _paramMap == nil {
 	} else {
@@ -120,12 +130,22 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 	if _paramMap == nil {
 	} else {
@@ -177,12 +197,22 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 	if _paramMap == nil {
 	} else {
@@ -229,12 +259,22 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 	if _paramMap == nil {
 	} else {
@@ -281,12 +321,22 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 	if _paramMap == nil {
 	} else {

@@ -56,6 +56,11 @@ func (p *TransientNotificationProxy) Show(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITransientNotification+"."+MethodITransientNotificationShow, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITransientNotification+"."+MethodITransientNotificationShow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -108,12 +113,22 @@ func (p *TransientNotificationProxy) Hide(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITransientNotification+"."+MethodITransientNotificationHide, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITransientNotification+"."+MethodITransientNotificationHide, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotification+"."+MethodITransientNotificationHide, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITransientNotification)
 	if _paramMap == nil {
 	} else {

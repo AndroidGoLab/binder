@@ -57,12 +57,22 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnKeysAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootstrapAuthenticationCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(token)
@@ -109,12 +119,22 @@ func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBootstrapAuthenticationCallback+"."+MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBootstrapAuthenticationCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(token)

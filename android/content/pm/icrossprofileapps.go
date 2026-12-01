@@ -87,6 +87,11 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -201,6 +206,11 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -307,6 +317,13 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -314,6 +331,9 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -386,6 +406,13 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -393,6 +420,9 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -447,6 +477,13 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -454,6 +491,9 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -510,6 +550,13 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -517,6 +564,9 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -573,6 +623,13 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -580,6 +637,9 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -638,6 +698,13 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -645,6 +712,9 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -703,6 +773,13 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -710,6 +787,9 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -776,6 +856,13 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -783,6 +870,9 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

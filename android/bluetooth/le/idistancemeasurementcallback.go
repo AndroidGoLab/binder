@@ -62,12 +62,22 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -114,12 +124,22 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -169,12 +189,22 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -224,12 +254,22 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

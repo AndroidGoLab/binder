@@ -64,12 +64,22 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManagerNative)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -139,12 +149,22 @@ func (p *VirtualDeviceManagerNativeProxy) GetDevicePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDevicePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDevicePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceManagerNative+"."+MethodIVirtualDeviceManagerNativeGetDevicePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManagerNative)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)

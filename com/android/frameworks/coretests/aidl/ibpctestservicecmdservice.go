@@ -63,12 +63,22 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceForceGc, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	if _paramMap == nil {
 	} else {
@@ -116,12 +126,22 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceGetBinderProxyCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -178,12 +198,22 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	if _paramMap == nil {
 		_data.WriteInt32(high)
@@ -237,12 +267,22 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -293,6 +333,11 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/frameworks/coretests/aidl/IBpcCallbackObserver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBpcTestServiceCmdService+"."+MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

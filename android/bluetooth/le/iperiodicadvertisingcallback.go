@@ -70,12 +70,22 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncEstablished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncEstablished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncEstablished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeriodicAdvertisingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(syncHandle)
@@ -136,12 +146,22 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeriodicAdvertisingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -187,12 +207,22 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncLost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncLost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncLost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeriodicAdvertisingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(syncHandle)
@@ -233,12 +263,22 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncTransferred, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncTransferred, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnSyncTransferred, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeriodicAdvertisingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -288,12 +328,22 @@ func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeriodicAdvertisingCallback+"."+MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeriodicAdvertisingCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(syncHandle)

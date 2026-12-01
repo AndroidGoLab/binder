@@ -80,12 +80,22 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(packageFilePath)
@@ -142,6 +152,11 @@ func (p *RecoverySystemProxy) Uncrypt(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IRecoverySystemProgressListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -223,12 +238,22 @@ func (p *RecoverySystemProxy) SetupBcb(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(command)
@@ -283,12 +308,22 @@ func (p *RecoverySystemProxy) ClearBcb(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 	} else {
@@ -341,12 +376,22 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(command)
@@ -398,6 +443,11 @@ func (p *RecoverySystemProxy) RequestLskf(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/IntentSender;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -481,12 +531,22 @@ func (p *RecoverySystemProxy) ClearLskf(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -542,12 +602,22 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -604,12 +674,22 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -670,12 +750,22 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

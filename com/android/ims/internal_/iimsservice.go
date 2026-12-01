@@ -104,6 +104,11 @@ func (p *ImsServiceProxy) Open(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceOpen, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceOpen, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,12 +201,22 @@ func (p *ImsServiceProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceId)
@@ -254,12 +269,22 @@ func (p *ImsServiceProxy) IsConnected(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceIsConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceIsConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceIsConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceId)
@@ -321,12 +346,22 @@ func (p *ImsServiceProxy) IsOpened(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceIsOpened, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceIsOpened, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceIsOpened, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceId)
@@ -383,6 +418,11 @@ func (p *ImsServiceProxy) SetRegistrationListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/IImsRegistrationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceSetRegistrationListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceSetRegistrationListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -461,6 +501,11 @@ func (p *ImsServiceProxy) AddRegistrationListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Lcom/android/ims/internal/IImsRegistrationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceAddRegistrationListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceAddRegistrationListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -542,12 +587,22 @@ func (p *ImsServiceProxy) CreateCallProfile(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceCreateCallProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceId)
@@ -616,6 +671,11 @@ func (p *ImsServiceProxy) CreateCallSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/ImsCallProfile;", "Lcom/android/ims/internal/IImsCallSessionListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceCreateCallSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -711,6 +771,11 @@ func (p *ImsServiceProxy) GetPendingCallSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetPendingCallSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -791,6 +856,11 @@ func (p *ImsServiceProxy) GetUtInterface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetUtInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -868,6 +938,11 @@ func (p *ImsServiceProxy) GetConfigInterface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetConfigInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -944,12 +1019,22 @@ func (p *ImsServiceProxy) TurnOnIms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceTurnOnIms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceTurnOnIms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceTurnOnIms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(phoneId)
@@ -1000,12 +1085,22 @@ func (p *ImsServiceProxy) TurnOffIms(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceTurnOffIms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceTurnOffIms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceTurnOffIms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(phoneId)
@@ -1056,6 +1151,11 @@ func (p *ImsServiceProxy) GetEcbmInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetEcbmInterface, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1135,12 +1235,22 @@ func (p *ImsServiceProxy) SetUiTTYMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceSetUiTTYMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceSetUiTTYMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsService+"."+MethodIImsServiceSetUiTTYMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsService)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceId)
@@ -1203,6 +1313,11 @@ func (p *ImsServiceProxy) GetMultiEndpointInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsService+"."+MethodIImsServiceGetMultiEndpointInterface, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

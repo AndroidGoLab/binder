@@ -63,12 +63,22 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -122,12 +132,22 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioLocationChanged
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -181,12 +201,22 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioDescriptionChan
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -239,12 +269,22 @@ func (p *BluetoothVolumeControlCallbackProxy) OnDeviceVolumeChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControlCallback+"."+MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControlCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

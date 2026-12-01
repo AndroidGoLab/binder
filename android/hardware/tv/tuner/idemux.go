@@ -76,12 +76,22 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDemux)
 	if _paramMap == nil {
 		_data.WriteInt32(frontendId)
@@ -134,6 +144,11 @@ func (p *DemuxProxy) OpenFilter(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/hardware/tv/tuner/IFilterCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -227,6 +242,11 @@ func (p *DemuxProxy) OpenTimeFilter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -300,6 +320,11 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/IFilter;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -378,12 +403,22 @@ func (p *DemuxProxy) GetAvSyncTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDemux)
 	if _paramMap == nil {
 		_data.WriteInt32(avSyncHwId)
@@ -438,12 +473,22 @@ func (p *DemuxProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDemux)
 	if _paramMap == nil {
 	} else {
@@ -493,6 +538,11 @@ func (p *DemuxProxy) OpenDvr(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "I", "Landroid/hardware/tv/tuner/IDvrCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -580,12 +630,22 @@ func (p *DemuxProxy) ConnectCiCam(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxConnectCiCam, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxConnectCiCam, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxConnectCiCam, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDemux)
 	if _paramMap == nil {
 		_data.WriteInt32(ciCamId)
@@ -635,12 +695,22 @@ func (p *DemuxProxy) DisconnectCiCam(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDemux)
 	if _paramMap == nil {
 	} else {

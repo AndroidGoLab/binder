@@ -64,12 +64,22 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 	if _paramMap == nil {
 		_data.WriteString16(partialQuery)
@@ -109,12 +119,22 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -159,12 +179,22 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 	if _paramMap == nil {
 	} else {
@@ -200,12 +230,22 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 	if _paramMap == nil {
 	} else {
@@ -242,12 +282,22 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

@@ -56,6 +56,11 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	if _err != nil {
 		return _result, _outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -159,12 +164,22 @@ func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBatteryPropertiesRegistrar)
 	if _paramMap == nil {
 	} else {

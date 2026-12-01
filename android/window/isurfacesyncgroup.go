@@ -57,6 +57,11 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,6 +143,11 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ISurfaceSyncGroup;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -78,6 +78,11 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartConfirmation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -183,6 +188,11 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Landroid/app/VoiceInteractor$Prompt;", "[Landroid/app/VoiceInteractor$PickOptionRequest$Option;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartPickOption, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -312,6 +322,11 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCompleteVoice, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -416,6 +431,11 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractorCallback;", "Landroid/app/VoiceInteractor$Prompt;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartAbortVoice, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -522,6 +542,11 @@ func (p *VoiceInteractorProxy) StartCommand(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorStartCommand, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -618,6 +643,13 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -625,6 +657,9 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSupportsCommands, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractor)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -712,6 +747,11 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorNotifyDirectActionsChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorNotifyDirectActionsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -787,6 +827,11 @@ func (p *VoiceInteractorProxy) SetKillCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ICancellationSignal;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSetKillCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractor+"."+MethodIVoiceInteractorSetKillCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -99,6 +99,11 @@ func (p *MmsProxy) SendMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSendMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSendMessage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -213,6 +218,11 @@ func (p *MmsProxy) DownloadMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;", "J", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDownloadMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDownloadMessage, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -329,6 +339,11 @@ func (p *MmsProxy) ImportTextMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -431,6 +446,11 @@ func (p *MmsProxy) ImportMultimediaMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -532,6 +552,11 @@ func (p *MmsProxy) DeleteStoredMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -615,12 +640,22 @@ func (p *MmsProxy) DeleteStoredConversation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredConversation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredConversation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsDeleteStoredConversation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMms)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -681,6 +716,11 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/content/ContentValues;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsUpdateStoredMessageStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsUpdateStoredMessageStatus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -775,12 +815,22 @@ func (p *MmsProxy) ArchiveStoredConversation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsArchiveStoredConversation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsArchiveStoredConversation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsArchiveStoredConversation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMms)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -844,6 +894,11 @@ func (p *MmsProxy) AddTextMessageDraft(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -930,6 +985,11 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1022,6 +1082,11 @@ func (p *MmsProxy) SendStoredMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSendStoredMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSendStoredMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1122,12 +1187,22 @@ func (p *MmsProxy) SetAutoPersisting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSetAutoPersisting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSetAutoPersisting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsSetAutoPersisting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMms)
 	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
@@ -1180,12 +1255,22 @@ func (p *MmsProxy) GetAutoPersisting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsGetAutoPersisting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsGetAutoPersisting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsGetAutoPersisting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMms)
 	if _paramMap == nil {
 	} else {

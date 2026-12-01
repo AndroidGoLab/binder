@@ -52,12 +52,22 @@ func (p *SatelliteSupportedStateCallbackProxy) OnSatelliteSupportedStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteSupportedStateCallback+"."+MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteSupportedStateCallback+"."+MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteSupportedStateCallback+"."+MethodISatelliteSupportedStateCallbackOnSatelliteSupportedStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteSupportedStateCallback)
 	if _paramMap == nil {
 		_data.WriteBool(supported)

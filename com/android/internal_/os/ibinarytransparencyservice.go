@@ -64,12 +64,22 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 	if _paramMap == nil {
 	} else {
@@ -121,12 +131,22 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 	if _paramMap == nil {
 	} else {
@@ -174,12 +194,22 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 	if _paramMap == nil {
 		_data.WriteBool(includeTestOnly)
@@ -253,6 +283,11 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -351,6 +386,11 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -258,12 +258,22 @@ func (p *SurfaceComposerProxy) BootFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerBootFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerBootFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerBootFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -313,6 +323,11 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplayEventConnection, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -400,6 +415,11 @@ func (p *SurfaceComposerProxy) CreateConnection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateConnection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -475,6 +495,11 @@ func (p *SurfaceComposerProxy) CreateDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "F"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCreateDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -557,6 +582,11 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerDestroyDisplay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerDestroyDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -628,12 +658,22 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -699,6 +739,11 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetPhysicalDisplayToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -773,12 +818,22 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSupportedFrameTimestamps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -846,6 +901,11 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetPowerMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetPowerMode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -922,6 +982,11 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayStats, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1006,6 +1071,11 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1088,12 +1158,22 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStaticDisplayInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt64(displayId)
@@ -1154,12 +1234,22 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt64(displayId)
@@ -1220,6 +1310,11 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1303,6 +1398,11 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayNativePrimaries, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1388,6 +1488,11 @@ func (p *SurfaceComposerProxy) SetActiveColorMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetActiveColorMode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetActiveColorMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1465,6 +1570,11 @@ func (p *SurfaceComposerProxy) SetBootDisplayMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetBootDisplayMode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetBootDisplayMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1541,6 +1651,11 @@ func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerClearBootDisplayMode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerClearBootDisplayMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1612,12 +1727,22 @@ func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetBootDisplayModeSupport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetBootDisplayModeSupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetBootDisplayModeSupport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -1669,12 +1794,22 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrConversionCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -1745,12 +1880,22 @@ func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetHdrConversionStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetHdrConversionStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetHdrConversionStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1811,12 +1956,22 @@ func (p *SurfaceComposerProxy) GetHdrOutputConversionSupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrOutputConversionSupport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrOutputConversionSupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetHdrOutputConversionSupport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -1870,6 +2025,11 @@ func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetAutoLowLatencyMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetAutoLowLatencyMode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1948,6 +2108,11 @@ func (p *SurfaceComposerProxy) SetGameContentType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameContentType, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameContentType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2024,6 +2189,11 @@ func (p *SurfaceComposerProxy) CaptureDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/DisplayCaptureArgs;", "Landroid/gui/IScreenCaptureListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2129,6 +2299,11 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayersSync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2215,6 +2390,11 @@ func (p *SurfaceComposerProxy) CaptureLayers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayers, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerCaptureLayers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2276,12 +2456,22 @@ func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerClearAnimationFrameStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerClearAnimationFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerClearAnimationFrameStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -2328,12 +2518,22 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetAnimationFrameStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -2392,6 +2592,11 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOverrideHdrTypes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOverrideHdrTypes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2478,12 +2683,22 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerOnPullAtom, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(atomId)
@@ -2543,12 +2758,22 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetLayerDebugInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -2618,12 +2843,22 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetCompositionPreference, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -2681,6 +2916,11 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2768,6 +3008,11 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDisplayContentSamplingEnabled, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDisplayContentSamplingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2851,6 +3096,11 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayedContentSample, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2939,12 +3189,22 @@ func (p *SurfaceComposerProxy) GetProtectedContentSupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetProtectedContentSupport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetProtectedContentSupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetProtectedContentSupport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -2997,6 +3257,11 @@ func (p *SurfaceComposerProxy) IsWideColorDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerIsWideColorDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerIsWideColorDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3077,6 +3342,11 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/ARect;", "Landroid/os/IBinder;", "Landroid/gui/IRegionSamplingListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddRegionSamplingListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddRegionSamplingListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3167,6 +3437,11 @@ func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveRegionSamplingListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveRegionSamplingListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3240,6 +3515,11 @@ func (p *SurfaceComposerProxy) AddFpsListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/gui/IFpsListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddFpsListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddFpsListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3317,6 +3597,11 @@ func (p *SurfaceComposerProxy) RemoveFpsListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveFpsListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveFpsListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3389,6 +3674,11 @@ func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/ITunnelModeEnabledListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddTunnelModeEnabledListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddTunnelModeEnabledListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3463,6 +3753,11 @@ func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveTunnelModeEnabledListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveTunnelModeEnabledListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3536,6 +3831,11 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/gui/DisplayModeSpecs;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDesiredDisplayModeSpecs, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDesiredDisplayModeSpecs, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3618,6 +3918,11 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3702,6 +4007,11 @@ func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayBrightnessSupport, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayBrightnessSupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3780,6 +4090,11 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/gui/DisplayBrightness;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDisplayBrightness, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDisplayBrightness, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3864,6 +4179,11 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddHdrLayerInfoListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddHdrLayerInfoListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3945,6 +4265,11 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveHdrLayerInfoListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveHdrLayerInfoListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4024,12 +4349,22 @@ func (p *SurfaceComposerProxy) NotifyPowerBoost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerNotifyPowerBoost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerNotifyPowerBoost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerNotifyPowerBoost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(boostId)
@@ -4073,12 +4408,22 @@ func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGlobalShadowSettings, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGlobalShadowSettings, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGlobalShadowSettings, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4142,6 +4487,11 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetDisplayDecorationSupport, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4226,12 +4576,22 @@ func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameModeFrameRateOverride, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameModeFrameRateOverride, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameModeFrameRateOverride, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4286,12 +4646,22 @@ func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameDefaultFrameRateOverride, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameDefaultFrameRateOverride, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetGameDefaultFrameRateOverride, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -4346,12 +4716,22 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerUpdateSmallAreaDetection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerUpdateSmallAreaDetection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerUpdateSmallAreaDetection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		{
@@ -4415,12 +4795,22 @@ func (p *SurfaceComposerProxy) SetSmallAreaDetectionThreshold(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetSmallAreaDetectionThreshold, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetSmallAreaDetectionThreshold, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetSmallAreaDetectionThreshold, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(appId)
@@ -4463,12 +4853,22 @@ func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerEnableRefreshRateOverlay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerEnableRefreshRateOverlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerEnableRefreshRateOverlay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteBool(active)
@@ -4519,12 +4919,22 @@ func (p *SurfaceComposerProxy) SetDebugFlash(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDebugFlash, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDebugFlash, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerSetDebugFlash, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(delay)
@@ -4574,12 +4984,22 @@ func (p *SurfaceComposerProxy) ScheduleComposite(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerScheduleComposite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerScheduleComposite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerScheduleComposite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -4626,12 +5046,22 @@ func (p *SurfaceComposerProxy) ScheduleCommit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerScheduleCommit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerScheduleCommit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerScheduleCommit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -4679,12 +5109,22 @@ func (p *SurfaceComposerProxy) ForceClientComposition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerForceClientComposition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerForceClientComposition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerForceClientComposition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -4734,12 +5174,22 @@ func (p *SurfaceComposerProxy) GetGpuContextPriority(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetGpuContextPriority, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetGpuContextPriority, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetGpuContextPriority, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -4791,12 +5241,22 @@ func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetMaxAcquiredBufferCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetMaxAcquiredBufferCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetMaxAcquiredBufferCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -4849,6 +5309,11 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/IWindowInfosListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerAddWindowInfosListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4933,6 +5398,11 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveWindowInfosListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerRemoveWindowInfosListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5004,12 +5474,22 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetOverlaySupport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {
@@ -5067,12 +5547,22 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetStalledTransactionInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)
@@ -5132,12 +5622,22 @@ func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposer+"."+MethodISurfaceComposerGetSchedulingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	if _paramMap == nil {
 	} else {

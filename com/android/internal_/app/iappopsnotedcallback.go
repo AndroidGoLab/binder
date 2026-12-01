@@ -57,6 +57,13 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -64,6 +71,9 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsNotedCallback+"."+MethodIAppOpsNotedCallbackOpNoted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsNotedCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(op)

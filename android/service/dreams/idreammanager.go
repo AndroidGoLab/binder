@@ -100,12 +100,22 @@ func (p *DreamManagerProxy) Dream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerDream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerDream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerDream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 	} else {
@@ -152,12 +162,22 @@ func (p *DreamManagerProxy) Awaken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 	} else {
@@ -205,12 +225,22 @@ func (p *DreamManagerProxy) SetDreamComponents(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		if componentNames == nil {
@@ -280,12 +310,22 @@ func (p *DreamManagerProxy) GetDreamComponents(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 	} else {
@@ -355,6 +395,13 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -362,6 +409,9 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -422,6 +472,13 @@ func (p *DreamManagerProxy) TestDream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -429,6 +486,9 @@ func (p *DreamManagerProxy) TestDream(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -487,12 +547,22 @@ func (p *DreamManagerProxy) IsDreaming(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 	} else {
@@ -544,12 +614,22 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 	} else {
@@ -603,6 +683,11 @@ func (p *DreamManagerProxy) FinishSelf(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -681,6 +766,11 @@ func (p *DreamManagerProxy) StartDozing(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -761,6 +851,11 @@ func (p *DreamManagerProxy) StopDozing(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -833,12 +928,22 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -888,6 +993,13 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -895,6 +1007,9 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -968,6 +1083,13 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -975,6 +1097,9 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1048,12 +1173,22 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1110,12 +1245,22 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1172,6 +1317,11 @@ func (p *DreamManagerProxy) StartDreamActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -153,12 +153,22 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteFloat32(progress)
@@ -209,12 +219,22 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteFloat32(progress)
@@ -264,12 +284,22 @@ func (p *PackageInstallerSessionProxy) GetNames(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -337,12 +367,22 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -404,12 +444,22 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -468,12 +518,22 @@ func (p *PackageInstallerSessionProxy) Write(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -533,12 +593,22 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(target)
@@ -591,12 +661,22 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -677,6 +757,11 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Ljava/util/List;", "Landroid/content/pm/IOnChecksumsReadyListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -770,12 +855,22 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(splitName)
@@ -825,12 +920,22 @@ func (p *PackageInstallerSessionProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -879,6 +984,11 @@ func (p *PackageInstallerSessionProxy) Commit(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IntentSender;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -957,12 +1067,22 @@ func (p *PackageInstallerSessionProxy) Transfer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1012,12 +1132,22 @@ func (p *PackageInstallerSessionProxy) Abandon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1064,12 +1194,22 @@ func (p *PackageInstallerSessionProxy) Seal(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1116,12 +1256,22 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1186,12 +1336,22 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1253,12 +1413,22 @@ func (p *PackageInstallerSessionProxy) AddFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(location)
@@ -1322,12 +1492,22 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(location)
@@ -1380,12 +1560,22 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1437,12 +1627,22 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1508,12 +1708,22 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -1564,12 +1774,22 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -1619,12 +1839,22 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1676,12 +1906,22 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1733,12 +1973,22 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1792,6 +2042,11 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/PackageInstaller$PreapprovalDetails;", "Landroid/content/IntentSender;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1875,12 +2130,22 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1932,12 +2197,22 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -1989,12 +2264,22 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -2046,12 +2331,22 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -2103,12 +2398,22 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {
@@ -2156,12 +2461,22 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2217,12 +2532,22 @@ func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	if _paramMap == nil {
 	} else {

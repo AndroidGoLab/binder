@@ -55,6 +55,11 @@ func (p *RemoteProcessingServiceProxy) UpdateProcessingState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteProcessingService+"."+MethodIRemoteProcessingServiceUpdateProcessingState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteProcessingService+"."+MethodIRemoteProcessingServiceUpdateProcessingState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {

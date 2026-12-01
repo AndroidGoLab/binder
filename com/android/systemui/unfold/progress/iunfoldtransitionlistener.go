@@ -57,12 +57,22 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 	if _paramMap == nil {
 	} else {
@@ -99,12 +109,22 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 	if _paramMap == nil {
 		_data.WriteFloat32(progress)
@@ -143,12 +163,22 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 	if _paramMap == nil {
 	} else {

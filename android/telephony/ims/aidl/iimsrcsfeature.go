@@ -80,12 +80,22 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsFeature)
 	if _paramMap == nil {
 	} else {
@@ -137,12 +147,22 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureGetFeatureState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureGetFeatureState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureGetFeatureState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRcsFeature)
 	if _paramMap == nil {
 	} else {
@@ -195,6 +215,11 @@ func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureAddCapabilityCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureAddCapabilityCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -250,6 +275,11 @@ func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureRemoveCapabilityCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureRemoveCapabilityCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -304,6 +334,11 @@ func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/feature/CapabilityChangeRequest;", "Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureChangeCapabilitiesConfiguration, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureChangeCapabilitiesConfiguration, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -370,6 +405,11 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityConfiguration, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureQueryCapabilityConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -430,6 +470,11 @@ func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSetCapabilityExchangeEventListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSetCapabilityExchangeEventListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -484,6 +529,11 @@ func (p *ImsRcsFeatureProxy) PublishCapabilities(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/telephony/ims/aidl/IPublishResponseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeaturePublishCapabilities, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeaturePublishCapabilities, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -542,6 +592,11 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/telephony/ims/aidl/ISubscribeResponseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSubscribeForCapabilities, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSubscribeForCapabilities, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -621,6 +676,11 @@ func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/util/List;", "Landroid/telephony/ims/aidl/IOptionsResponseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSendOptionsCapabilityRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRcsFeature+"."+MethodIImsRcsFeatureSendOptionsCapabilityRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

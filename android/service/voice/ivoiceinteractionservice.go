@@ -74,12 +74,22 @@ func (p *VoiceInteractionServiceProxy) Ready(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceReady, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceReady, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 	if _paramMap == nil {
 	} else {
@@ -115,12 +125,22 @@ func (p *VoiceInteractionServiceProxy) SoundModelsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceSoundModelsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceSoundModelsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceSoundModelsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 	if _paramMap == nil {
 	} else {
@@ -156,12 +176,22 @@ func (p *VoiceInteractionServiceProxy) Shutdown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceShutdown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceShutdown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceShutdown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 	if _paramMap == nil {
 	} else {
@@ -197,12 +227,22 @@ func (p *VoiceInteractionServiceProxy) LaunchVoiceAssistFromKeyguard(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 	if _paramMap == nil {
 	} else {
@@ -240,6 +280,11 @@ func (p *VoiceInteractionServiceProxy) GetActiveServiceSupportedActions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Lcom/android/internal/app/IVoiceActionCheckCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceGetActiveServiceSupportedActions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceGetActiveServiceSupportedActions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -313,6 +358,11 @@ func (p *VoiceInteractionServiceProxy) PrepareToShowSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServicePrepareToShowSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServicePrepareToShowSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -372,6 +422,11 @@ func (p *VoiceInteractionServiceProxy) ShowSessionFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceShowSessionFailed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceShowSessionFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -428,6 +483,11 @@ func (p *VoiceInteractionServiceProxy) DetectorRemoteExceptionOccurred(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceDetectorRemoteExceptionOccurred, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionService+"."+MethodIVoiceInteractionServiceDetectorRemoteExceptionOccurred, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

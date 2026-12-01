@@ -59,12 +59,22 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
 	if _paramMap == nil {
 		_data.WriteInt32(handle)
@@ -113,12 +123,22 @@ func (p *HciProxyCallbacksProxy) StopStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
 	if _paramMap == nil {
 		_data.WriteInt32(handle)
@@ -161,12 +181,22 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
 	if _paramMap == nil {
 		_data.WriteInt32(handle)

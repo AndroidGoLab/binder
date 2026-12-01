@@ -54,12 +54,22 @@ func (p *OneHandedProxy) StartOneHanded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
 	if _paramMap == nil {
 	} else {
@@ -95,12 +105,22 @@ func (p *OneHandedProxy) StopOneHanded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
 	if _paramMap == nil {
 	} else {

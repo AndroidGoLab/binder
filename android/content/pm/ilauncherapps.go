@@ -176,6 +176,11 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -253,6 +258,11 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -326,6 +336,13 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -333,6 +350,9 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -406,6 +426,13 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -413,6 +440,9 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -495,6 +525,11 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/pm/PackageInstaller$SessionInfo;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -616,6 +651,11 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -733,6 +773,11 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -830,12 +875,22 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -902,12 +957,22 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -983,6 +1048,11 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1075,6 +1145,11 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1154,6 +1229,11 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1271,6 +1351,13 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1278,6 +1365,9 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1346,6 +1436,11 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1435,6 +1530,13 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1442,6 +1544,9 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1517,6 +1622,13 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1524,6 +1636,9 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1600,6 +1715,13 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1607,6 +1729,9 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1680,6 +1805,13 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1687,6 +1819,9 @@ func (p *LauncherAppsProxy) GetShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1767,6 +1902,13 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1774,6 +1916,9 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1853,6 +1998,13 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1860,6 +2012,9 @@ func (p *LauncherAppsProxy) PinShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1943,6 +2098,11 @@ func (p *LauncherAppsProxy) StartShortcut(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2049,6 +2209,13 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2056,6 +2223,9 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2121,6 +2291,13 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2128,6 +2305,9 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2191,6 +2371,13 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2198,6 +2385,9 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2254,12 +2444,22 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -2325,6 +2525,13 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2332,6 +2539,9 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2405,6 +2615,11 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2506,6 +2721,11 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2611,6 +2831,11 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2686,6 +2911,13 @@ func (p *LauncherAppsProxy) GetAllSessions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2693,6 +2925,9 @@ func (p *LauncherAppsProxy) GetAllSessions(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2754,6 +2989,11 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/content/pm/IShortcutChangeCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2841,6 +3081,11 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2920,6 +3165,13 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2927,6 +3179,9 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -3012,6 +3267,13 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3019,6 +3281,9 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -3102,6 +3367,13 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3109,6 +3381,9 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -3172,6 +3447,13 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3179,6 +3461,9 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -3257,6 +3542,11 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3329,6 +3619,11 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/IDumpCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3403,12 +3698,22 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 		_data.WriteBool(enableIconOverlay)
@@ -3461,12 +3766,22 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	if _paramMap == nil {
 	} else {

@@ -847,12 +847,22 @@ func (p *AudioServiceProxy) TrackPlayer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceTrackPlayer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceTrackPlayer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceTrackPlayer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -915,12 +925,22 @@ func (p *AudioServiceProxy) PlayerAttributes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerAttributes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerAttributes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePlayerAttributes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(piid)
@@ -971,12 +991,22 @@ func (p *AudioServiceProxy) PlayerEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePlayerEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(piid)
@@ -1022,12 +1052,22 @@ func (p *AudioServiceProxy) ReleasePlayer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceReleasePlayer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceReleasePlayer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceReleasePlayer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(piid)
@@ -1067,6 +1107,11 @@ func (p *AudioServiceProxy) TrackRecorder(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceTrackRecorder, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceTrackRecorder, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1146,12 +1191,22 @@ func (p *AudioServiceProxy) RecorderEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRecorderEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRecorderEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRecorderEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(riid)
@@ -1194,12 +1249,22 @@ func (p *AudioServiceProxy) ReleaseRecorder(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceReleaseRecorder, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceReleaseRecorder, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceReleaseRecorder, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(riid)
@@ -1240,12 +1305,22 @@ func (p *AudioServiceProxy) PlayerSessionId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerSessionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerSessionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePlayerSessionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(piid)
@@ -1290,12 +1365,22 @@ func (p *AudioServiceProxy) PortEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePortEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePortEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePortEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -1357,6 +1442,13 @@ func (p *AudioServiceProxy) AdjustStreamVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1364,6 +1456,9 @@ func (p *AudioServiceProxy) AdjustStreamVolume(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -1425,6 +1520,13 @@ func (p *AudioServiceProxy) AdjustStreamVolumeWithAttribution(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolumeWithAttribution, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolumeWithAttribution, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1432,6 +1534,9 @@ func (p *AudioServiceProxy) AdjustStreamVolumeWithAttribution(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolumeWithAttribution, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -1496,6 +1601,13 @@ func (p *AudioServiceProxy) SetStreamVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1503,6 +1615,9 @@ func (p *AudioServiceProxy) SetStreamVolume(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -1564,6 +1679,13 @@ func (p *AudioServiceProxy) SetStreamVolumeWithAttribution(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolumeWithAttribution, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolumeWithAttribution, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1571,6 +1693,9 @@ func (p *AudioServiceProxy) SetStreamVolumeWithAttribution(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolumeWithAttribution, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -1634,6 +1759,13 @@ func (p *AudioServiceProxy) SetDeviceVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1641,6 +1773,9 @@ func (p *AudioServiceProxy) SetDeviceVolume(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1710,6 +1845,13 @@ func (p *AudioServiceProxy) GetDeviceVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1717,6 +1859,9 @@ func (p *AudioServiceProxy) GetDeviceVolume(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1797,6 +1942,13 @@ func (p *AudioServiceProxy) HandleVolumeKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHandleVolumeKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHandleVolumeKey, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1804,6 +1956,9 @@ func (p *AudioServiceProxy) HandleVolumeKey(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceHandleVolumeKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1858,12 +2013,22 @@ func (p *AudioServiceProxy) IsStreamMute(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsStreamMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsStreamMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsStreamMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -1920,6 +2085,11 @@ func (p *AudioServiceProxy) ForceRemoteSubmixFullVolume(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceRemoteSubmixFullVolume, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceRemoteSubmixFullVolume, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1995,12 +2165,22 @@ func (p *AudioServiceProxy) IsMasterMute(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsMasterMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsMasterMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsMasterMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -2054,6 +2234,13 @@ func (p *AudioServiceProxy) SetMasterMute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMasterMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMasterMute, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2061,6 +2248,9 @@ func (p *AudioServiceProxy) SetMasterMute(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetMasterMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(mute)
@@ -2123,12 +2313,22 @@ func (p *AudioServiceProxy) GetStreamVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetStreamVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -2184,12 +2384,22 @@ func (p *AudioServiceProxy) GetStreamMinVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamMinVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamMinVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetStreamMinVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -2245,12 +2455,22 @@ func (p *AudioServiceProxy) GetStreamMaxVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamMaxVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamMaxVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetStreamMaxVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -2305,12 +2525,22 @@ func (p *AudioServiceProxy) GetAudioVolumeGroups(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAudioVolumeGroups, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAudioVolumeGroups, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetAudioVolumeGroups, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -2383,6 +2613,13 @@ func (p *AudioServiceProxy) SetVolumeGroupVolumeIndex(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVolumeGroupVolumeIndex, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVolumeGroupVolumeIndex, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2390,6 +2627,9 @@ func (p *AudioServiceProxy) SetVolumeGroupVolumeIndex(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetVolumeGroupVolumeIndex, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2452,12 +2692,22 @@ func (p *AudioServiceProxy) GetVolumeGroupVolumeIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupVolumeIndex, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupVolumeIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupVolumeIndex, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2513,12 +2763,22 @@ func (p *AudioServiceProxy) GetVolumeGroupMaxVolumeIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupMaxVolumeIndex, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupMaxVolumeIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupMaxVolumeIndex, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2574,12 +2834,22 @@ func (p *AudioServiceProxy) GetVolumeGroupMinVolumeIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupMinVolumeIndex, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupMinVolumeIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeGroupMinVolumeIndex, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2635,12 +2905,22 @@ func (p *AudioServiceProxy) GetLastAudibleVolumeForVolumeGroup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetLastAudibleVolumeForVolumeGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetLastAudibleVolumeForVolumeGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetLastAudibleVolumeForVolumeGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2696,12 +2976,22 @@ func (p *AudioServiceProxy) IsVolumeGroupMuted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeGroupMuted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeGroupMuted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeGroupMuted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2759,6 +3049,13 @@ func (p *AudioServiceProxy) AdjustVolumeGroupVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustVolumeGroupVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustVolumeGroupVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2766,6 +3063,9 @@ func (p *AudioServiceProxy) AdjustVolumeGroupVolume(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustVolumeGroupVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -2825,12 +3125,22 @@ func (p *AudioServiceProxy) GetLastAudibleStreamVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetLastAudibleStreamVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetLastAudibleStreamVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetLastAudibleStreamVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -2886,12 +3196,22 @@ func (p *AudioServiceProxy) SetSupportedSystemUsages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSupportedSystemUsages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSupportedSystemUsages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetSupportedSystemUsages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		if systemUsages == nil {
@@ -2955,12 +3275,22 @@ func (p *AudioServiceProxy) GetSupportedSystemUsages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSupportedSystemUsages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSupportedSystemUsages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSupportedSystemUsages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -3025,12 +3355,22 @@ func (p *AudioServiceProxy) GetAudioProductStrategies(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAudioProductStrategies, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAudioProductStrategies, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetAudioProductStrategies, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -3100,12 +3440,22 @@ func (p *AudioServiceProxy) IsMicrophoneMuted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsMicrophoneMuted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsMicrophoneMuted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsMicrophoneMuted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -3157,12 +3507,22 @@ func (p *AudioServiceProxy) IsUltrasoundSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsUltrasoundSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsUltrasoundSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsUltrasoundSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -3215,12 +3575,22 @@ func (p *AudioServiceProxy) IsHotwordStreamSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHotwordStreamSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHotwordStreamSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsHotwordStreamSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(lookbackAudio)
@@ -3276,6 +3646,13 @@ func (p *AudioServiceProxy) SetMicrophoneMute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMicrophoneMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMicrophoneMute, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3283,6 +3660,9 @@ func (p *AudioServiceProxy) SetMicrophoneMute(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetMicrophoneMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -3342,12 +3722,22 @@ func (p *AudioServiceProxy) SetMicrophoneMuteFromSwitch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMicrophoneMuteFromSwitch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMicrophoneMuteFromSwitch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetMicrophoneMuteFromSwitch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -3388,12 +3778,22 @@ func (p *AudioServiceProxy) SetRingerModeExternal(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRingerModeExternal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRingerModeExternal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetRingerModeExternal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(ringerMode)
@@ -3448,12 +3848,22 @@ func (p *AudioServiceProxy) SetRingerModeInternal(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRingerModeInternal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRingerModeInternal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetRingerModeInternal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(ringerMode)
@@ -3506,12 +3916,22 @@ func (p *AudioServiceProxy) GetRingerModeExternal(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRingerModeExternal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRingerModeExternal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetRingerModeExternal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -3563,12 +3983,22 @@ func (p *AudioServiceProxy) GetRingerModeInternal(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRingerModeInternal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRingerModeInternal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetRingerModeInternal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -3621,12 +4051,22 @@ func (p *AudioServiceProxy) IsValidRingerMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsValidRingerMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsValidRingerMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsValidRingerMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(ringerMode)
@@ -3683,12 +4123,22 @@ func (p *AudioServiceProxy) SetVibrateSetting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVibrateSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVibrateSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetVibrateSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(vibrateType)
@@ -3742,12 +4192,22 @@ func (p *AudioServiceProxy) GetVibrateSetting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVibrateSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVibrateSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetVibrateSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(vibrateType)
@@ -3803,12 +4263,22 @@ func (p *AudioServiceProxy) ShouldVibrate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceShouldVibrate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceShouldVibrate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceShouldVibrate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(vibrateType)
@@ -3865,6 +4335,11 @@ func (p *AudioServiceProxy) SetMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMode, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3944,12 +4419,22 @@ func (p *AudioServiceProxy) GetMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4002,6 +4487,13 @@ func (p *AudioServiceProxy) PlaySoundEffect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlaySoundEffect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlaySoundEffect, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4009,6 +4501,9 @@ func (p *AudioServiceProxy) PlaySoundEffect(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePlaySoundEffect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(effectType)
@@ -4052,12 +4547,22 @@ func (p *AudioServiceProxy) PlaySoundEffectVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlaySoundEffectVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlaySoundEffectVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePlaySoundEffectVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(effectType)
@@ -4099,12 +4604,22 @@ func (p *AudioServiceProxy) LoadSoundEffects(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceLoadSoundEffects, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceLoadSoundEffects, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceLoadSoundEffects, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4156,12 +4671,22 @@ func (p *AudioServiceProxy) UnloadSoundEffects(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnloadSoundEffects, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnloadSoundEffects, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceUnloadSoundEffects, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4197,12 +4722,22 @@ func (p *AudioServiceProxy) ReloadAudioSettings(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceReloadAudioSettings, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceReloadAudioSettings, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceReloadAudioSettings, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4238,12 +4773,22 @@ func (p *AudioServiceProxy) GetSurroundFormats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSurroundFormats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSurroundFormats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSurroundFormats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4311,12 +4856,22 @@ func (p *AudioServiceProxy) GetReportedSurroundFormats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetReportedSurroundFormats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetReportedSurroundFormats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetReportedSurroundFormats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4379,12 +4934,22 @@ func (p *AudioServiceProxy) SetSurroundFormatEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSurroundFormatEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSurroundFormatEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetSurroundFormatEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(audioFormat)
@@ -4443,12 +5008,22 @@ func (p *AudioServiceProxy) IsSurroundFormatEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSurroundFormatEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSurroundFormatEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsSurroundFormatEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(audioFormat)
@@ -4504,12 +5079,22 @@ func (p *AudioServiceProxy) SetEncodedSurroundMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetEncodedSurroundMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetEncodedSurroundMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetEncodedSurroundMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -4565,12 +5150,22 @@ func (p *AudioServiceProxy) GetEncodedSurroundMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetEncodedSurroundMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetEncodedSurroundMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetEncodedSurroundMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(targetSdkVersion)
@@ -4627,6 +5222,11 @@ func (p *AudioServiceProxy) SetSpeakerphoneOn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpeakerphoneOn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpeakerphoneOn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4702,12 +5302,22 @@ func (p *AudioServiceProxy) IsSpeakerphoneOn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpeakerphoneOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpeakerphoneOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsSpeakerphoneOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4760,12 +5370,22 @@ func (p *AudioServiceProxy) SetBluetoothScoOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothScoOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothScoOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothScoOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -4816,12 +5436,22 @@ func (p *AudioServiceProxy) SetA2dpSuspended(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetA2dpSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetA2dpSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetA2dpSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -4872,12 +5502,22 @@ func (p *AudioServiceProxy) SetLeAudioSuspended(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetLeAudioSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetLeAudioSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetLeAudioSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -4927,12 +5567,22 @@ func (p *AudioServiceProxy) IsBluetoothScoOn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothScoOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothScoOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothScoOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -4985,12 +5635,22 @@ func (p *AudioServiceProxy) SetBluetoothA2dpOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothA2dpOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothA2dpOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothA2dpOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -5040,12 +5700,22 @@ func (p *AudioServiceProxy) IsBluetoothA2dpOn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothA2dpOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothA2dpOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothA2dpOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -5106,6 +5776,11 @@ func (p *AudioServiceProxy) RequestAudioFocus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioAttributes;", "I", "Landroid/os/IBinder;", "Landroid/media/IAudioFocusDispatcher;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/media/audiopolicy/IAudioPolicyCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRequestAudioFocus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRequestAudioFocus, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -5230,6 +5905,11 @@ func (p *AudioServiceProxy) AbandonAudioFocus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAbandonAudioFocus, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAbandonAudioFocus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5322,12 +6002,22 @@ func (p *AudioServiceProxy) UnregisterAudioFocusClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioFocusClient, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioFocusClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioFocusClient, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(clientId)
@@ -5377,12 +6067,22 @@ func (p *AudioServiceProxy) GetCurrentAudioFocus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetCurrentAudioFocus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetCurrentAudioFocus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetCurrentAudioFocus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -5436,6 +6136,11 @@ func (p *AudioServiceProxy) StartBluetoothSco(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartBluetoothSco, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartBluetoothSco, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5513,6 +6218,11 @@ func (p *AudioServiceProxy) StartBluetoothScoVirtualCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartBluetoothScoVirtualCall, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartBluetoothScoVirtualCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5585,6 +6295,11 @@ func (p *AudioServiceProxy) StopBluetoothSco(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStopBluetoothSco, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStopBluetoothSco, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5659,6 +6374,11 @@ func (p *AudioServiceProxy) ForceVolumeControlStream(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceVolumeControlStream, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceVolumeControlStream, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5736,6 +6456,11 @@ func (p *AudioServiceProxy) SetRingtonePlayer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRingtonePlayer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRingtonePlayer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5807,6 +6532,11 @@ func (p *AudioServiceProxy) GetRingtonePlayer(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRingtonePlayer, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRingtonePlayer, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5880,12 +6610,22 @@ func (p *AudioServiceProxy) GetUiSoundsStreamType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetUiSoundsStreamType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetUiSoundsStreamType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetUiSoundsStreamType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -5937,12 +6677,22 @@ func (p *AudioServiceProxy) GetIndependentStreamTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetIndependentStreamTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetIndependentStreamTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetIndependentStreamTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -6004,12 +6754,22 @@ func (p *AudioServiceProxy) GetStreamTypeAlias(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamTypeAlias, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetStreamTypeAlias, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetStreamTypeAlias, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -6064,12 +6824,22 @@ func (p *AudioServiceProxy) IsVolumeControlUsingVolumeGroups(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeControlUsingVolumeGroups, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeControlUsingVolumeGroups, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeControlUsingVolumeGroups, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -6123,6 +6893,11 @@ func (p *AudioServiceProxy) RegisterStreamAliasingDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IStreamAliasingDispatcher;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterStreamAliasingDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterStreamAliasingDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6199,12 +6974,22 @@ func (p *AudioServiceProxy) SetNotifAliasRingForTest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetNotifAliasRingForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetNotifAliasRingForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetNotifAliasRingForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(alias)
@@ -6257,12 +7042,22 @@ func (p *AudioServiceProxy) SetWiredDeviceConnectionState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetWiredDeviceConnectionState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetWiredDeviceConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetWiredDeviceConnectionState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -6325,6 +7120,11 @@ func (p *AudioServiceProxy) StartWatchingRoutes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IAudioRoutesObserver;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartWatchingRoutes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartWatchingRoutes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6407,12 +7207,22 @@ func (p *AudioServiceProxy) IsCameraSoundForced(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCameraSoundForced, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCameraSoundForced, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsCameraSoundForced, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -6465,6 +7275,11 @@ func (p *AudioServiceProxy) SetVolumeController(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IVolumeController;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVolumeController, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVolumeController, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6537,6 +7352,11 @@ func (p *AudioServiceProxy) GetVolumeController(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeController, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetVolumeController, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -6613,6 +7433,11 @@ func (p *AudioServiceProxy) NotifyVolumeControllerVisible(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceNotifyVolumeControllerVisible, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceNotifyVolumeControllerVisible, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6688,12 +7513,22 @@ func (p *AudioServiceProxy) IsStreamAffectedByRingerMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsStreamAffectedByRingerMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsStreamAffectedByRingerMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsStreamAffectedByRingerMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -6749,12 +7584,22 @@ func (p *AudioServiceProxy) IsStreamAffectedByMute(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsStreamAffectedByMute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsStreamAffectedByMute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsStreamAffectedByMute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -6809,6 +7654,13 @@ func (p *AudioServiceProxy) DisableSafeMediaVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceDisableSafeMediaVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceDisableSafeMediaVolume, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6816,6 +7668,9 @@ func (p *AudioServiceProxy) DisableSafeMediaVolume(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceDisableSafeMediaVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -6865,6 +7720,13 @@ func (p *AudioServiceProxy) LowerVolumeToRs1(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceLowerVolumeToRs1, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceLowerVolumeToRs1, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6872,6 +7734,9 @@ func (p *AudioServiceProxy) LowerVolumeToRs1(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceLowerVolumeToRs1, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -6910,12 +7775,22 @@ func (p *AudioServiceProxy) GetOutputRs2UpperBound(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetOutputRs2UpperBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetOutputRs2UpperBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetOutputRs2UpperBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -6968,12 +7843,22 @@ func (p *AudioServiceProxy) SetOutputRs2UpperBound(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetOutputRs2UpperBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetOutputRs2UpperBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetOutputRs2UpperBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteFloat32(rs2Value)
@@ -7012,12 +7897,22 @@ func (p *AudioServiceProxy) GetCsd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetCsd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetCsd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetCsd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -7070,12 +7965,22 @@ func (p *AudioServiceProxy) SetCsd(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetCsd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetCsd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetCsd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteFloat32(csd)
@@ -7115,12 +8020,22 @@ func (p *AudioServiceProxy) ForceUseFrameworkMel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceUseFrameworkMel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceUseFrameworkMel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceForceUseFrameworkMel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(useFrameworkMel)
@@ -7160,12 +8075,22 @@ func (p *AudioServiceProxy) ForceComputeCsdOnAllDevices(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceComputeCsdOnAllDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceForceComputeCsdOnAllDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceForceComputeCsdOnAllDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(computeCsdOnAllDevices)
@@ -7204,12 +8129,22 @@ func (p *AudioServiceProxy) IsCsdEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCsdEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCsdEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsCsdEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -7261,12 +8196,22 @@ func (p *AudioServiceProxy) IsCsdAsAFeatureAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCsdAsAFeatureAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCsdAsAFeatureAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsCsdAsAFeatureAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -7318,12 +8263,22 @@ func (p *AudioServiceProxy) IsCsdAsAFeatureEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCsdAsAFeatureEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCsdAsAFeatureEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsCsdAsAFeatureEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -7376,12 +8331,22 @@ func (p *AudioServiceProxy) SetCsdAsAFeatureEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetCsdAsAFeatureEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetCsdAsAFeatureEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetCsdAsAFeatureEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(csdToggleValue)
@@ -7423,12 +8388,22 @@ func (p *AudioServiceProxy) SetBluetoothAudioDeviceCategory_legacy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothAudioDeviceCategory_legacy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothAudioDeviceCategory_legacy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothAudioDeviceCategory_legacy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -7475,12 +8450,22 @@ func (p *AudioServiceProxy) GetBluetoothAudioDeviceCategory_legacy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetBluetoothAudioDeviceCategory_legacy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetBluetoothAudioDeviceCategory_legacy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetBluetoothAudioDeviceCategory_legacy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -7540,12 +8525,22 @@ func (p *AudioServiceProxy) SetBluetoothAudioDeviceCategory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothAudioDeviceCategory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothAudioDeviceCategory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothAudioDeviceCategory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -7604,12 +8599,22 @@ func (p *AudioServiceProxy) GetBluetoothAudioDeviceCategory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetBluetoothAudioDeviceCategory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetBluetoothAudioDeviceCategory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetBluetoothAudioDeviceCategory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -7665,12 +8670,22 @@ func (p *AudioServiceProxy) IsBluetoothAudioDeviceCategoryFixed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothAudioDeviceCategoryFixed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothAudioDeviceCategoryFixed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothAudioDeviceCategoryFixed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -7726,12 +8741,22 @@ func (p *AudioServiceProxy) SetHdmiSystemAudioSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetHdmiSystemAudioSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetHdmiSystemAudioSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetHdmiSystemAudioSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(on)
@@ -7786,12 +8811,22 @@ func (p *AudioServiceProxy) IsHdmiSystemAudioSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHdmiSystemAudioSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHdmiSystemAudioSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsHdmiSystemAudioSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -7850,6 +8885,11 @@ func (p *AudioServiceProxy) RegisterAudioPolicy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audiopolicy/AudioPolicyConfig;", "Landroid/media/audiopolicy/IAudioPolicyCallback;", "Z", "Z", "Z", "Z", "Landroid/media/projection/IMediaProjection;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterAudioPolicy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterAudioPolicy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -7957,6 +8997,11 @@ func (p *AudioServiceProxy) UnregisterAudioPolicyAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioPolicyAsync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioPolicyAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8009,6 +9054,11 @@ func (p *AudioServiceProxy) GetRegisteredPolicyMixes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRegisteredPolicyMixes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetRegisteredPolicyMixes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -8099,6 +9149,11 @@ func (p *AudioServiceProxy) UnregisterAudioPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8172,6 +9227,11 @@ func (p *AudioServiceProxy) AddMixForPolicy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audiopolicy/AudioPolicyConfig;", "Landroid/media/audiopolicy/IAudioPolicyCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddMixForPolicy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddMixForPolicy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -8261,6 +9321,11 @@ func (p *AudioServiceProxy) RemoveMixForPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveMixForPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveMixForPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8349,6 +9414,11 @@ func (p *AudioServiceProxy) UpdateMixingRulesForPolicy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/media/audiopolicy/AudioMix;", "[Landroid/media/audiopolicy/AudioMixingRule;", "Landroid/media/audiopolicy/IAudioPolicyCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUpdateMixingRulesForPolicy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUpdateMixingRulesForPolicy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -8475,6 +9545,11 @@ func (p *AudioServiceProxy) SetFocusPropertiesForPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetFocusPropertiesForPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetFocusPropertiesForPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8555,12 +9630,22 @@ func (p *AudioServiceProxy) SetVolumePolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVolumePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetVolumePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetVolumePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -8616,12 +9701,22 @@ func (p *AudioServiceProxy) HasRegisteredDynamicPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHasRegisteredDynamicPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHasRegisteredDynamicPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceHasRegisteredDynamicPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -8674,6 +9769,11 @@ func (p *AudioServiceProxy) RegisterRecordingCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IRecordingConfigDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterRecordingCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterRecordingCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -8748,6 +9848,11 @@ func (p *AudioServiceProxy) UnregisterRecordingCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterRecordingCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterRecordingCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -8800,12 +9905,22 @@ func (p *AudioServiceProxy) GetActiveRecordingConfigurations(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActiveRecordingConfigurations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActiveRecordingConfigurations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetActiveRecordingConfigurations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -8876,6 +9991,11 @@ func (p *AudioServiceProxy) RegisterPlaybackCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IPlaybackConfigDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterPlaybackCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterPlaybackCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -8950,6 +10070,11 @@ func (p *AudioServiceProxy) UnregisterPlaybackCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterPlaybackCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterPlaybackCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -9002,12 +10127,22 @@ func (p *AudioServiceProxy) GetActivePlaybackConfigurations(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActivePlaybackConfigurations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActivePlaybackConfigurations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetActivePlaybackConfigurations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -9079,12 +10214,22 @@ func (p *AudioServiceProxy) GetFocusRampTimeMs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusRampTimeMs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusRampTimeMs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFocusRampTimeMs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(focusGain)
@@ -9151,6 +10296,11 @@ func (p *AudioServiceProxy) DispatchFocusChange(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioFocusInfo;", "I", "Landroid/media/audiopolicy/IAudioPolicyCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceDispatchFocusChange, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceDispatchFocusChange, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9245,6 +10395,11 @@ func (p *AudioServiceProxy) DispatchFocusChangeWithFade(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioFocusInfo;", "I", "Landroid/media/audiopolicy/IAudioPolicyCallback;", "Ljava/util/List;", "Landroid/media/FadeManagerConfiguration;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceDispatchFocusChangeWithFade, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceDispatchFocusChangeWithFade, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9368,12 +10523,22 @@ func (p *AudioServiceProxy) PlayerHasOpPlayAudio(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerHasOpPlayAudio, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServicePlayerHasOpPlayAudio, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServicePlayerHasOpPlayAudio, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(piid)
@@ -9418,12 +10583,22 @@ func (p *AudioServiceProxy) HandleBluetoothActiveDeviceChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHandleBluetoothActiveDeviceChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHandleBluetoothActiveDeviceChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceHandleBluetoothActiveDeviceChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -9501,6 +10676,11 @@ func (p *AudioServiceProxy) SetFocusRequestResultFromExtPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetFocusRequestResultFromExtPolicy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetFocusRequestResultFromExtPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -9566,6 +10746,11 @@ func (p *AudioServiceProxy) RegisterAudioServerStateDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IAudioServerStateDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterAudioServerStateDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterAudioServerStateDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9640,6 +10825,11 @@ func (p *AudioServiceProxy) UnregisterAudioServerStateDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioServerStateDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterAudioServerStateDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -9692,12 +10882,22 @@ func (p *AudioServiceProxy) IsAudioServerRunning(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsAudioServerRunning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsAudioServerRunning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsAudioServerRunning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -9753,6 +10953,11 @@ func (p *AudioServiceProxy) SetUidDeviceAffinity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audiopolicy/IAudioPolicyCallback;", "I", "[I", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetUidDeviceAffinity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetUidDeviceAffinity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -9870,6 +11075,11 @@ func (p *AudioServiceProxy) RemoveUidDeviceAffinity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveUidDeviceAffinity, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveUidDeviceAffinity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -9952,6 +11162,11 @@ func (p *AudioServiceProxy) SetUserIdDeviceAffinity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audiopolicy/IAudioPolicyCallback;", "I", "[I", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetUserIdDeviceAffinity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetUserIdDeviceAffinity, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -10069,6 +11284,11 @@ func (p *AudioServiceProxy) RemoveUserIdDeviceAffinity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveUserIdDeviceAffinity, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveUserIdDeviceAffinity, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -10151,6 +11371,11 @@ func (p *AudioServiceProxy) HasHapticChannels(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHasHapticChannels, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHasHapticChannels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -10229,12 +11454,22 @@ func (p *AudioServiceProxy) IsCallScreeningModeSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCallScreeningModeSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsCallScreeningModeSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsCallScreeningModeSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -10288,12 +11523,22 @@ func (p *AudioServiceProxy) SetPreferredDevicesForStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredDevicesForStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredDevicesForStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredDevicesForStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(strategy)
@@ -10372,12 +11617,22 @@ func (p *AudioServiceProxy) RemovePreferredDevicesForStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemovePreferredDevicesForStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemovePreferredDevicesForStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRemovePreferredDevicesForStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(strategy)
@@ -10433,12 +11688,22 @@ func (p *AudioServiceProxy) GetPreferredDevicesForStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetPreferredDevicesForStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetPreferredDevicesForStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetPreferredDevicesForStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(strategy)
@@ -10513,12 +11778,22 @@ func (p *AudioServiceProxy) SetDeviceAsNonDefaultForStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceAsNonDefaultForStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceAsNonDefaultForStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceAsNonDefaultForStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(strategy)
@@ -10584,12 +11859,22 @@ func (p *AudioServiceProxy) RemoveDeviceAsNonDefaultForStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveDeviceAsNonDefaultForStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveDeviceAsNonDefaultForStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRemoveDeviceAsNonDefaultForStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(strategy)
@@ -10654,12 +11939,22 @@ func (p *AudioServiceProxy) GetNonDefaultDevicesForStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetNonDefaultDevicesForStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetNonDefaultDevicesForStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetNonDefaultDevicesForStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(strategy)
@@ -10733,12 +12028,22 @@ func (p *AudioServiceProxy) GetDevicesForAttributes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDevicesForAttributes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDevicesForAttributes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDevicesForAttributes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10818,12 +12123,22 @@ func (p *AudioServiceProxy) GetDevicesForAttributesUnprotected(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDevicesForAttributesUnprotected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDevicesForAttributesUnprotected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDevicesForAttributesUnprotected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -10904,6 +12219,11 @@ func (p *AudioServiceProxy) AddOnDevicesForAttributesChangedListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioAttributes;", "Landroid/media/IDevicesForAttributesCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddOnDevicesForAttributesChangedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddOnDevicesForAttributesChangedListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -10987,6 +12307,11 @@ func (p *AudioServiceProxy) RemoveOnDevicesForAttributesChangedListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveOnDevicesForAttributesChangedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveOnDevicesForAttributesChangedListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -11040,12 +12365,22 @@ func (p *AudioServiceProxy) SetAllowedCapturePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetAllowedCapturePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetAllowedCapturePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetAllowedCapturePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(capturePolicy)
@@ -11100,12 +12435,22 @@ func (p *AudioServiceProxy) GetAllowedCapturePolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAllowedCapturePolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAllowedCapturePolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetAllowedCapturePolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -11158,6 +12503,11 @@ func (p *AudioServiceProxy) RegisterStrategyPreferredDevicesDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IStrategyPreferredDevicesDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterStrategyPreferredDevicesDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterStrategyPreferredDevicesDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -11232,6 +12582,11 @@ func (p *AudioServiceProxy) UnregisterStrategyPreferredDevicesDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterStrategyPreferredDevicesDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterStrategyPreferredDevicesDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -11285,6 +12640,11 @@ func (p *AudioServiceProxy) RegisterStrategyNonDefaultDevicesDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IStrategyNonDefaultDevicesDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterStrategyNonDefaultDevicesDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterStrategyNonDefaultDevicesDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -11359,6 +12719,11 @@ func (p *AudioServiceProxy) UnregisterStrategyNonDefaultDevicesDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterStrategyNonDefaultDevicesDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterStrategyNonDefaultDevicesDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -11412,12 +12777,22 @@ func (p *AudioServiceProxy) SetRttEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRttEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetRttEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetRttEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(rttEnabled)
@@ -11459,12 +12834,22 @@ func (p *AudioServiceProxy) SetDeviceVolumeBehavior(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceVolumeBehavior, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceVolumeBehavior, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetDeviceVolumeBehavior, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11527,12 +12912,22 @@ func (p *AudioServiceProxy) GetDeviceVolumeBehavior(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceVolumeBehavior, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceVolumeBehavior, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceVolumeBehavior, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -11594,12 +12989,22 @@ func (p *AudioServiceProxy) SetMultiAudioFocusEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMultiAudioFocusEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetMultiAudioFocusEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetMultiAudioFocusEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -11640,12 +13045,22 @@ func (p *AudioServiceProxy) SetPreferredDevicesForCapturePreset(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredDevicesForCapturePreset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredDevicesForCapturePreset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredDevicesForCapturePreset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(capturePreset)
@@ -11724,12 +13139,22 @@ func (p *AudioServiceProxy) ClearPreferredDevicesForCapturePreset(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceClearPreferredDevicesForCapturePreset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceClearPreferredDevicesForCapturePreset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceClearPreferredDevicesForCapturePreset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(capturePreset)
@@ -11785,12 +13210,22 @@ func (p *AudioServiceProxy) GetPreferredDevicesForCapturePreset(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetPreferredDevicesForCapturePreset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetPreferredDevicesForCapturePreset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetPreferredDevicesForCapturePreset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(capturePreset)
@@ -11865,6 +13300,11 @@ func (p *AudioServiceProxy) RegisterCapturePresetDevicesRoleDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterCapturePresetDevicesRoleDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterCapturePresetDevicesRoleDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -11938,6 +13378,11 @@ func (p *AudioServiceProxy) UnregisterCapturePresetDevicesRoleDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterCapturePresetDevicesRoleDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterCapturePresetDevicesRoleDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -11998,12 +13443,22 @@ func (p *AudioServiceProxy) AdjustStreamVolumeForUid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolumeForUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolumeForUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustStreamVolumeForUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -12077,12 +13532,22 @@ func (p *AudioServiceProxy) AdjustSuggestedStreamVolumeForUid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustSuggestedStreamVolumeForUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustSuggestedStreamVolumeForUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustSuggestedStreamVolumeForUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -12156,12 +13621,22 @@ func (p *AudioServiceProxy) SetStreamVolumeForUid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolumeForUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolumeForUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetStreamVolumeForUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -12229,12 +13704,22 @@ func (p *AudioServiceProxy) AdjustVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(direction)
@@ -12279,12 +13764,22 @@ func (p *AudioServiceProxy) AdjustSuggestedStreamVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustSuggestedStreamVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAdjustSuggestedStreamVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAdjustSuggestedStreamVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(direction)
@@ -12330,12 +13825,22 @@ func (p *AudioServiceProxy) IsMusicActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsMusicActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsMusicActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsMusicActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(remotely)
@@ -12391,12 +13896,22 @@ func (p *AudioServiceProxy) GetDeviceMaskForStream(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceMaskForStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceMaskForStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDeviceMaskForStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(streamType)
@@ -12451,12 +13966,22 @@ func (p *AudioServiceProxy) GetAvailableCommunicationDeviceIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAvailableCommunicationDeviceIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAvailableCommunicationDeviceIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetAvailableCommunicationDeviceIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -12523,6 +14048,11 @@ func (p *AudioServiceProxy) SetCommunicationDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetCommunicationDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetCommunicationDevice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -12603,12 +14133,22 @@ func (p *AudioServiceProxy) GetCommunicationDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetCommunicationDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetCommunicationDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetCommunicationDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -12661,6 +14201,11 @@ func (p *AudioServiceProxy) RegisterCommunicationDeviceDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ICommunicationDeviceDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterCommunicationDeviceDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterCommunicationDeviceDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -12735,6 +14280,11 @@ func (p *AudioServiceProxy) UnregisterCommunicationDeviceDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterCommunicationDeviceDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterCommunicationDeviceDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -12787,12 +14337,22 @@ func (p *AudioServiceProxy) AreNavigationRepeatSoundEffectsEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAreNavigationRepeatSoundEffectsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAreNavigationRepeatSoundEffectsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAreNavigationRepeatSoundEffectsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -12845,12 +14405,22 @@ func (p *AudioServiceProxy) SetNavigationRepeatSoundEffectsEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetNavigationRepeatSoundEffectsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetNavigationRepeatSoundEffectsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetNavigationRepeatSoundEffectsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -12889,12 +14459,22 @@ func (p *AudioServiceProxy) IsHomeSoundEffectEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHomeSoundEffectEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHomeSoundEffectEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsHomeSoundEffectEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -12947,12 +14527,22 @@ func (p *AudioServiceProxy) SetHomeSoundEffectEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetHomeSoundEffectEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetHomeSoundEffectEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetHomeSoundEffectEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -12993,12 +14583,22 @@ func (p *AudioServiceProxy) SetAdditionalOutputDeviceDelay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetAdditionalOutputDeviceDelay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetAdditionalOutputDeviceDelay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetAdditionalOutputDeviceDelay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13063,12 +14663,22 @@ func (p *AudioServiceProxy) GetAdditionalOutputDeviceDelay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAdditionalOutputDeviceDelay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAdditionalOutputDeviceDelay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetAdditionalOutputDeviceDelay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13130,12 +14740,22 @@ func (p *AudioServiceProxy) GetMaxAdditionalOutputDeviceDelay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetMaxAdditionalOutputDeviceDelay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetMaxAdditionalOutputDeviceDelay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetMaxAdditionalOutputDeviceDelay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13205,6 +14825,11 @@ func (p *AudioServiceProxy) RequestAudioFocusForTest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioAttributes;", "I", "Landroid/os/IBinder;", "Landroid/media/IAudioFocusDispatcher;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRequestAudioFocusForTest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRequestAudioFocusForTest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -13321,6 +14946,11 @@ func (p *AudioServiceProxy) AbandonAudioFocusForTest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAbandonAudioFocusForTest, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAbandonAudioFocusForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -13413,12 +15043,22 @@ func (p *AudioServiceProxy) GetFadeOutDurationOnFocusLossMillis(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFadeOutDurationOnFocusLossMillis, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFadeOutDurationOnFocusLossMillis, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFadeOutDurationOnFocusLossMillis, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -13479,12 +15119,22 @@ func (p *AudioServiceProxy) GetFocusDuckedUidsForTest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusDuckedUidsForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusDuckedUidsForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFocusDuckedUidsForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -13545,12 +15195,22 @@ func (p *AudioServiceProxy) GetFocusFadeOutDurationForTest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusFadeOutDurationForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusFadeOutDurationForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFocusFadeOutDurationForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -13602,12 +15262,22 @@ func (p *AudioServiceProxy) GetFocusUnmuteDelayAfterFadeOutForTest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusUnmuteDelayAfterFadeOutForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusUnmuteDelayAfterFadeOutForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFocusUnmuteDelayAfterFadeOutForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -13661,6 +15331,11 @@ func (p *AudioServiceProxy) EnterAudioFocusFreezeForTest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceEnterAudioFocusFreezeForTest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceEnterAudioFocusFreezeForTest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -13757,6 +15432,11 @@ func (p *AudioServiceProxy) ExitAudioFocusFreezeForTest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceExitAudioFocusFreezeForTest, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceExitAudioFocusFreezeForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -13835,6 +15515,11 @@ func (p *AudioServiceProxy) RegisterModeDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterModeDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterModeDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -13908,6 +15593,11 @@ func (p *AudioServiceProxy) UnregisterModeDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterModeDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterModeDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -13960,12 +15650,22 @@ func (p *AudioServiceProxy) GetSpatializerImmersiveAudioLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerImmersiveAudioLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerImmersiveAudioLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerImmersiveAudioLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -14017,12 +15717,22 @@ func (p *AudioServiceProxy) IsSpatializerEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -14074,12 +15784,22 @@ func (p *AudioServiceProxy) IsSpatializerAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -14132,12 +15852,22 @@ func (p *AudioServiceProxy) IsSpatializerAvailableForDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerAvailableForDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerAvailableForDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsSpatializerAvailableForDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14199,12 +15929,22 @@ func (p *AudioServiceProxy) HasHeadTracker(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHasHeadTracker, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceHasHeadTracker, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceHasHeadTracker, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14267,12 +16007,22 @@ func (p *AudioServiceProxy) SetHeadTrackerEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetHeadTrackerEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetHeadTrackerEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetHeadTrackerEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -14332,12 +16082,22 @@ func (p *AudioServiceProxy) IsHeadTrackerEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHeadTrackerEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHeadTrackerEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsHeadTrackerEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14398,12 +16158,22 @@ func (p *AudioServiceProxy) IsHeadTrackerAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHeadTrackerAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsHeadTrackerAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsHeadTrackerAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -14457,6 +16227,11 @@ func (p *AudioServiceProxy) RegisterSpatializerHeadTrackerAvailableCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerHeadTrackerAvailableCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerHeadTrackerAvailableCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerHeadTrackerAvailableCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -14533,12 +16308,22 @@ func (p *AudioServiceProxy) SetSpatializerEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -14590,12 +16375,22 @@ func (p *AudioServiceProxy) CanBeSpatialized(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceCanBeSpatialized, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceCanBeSpatialized, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceCanBeSpatialized, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -14666,6 +16461,11 @@ func (p *AudioServiceProxy) RegisterSpatializerCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -14740,6 +16540,11 @@ func (p *AudioServiceProxy) UnregisterSpatializerCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterSpatializerCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterSpatializerCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -14812,6 +16617,11 @@ func (p *AudioServiceProxy) RegisterSpatializerHeadTrackingCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerHeadTrackingModeCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerHeadTrackingCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerHeadTrackingCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -14886,6 +16696,11 @@ func (p *AudioServiceProxy) UnregisterSpatializerHeadTrackingCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterSpatializerHeadTrackingCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterSpatializerHeadTrackingCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -14958,6 +16773,11 @@ func (p *AudioServiceProxy) RegisterHeadToSoundstagePoseCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerHeadToSoundStagePoseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterHeadToSoundstagePoseCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterHeadToSoundstagePoseCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -15032,6 +16852,11 @@ func (p *AudioServiceProxy) UnregisterHeadToSoundstagePoseCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterHeadToSoundstagePoseCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterHeadToSoundstagePoseCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -15103,12 +16928,22 @@ func (p *AudioServiceProxy) GetSpatializerCompatibleAudioDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerCompatibleAudioDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerCompatibleAudioDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerCompatibleAudioDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -15179,12 +17014,22 @@ func (p *AudioServiceProxy) AddSpatializerCompatibleAudioDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddSpatializerCompatibleAudioDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddSpatializerCompatibleAudioDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAddSpatializerCompatibleAudioDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15241,12 +17086,22 @@ func (p *AudioServiceProxy) RemoveSpatializerCompatibleAudioDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveSpatializerCompatibleAudioDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveSpatializerCompatibleAudioDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRemoveSpatializerCompatibleAudioDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -15303,12 +17158,22 @@ func (p *AudioServiceProxy) SetDesiredHeadTrackingMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDesiredHeadTrackingMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetDesiredHeadTrackingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetDesiredHeadTrackingMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -15358,12 +17223,22 @@ func (p *AudioServiceProxy) GetDesiredHeadTrackingMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDesiredHeadTrackingMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDesiredHeadTrackingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDesiredHeadTrackingMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -15415,12 +17290,22 @@ func (p *AudioServiceProxy) GetSupportedHeadTrackingModes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSupportedHeadTrackingModes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSupportedHeadTrackingModes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSupportedHeadTrackingModes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -15485,12 +17370,22 @@ func (p *AudioServiceProxy) GetActualHeadTrackingMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActualHeadTrackingMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActualHeadTrackingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetActualHeadTrackingMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -15543,12 +17438,22 @@ func (p *AudioServiceProxy) SetSpatializerGlobalTransform(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerGlobalTransform, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerGlobalTransform, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerGlobalTransform, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		if transform == nil {
@@ -15601,12 +17506,22 @@ func (p *AudioServiceProxy) RecenterHeadTracker(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRecenterHeadTracker, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRecenterHeadTracker, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRecenterHeadTracker, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -15644,12 +17559,22 @@ func (p *AudioServiceProxy) SetSpatializerParameter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetSpatializerParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(key)
@@ -15705,12 +17630,22 @@ func (p *AudioServiceProxy) GetSpatializerParameter(
 	if _err != nil {
 		return _outValue, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outValue, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(key)
@@ -15779,12 +17714,22 @@ func (p *AudioServiceProxy) GetSpatializerOutput(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerOutput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerOutput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetSpatializerOutput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -15837,6 +17782,11 @@ func (p *AudioServiceProxy) RegisterSpatializerOutputCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerOutputCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerOutputCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterSpatializerOutputCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -15911,6 +17861,11 @@ func (p *AudioServiceProxy) UnregisterSpatializerOutputCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterSpatializerOutputCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterSpatializerOutputCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -15982,12 +17937,22 @@ func (p *AudioServiceProxy) IsVolumeFixed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeFixed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeFixed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsVolumeFixed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -16039,12 +18004,22 @@ func (p *AudioServiceProxy) GetDefaultVolumeInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDefaultVolumeInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetDefaultVolumeInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetDefaultVolumeInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -16101,12 +18076,22 @@ func (p *AudioServiceProxy) IsPstnCallAudioInterceptable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsPstnCallAudioInterceptable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsPstnCallAudioInterceptable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsPstnCallAudioInterceptable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -16161,12 +18146,22 @@ func (p *AudioServiceProxy) MuteAwaitConnection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceMuteAwaitConnection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceMuteAwaitConnection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceMuteAwaitConnection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		if usagesToMute == nil {
@@ -16232,12 +18227,22 @@ func (p *AudioServiceProxy) CancelMuteAwaitConnection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceCancelMuteAwaitConnection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceCancelMuteAwaitConnection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceCancelMuteAwaitConnection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16282,12 +18287,22 @@ func (p *AudioServiceProxy) GetMutingExpectedDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetMutingExpectedDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetMutingExpectedDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetMutingExpectedDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -16346,6 +18361,11 @@ func (p *AudioServiceProxy) RegisterMuteAwaitConnectionDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IMuteAwaitConnectionCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterMuteAwaitConnectionDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterMuteAwaitConnectionDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -16423,12 +18443,22 @@ func (p *AudioServiceProxy) SetTestDeviceConnectionState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetTestDeviceConnectionState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetTestDeviceConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetTestDeviceConnectionState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -16489,6 +18519,11 @@ func (p *AudioServiceProxy) RegisterDeviceVolumeBehaviorDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/media/IDeviceVolumeBehaviorDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterDeviceVolumeBehaviorDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterDeviceVolumeBehaviorDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -16564,12 +18599,22 @@ func (p *AudioServiceProxy) GetFocusStack(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusStack, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFocusStack, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFocusStack, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -16641,6 +18686,11 @@ func (p *AudioServiceProxy) SendFocusLoss(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioFocusInfo;", "Landroid/media/audiopolicy/IAudioPolicyCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSendFocusLoss, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSendFocusLoss, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -16728,12 +18778,22 @@ func (p *AudioServiceProxy) AddAssistantServicesUids(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddAssistantServicesUids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddAssistantServicesUids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAddAssistantServicesUids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		if assistantUID == nil {
@@ -16798,12 +18858,22 @@ func (p *AudioServiceProxy) RemoveAssistantServicesUids(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveAssistantServicesUids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveAssistantServicesUids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRemoveAssistantServicesUids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		if assistantUID == nil {
@@ -16868,12 +18938,22 @@ func (p *AudioServiceProxy) SetActiveAssistantServiceUids(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetActiveAssistantServiceUids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetActiveAssistantServiceUids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetActiveAssistantServiceUids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		if activeUids == nil {
@@ -16937,12 +19017,22 @@ func (p *AudioServiceProxy) GetAssistantServicesUids(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAssistantServicesUids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetAssistantServicesUids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetAssistantServicesUids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -17007,12 +19097,22 @@ func (p *AudioServiceProxy) GetActiveAssistantServiceUids(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActiveAssistantServiceUids, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetActiveAssistantServiceUids, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetActiveAssistantServiceUids, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -17084,6 +19184,11 @@ func (p *AudioServiceProxy) RegisterDeviceVolumeDispatcherForAbsoluteVolume(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/media/IAudioDeviceVolumeDispatcher;", "Ljava/lang/String;", "Landroid/media/AudioDeviceAttributes;", "Ljava/util/List;", "Z", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterDeviceVolumeDispatcherForAbsoluteVolume, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterDeviceVolumeDispatcherForAbsoluteVolume, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -17200,12 +19305,22 @@ func (p *AudioServiceProxy) GetHalVersion(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetHalVersion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetHalVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetHalVersion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -17265,12 +19380,22 @@ func (p *AudioServiceProxy) SetPreferredMixerAttributes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredMixerAttributes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredMixerAttributes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetPreferredMixerAttributes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17345,12 +19470,22 @@ func (p *AudioServiceProxy) ClearPreferredMixerAttributes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceClearPreferredMixerAttributes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceClearPreferredMixerAttributes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceClearPreferredMixerAttributes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -17415,6 +19550,11 @@ func (p *AudioServiceProxy) RegisterPreferredMixerAttributesDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IPreferredMixerAttributesDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterPreferredMixerAttributesDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterPreferredMixerAttributesDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -17489,6 +19629,11 @@ func (p *AudioServiceProxy) UnregisterPreferredMixerAttributesDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterPreferredMixerAttributesDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterPreferredMixerAttributesDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -17541,12 +19686,22 @@ func (p *AudioServiceProxy) SupportsBluetoothVariableLatency(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSupportsBluetoothVariableLatency, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSupportsBluetoothVariableLatency, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSupportsBluetoothVariableLatency, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -17599,12 +19754,22 @@ func (p *AudioServiceProxy) SetBluetoothVariableLatencyEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothVariableLatencyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothVariableLatencyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetBluetoothVariableLatencyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -17654,12 +19819,22 @@ func (p *AudioServiceProxy) IsBluetoothVariableLatencyEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothVariableLatencyEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothVariableLatencyEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceIsBluetoothVariableLatencyEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -17712,6 +19887,11 @@ func (p *AudioServiceProxy) RegisterLoudnessCodecUpdatesDispatcher(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ILoudnessCodecUpdatesDispatcher;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterLoudnessCodecUpdatesDispatcher, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRegisterLoudnessCodecUpdatesDispatcher, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -17786,6 +19966,11 @@ func (p *AudioServiceProxy) UnregisterLoudnessCodecUpdatesDispatcher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterLoudnessCodecUpdatesDispatcher, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceUnregisterLoudnessCodecUpdatesDispatcher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -17858,12 +20043,22 @@ func (p *AudioServiceProxy) StartLoudnessCodecUpdates(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartLoudnessCodecUpdates, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStartLoudnessCodecUpdates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceStartLoudnessCodecUpdates, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -17903,12 +20098,22 @@ func (p *AudioServiceProxy) StopLoudnessCodecUpdates(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStopLoudnessCodecUpdates, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceStopLoudnessCodecUpdates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceStopLoudnessCodecUpdates, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -17950,12 +20155,22 @@ func (p *AudioServiceProxy) AddLoudnessCodecInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddLoudnessCodecInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceAddLoudnessCodecInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceAddLoudnessCodecInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -18008,12 +20223,22 @@ func (p *AudioServiceProxy) RemoveLoudnessCodecInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveLoudnessCodecInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceRemoveLoudnessCodecInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceRemoveLoudnessCodecInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -18062,12 +20287,22 @@ func (p *AudioServiceProxy) GetLoudnessParams(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetLoudnessParams, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetLoudnessParams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetLoudnessParams, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18134,12 +20369,22 @@ func (p *AudioServiceProxy) SetFadeManagerConfigurationForFocusLoss(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetFadeManagerConfigurationForFocusLoss, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceSetFadeManagerConfigurationForFocusLoss, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceSetFadeManagerConfigurationForFocusLoss, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -18200,12 +20445,22 @@ func (p *AudioServiceProxy) ClearFadeManagerConfigurationForFocusLoss(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceClearFadeManagerConfigurationForFocusLoss, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceClearFadeManagerConfigurationForFocusLoss, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceClearFadeManagerConfigurationForFocusLoss, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -18257,12 +20512,22 @@ func (p *AudioServiceProxy) GetFadeManagerConfigurationForFocusLoss(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFadeManagerConfigurationForFocusLoss, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceGetFadeManagerConfigurationForFocusLoss, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceGetFadeManagerConfigurationForFocusLoss, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 	} else {
@@ -18320,12 +20585,22 @@ func (p *AudioServiceProxy) ShouldNotificationSoundPlay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceShouldNotificationSoundPlay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAudioService+"."+MethodIAudioServiceShouldNotificationSoundPlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioService+"."+MethodIAudioServiceShouldNotificationSoundPlay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAudioService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

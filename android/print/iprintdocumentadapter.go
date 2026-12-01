@@ -69,6 +69,11 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterSetObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterSetObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,12 +126,22 @@ func (p *PrintDocumentAdapterProxy) Start(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	if _paramMap == nil {
 	} else {
@@ -167,6 +182,11 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintAttributes;", "Landroid/print/PrintAttributes;", "Landroid/print/ILayoutResultCallback;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterLayout, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterLayout, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -255,6 +275,11 @@ func (p *PrintDocumentAdapterProxy) Write(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterWrite, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -336,12 +361,22 @@ func (p *PrintDocumentAdapterProxy) Finish(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	if _paramMap == nil {
 	} else {
@@ -378,12 +413,22 @@ func (p *PrintDocumentAdapterProxy) Kill(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintDocumentAdapter+"."+MethodIPrintDocumentAdapterKill, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	if _paramMap == nil {
 		_data.WriteString16(reason)

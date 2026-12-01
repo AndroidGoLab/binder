@@ -55,12 +55,22 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITracingServiceProxy)
 	if _paramMap == nil {
 		_data.WriteBool(sessionStolen)
@@ -100,12 +110,22 @@ func (p *TracingServiceProxyProxy) ReportTrace(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITracingServiceProxy)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

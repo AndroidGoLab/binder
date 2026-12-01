@@ -70,12 +70,22 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	if _paramMap == nil {
 		_data.WriteBool(animateSmartspace)
@@ -139,12 +149,22 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	if _paramMap == nil {
 		_data.WriteFloat32(amount)
@@ -189,12 +209,22 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	if _paramMap == nil {
 		_data.WriteBool(unlocked)
@@ -240,12 +270,22 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	if _paramMap == nil {
 		_data.WriteInt32(selectedPage)
@@ -285,12 +325,22 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	if _paramMap == nil {
 		_data.WriteInt32(visibility)
@@ -340,12 +390,22 @@ func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 	if _paramMap == nil {
 	} else {

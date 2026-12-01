@@ -69,12 +69,22 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
 	if _paramMap == nil {
 	} else {
@@ -132,12 +142,22 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	if _err != nil {
 		return _result, _outMacedPublicKey, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outMacedPublicKey, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
 	if _paramMap == nil {
 		_data.WriteBool(testMode)
@@ -227,12 +247,22 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	if _err != nil {
 		return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
 	if _paramMap == nil {
 		_data.WriteBool(testMode)
@@ -385,12 +415,22 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
 	if _paramMap == nil {
 		{

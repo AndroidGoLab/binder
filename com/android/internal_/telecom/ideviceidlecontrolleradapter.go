@@ -54,6 +54,13 @@ func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleControllerAdapter+"."+MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleControllerAdapter+"."+MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -61,6 +68,9 @@ func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleControllerAdapter+"."+MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleControllerAdapter)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

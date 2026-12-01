@@ -104,12 +104,22 @@ func (p *WallpaperEngineProxy) SetDesiredSize(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDesiredSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDesiredSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDesiredSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteInt32(width)
@@ -152,12 +162,22 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDisplayPadding, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDisplayPadding, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDisplayPadding, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -203,12 +223,22 @@ func (p *WallpaperEngineProxy) SetVisibility(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetVisibility, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetVisibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetVisibility, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteBool(visible)
@@ -247,12 +277,22 @@ func (p *WallpaperEngineProxy) OnScreenTurningOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurningOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurningOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurningOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 	} else {
@@ -288,12 +328,22 @@ func (p *WallpaperEngineProxy) OnScreenTurnedOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurnedOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurnedOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurnedOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 	} else {
@@ -331,12 +381,22 @@ func (p *WallpaperEngineProxy) SetInAmbientMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetInAmbientMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetInAmbientMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetInAmbientMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteBool(inAmbientDisplay)
@@ -379,12 +439,22 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchPointer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchPointer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchPointer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -434,6 +504,11 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchWallpaperCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchWallpaperCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -501,12 +576,22 @@ func (p *WallpaperEngineProxy) RequestWallpaperColors(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRequestWallpaperColors, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRequestWallpaperColors, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRequestWallpaperColors, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 	} else {
@@ -542,12 +627,22 @@ func (p *WallpaperEngineProxy) Destroy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDestroy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDestroy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDestroy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 	} else {
@@ -584,12 +679,22 @@ func (p *WallpaperEngineProxy) SetZoomOut(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetZoomOut, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetZoomOut, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetZoomOut, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteFloat32(scale)
@@ -629,12 +734,22 @@ func (p *WallpaperEngineProxy) ResizePreview(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineResizePreview, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineResizePreview, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineResizePreview, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -680,12 +795,22 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRemoveLocalColorsAreas, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRemoveLocalColorsAreas, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRemoveLocalColorsAreas, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		if regions == nil {
@@ -745,12 +870,22 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineAddLocalColorsAreas, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineAddLocalColorsAreas, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineAddLocalColorsAreas, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		if regions == nil {
@@ -809,12 +944,22 @@ func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineMirrorSurfaceControl, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineMirrorSurfaceControl, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineMirrorSurfaceControl, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 	} else {
@@ -872,12 +1017,22 @@ func (p *WallpaperEngineProxy) ApplyDimming(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineApplyDimming, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineApplyDimming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineApplyDimming, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteFloat32(dimAmount)
@@ -917,12 +1072,22 @@ func (p *WallpaperEngineProxy) SetWallpaperFlags(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetWallpaperFlags, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetWallpaperFlags, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetWallpaperFlags, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	if _paramMap == nil {
 		_data.WriteInt32(which)

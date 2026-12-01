@@ -138,12 +138,22 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(stream)
@@ -201,12 +211,22 @@ func (p *GsiServiceProxy) GetInstallProgress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -265,12 +285,22 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(stream)
@@ -329,12 +359,22 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteInt64(bytes)
@@ -391,12 +431,22 @@ func (p *GsiServiceProxy) EnableGsi(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteBool(oneShot)
@@ -458,6 +508,11 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -516,12 +571,22 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -573,12 +638,22 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -630,12 +705,22 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -687,12 +772,22 @@ func (p *GsiServiceProxy) RemoveGsi(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -746,6 +841,11 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -798,12 +898,22 @@ func (p *GsiServiceProxy) DisableGsi(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -855,12 +965,22 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -912,12 +1032,22 @@ func (p *GsiServiceProxy) IsGsiRunning(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -969,12 +1099,22 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1026,12 +1166,22 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1083,12 +1233,22 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1154,12 +1314,22 @@ func (p *GsiServiceProxy) OpenInstall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteString16(installDir)
@@ -1214,12 +1384,22 @@ func (p *GsiServiceProxy) CloseInstall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1274,12 +1454,22 @@ func (p *GsiServiceProxy) CreatePartition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1340,12 +1530,22 @@ func (p *GsiServiceProxy) ClosePartition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1398,12 +1598,22 @@ func (p *GsiServiceProxy) ZeroPartition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1459,6 +1669,11 @@ func (p *GsiServiceProxy) OpenImageService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1535,12 +1750,22 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1592,12 +1817,22 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {
@@ -1680,12 +1915,22 @@ func (p *GsiServiceProxy) SuggestScratchSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 	if _paramMap == nil {
 	} else {

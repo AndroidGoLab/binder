@@ -66,12 +66,22 @@ func (p *OtaDexoptProxy) Prepare(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 	if _paramMap == nil {
 	} else {
@@ -118,12 +128,22 @@ func (p *OtaDexoptProxy) Cleanup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 	if _paramMap == nil {
 	} else {
@@ -170,12 +190,22 @@ func (p *OtaDexoptProxy) IsDone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 	if _paramMap == nil {
 	} else {
@@ -227,12 +257,22 @@ func (p *OtaDexoptProxy) GetProgress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 	if _paramMap == nil {
 	} else {
@@ -284,12 +324,22 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 	if _paramMap == nil {
 	} else {
@@ -336,12 +386,22 @@ func (p *OtaDexoptProxy) NextDexoptCommand(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 	if _paramMap == nil {
 	} else {

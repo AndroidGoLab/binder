@@ -69,6 +69,11 @@ func (p *MediaHTTPConnectionProxy) Connect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -145,12 +150,22 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	if _paramMap == nil {
 	} else {
@@ -199,12 +214,22 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	if _paramMap == nil {
 		_data.WriteInt64(offset)
@@ -262,12 +287,22 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	if _paramMap == nil {
 	} else {
@@ -319,12 +354,22 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	if _paramMap == nil {
 	} else {
@@ -376,12 +421,22 @@ func (p *MediaHTTPConnectionProxy) GetUri(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 	if _paramMap == nil {
 	} else {

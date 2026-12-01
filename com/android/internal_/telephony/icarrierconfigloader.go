@@ -71,6 +71,13 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -78,6 +85,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -141,6 +151,13 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -148,6 +165,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -216,12 +236,22 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -284,12 +314,22 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -341,12 +381,22 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(phoneId)
@@ -399,12 +449,22 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 	} else {
@@ -458,6 +518,13 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -465,6 +532,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)

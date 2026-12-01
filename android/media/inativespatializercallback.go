@@ -56,12 +56,22 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnLevelChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnLevelChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnLevelChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINativeSpatializerCallback)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(level))
@@ -101,12 +111,22 @@ func (p *NativeSpatializerCallbackProxy) OnOutputChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnOutputChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnOutputChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINativeSpatializerCallback+"."+MethodINativeSpatializerCallbackOnOutputChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINativeSpatializerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(output)

@@ -76,12 +76,22 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionUpdateTargetWorkDuration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 		_data.WriteInt64(targetDurationNanos)
@@ -121,12 +131,22 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionReportActualWorkDuration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 		{
@@ -181,12 +201,22 @@ func (p *PowerHintSessionProxy) Pause(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionPause, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 	} else {
@@ -222,12 +252,22 @@ func (p *PowerHintSessionProxy) Resume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionResume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 	} else {
@@ -263,12 +303,22 @@ func (p *PowerHintSessionProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 	} else {
@@ -305,12 +355,22 @@ func (p *PowerHintSessionProxy) SendHint(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSendHint, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(hint))
@@ -350,12 +410,22 @@ func (p *PowerHintSessionProxy) SetThreads(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetThreads, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 		{
@@ -417,12 +487,22 @@ func (p *PowerHintSessionProxy) SetMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionSetMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
@@ -464,12 +544,22 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerHintSession+"."+MethodIPowerHintSessionGetSessionConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 	if _paramMap == nil {
 	} else {

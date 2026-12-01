@@ -54,6 +54,11 @@ func (p *TextToSpeechManagerProxy) CreateSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechManager+"."+MethodITextToSpeechManagerCreateSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechManager+"."+MethodITextToSpeechManagerCreateSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {

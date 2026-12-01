@@ -277,12 +277,22 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandNotificationsPanel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandNotificationsPanel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandNotificationsPanel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -329,12 +339,22 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceCollapsePanels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceCollapsePanels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceCollapsePanels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -381,12 +401,22 @@ func (p *StatusBarServiceProxy) TogglePanel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceTogglePanel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceTogglePanel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceTogglePanel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -436,6 +466,11 @@ func (p *StatusBarServiceProxy) Disable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -517,6 +552,11 @@ func (p *StatusBarServiceProxy) DisableForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisableForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisableForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -603,6 +643,11 @@ func (p *StatusBarServiceProxy) Disable2(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -683,6 +728,11 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2ForUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDisable2ForUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -766,6 +816,11 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetDisableFlags, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetDisableFlags, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -865,12 +920,22 @@ func (p *StatusBarServiceProxy) SetIcon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIcon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIcon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIcon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(slot)
@@ -934,12 +999,22 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIconVisibility, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIconVisibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetIconVisibility, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(slot)
@@ -993,12 +1068,22 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemoveIcon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemoveIcon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemoveIcon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(slot)
@@ -1053,6 +1138,11 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "I", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetImeWindowStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetImeWindowStatus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1138,12 +1228,22 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandSettingsPanel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandSettingsPanel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceExpandSettingsPanel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(subPanel)
@@ -1194,6 +1294,11 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/statusbar/IStatusBar;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterStatusBar, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterStatusBar, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1278,12 +1383,22 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelRevealed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelRevealed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelRevealed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteBool(clearNotificationEffects)
@@ -1336,12 +1451,22 @@ func (p *StatusBarServiceProxy) OnPanelHidden(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnPanelHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -1388,12 +1513,22 @@ func (p *StatusBarServiceProxy) ClearNotificationEffects(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearNotificationEffects, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearNotificationEffects, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearNotificationEffects, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -1431,12 +1566,22 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClick, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClick, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClick, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -1500,12 +1645,22 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationActionClick, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationActionClick, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationActionClick, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -1585,6 +1740,13 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationError, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1592,6 +1754,9 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1659,6 +1824,13 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnClearAllNotifications, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnClearAllNotifications, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1666,6 +1838,9 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnClearAllNotifications, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1720,6 +1895,13 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClear, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClear, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1727,6 +1909,9 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationClear, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -1799,12 +1984,22 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationVisibilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationVisibilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationVisibilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		if newlyVisibleKeys == nil {
@@ -1901,12 +2096,22 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationExpansionChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationExpansionChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationExpansionChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -1966,12 +2171,22 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationDirectReplied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationDirectReplied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationDirectReplied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -2026,12 +2241,22 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -2098,6 +2323,11 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/CharSequence;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartReplySent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSmartReplySent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2179,12 +2409,22 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSettingsViewed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSettingsViewed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationSettingsViewed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -2237,12 +2477,22 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationBubbleChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationBubbleChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationBubbleChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -2300,12 +2550,22 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBubbleMetadataFlagChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBubbleMetadataFlagChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBubbleMetadataFlagChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -2359,12 +2619,22 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideCurrentInputMethodForBubbles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideCurrentInputMethodForBubbles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideCurrentInputMethodForBubbles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2418,6 +2688,11 @@ func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGrantInlineReplyUriPermission, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGrantInlineReplyUriPermission, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2508,12 +2783,22 @@ func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearInlineReplyUriPermissions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearInlineReplyUriPermissions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClearInlineReplyUriPermissions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(key)
@@ -2554,6 +2839,11 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationFeedbackReceived, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnNotificationFeedbackReceived, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2631,12 +2921,22 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsShown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsShown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsShown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -2683,12 +2983,22 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnGlobalActionsHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -2735,12 +3045,22 @@ func (p *StatusBarServiceProxy) Shutdown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShutdown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShutdown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShutdown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -2788,12 +3108,22 @@ func (p *StatusBarServiceProxy) Reboot(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceReboot, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceReboot, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceReboot, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteBool(safeMode)
@@ -2843,12 +3173,22 @@ func (p *StatusBarServiceProxy) Restart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRestart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRestart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRestart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -2896,12 +3236,22 @@ func (p *StatusBarServiceProxy) AddTile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceAddTile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceAddTile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceAddTile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2958,12 +3308,22 @@ func (p *StatusBarServiceProxy) RemTile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemTile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemTile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRemTile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3020,12 +3380,22 @@ func (p *StatusBarServiceProxy) ClickTile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceClickTile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceClickTile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceClickTile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3082,12 +3452,22 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceHandleSystemKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceHandleSystemKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHandleSystemKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3143,12 +3523,22 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetLastSystemKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetLastSystemKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetLastSystemKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -3201,12 +3591,22 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEnterExitToast, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEnterExitToast, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEnterExitToast, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteBool(entering)
@@ -3256,12 +3656,22 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEscapeToast, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEscapeToast, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowPinningEscapeToast, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -3315,6 +3725,11 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/PromptInfo;", "Landroid/hardware/biometrics/IBiometricSysuiReceiver;", "[I", "Z", "Z", "I", "J", "Ljava/lang/String;", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowAuthenticationDialog, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowAuthenticationDialog, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3433,12 +3848,22 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricAuthenticated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricAuthenticated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricAuthenticated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(modality)
@@ -3490,12 +3915,22 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricHelp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricHelp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricHelp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(modality)
@@ -3551,12 +3986,22 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnBiometricError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(modality)
@@ -3613,12 +4058,22 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideAuthenticationDialog, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideAuthenticationDialog, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceHideAuthenticationDialog, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt64(requestId)
@@ -3669,6 +4124,11 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/IBiometricContextListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetBiometicContextListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetBiometicContextListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3743,6 +4203,11 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetUdfpsRefreshRateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetUdfpsRefreshRateCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3814,12 +4279,22 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowInattentiveSleepWarning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowInattentiveSleepWarning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowInattentiveSleepWarning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -3867,12 +4342,22 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDismissInattentiveSleepWarning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceDismissInattentiveSleepWarning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceDismissInattentiveSleepWarning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteBool(animated)
@@ -3922,12 +4407,22 @@ func (p *StatusBarServiceProxy) StartTracing(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceStartTracing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceStartTracing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceStartTracing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -3974,12 +4469,22 @@ func (p *StatusBarServiceProxy) StopTracing(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceStopTracing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceStopTracing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceStopTracing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -4026,12 +4531,22 @@ func (p *StatusBarServiceProxy) IsTracing(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceIsTracing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceIsTracing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceIsTracing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -4084,12 +4599,22 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSuppressAmbientDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSuppressAmbientDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSuppressAmbientDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteBool(suppress)
@@ -4140,6 +4665,13 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestTileServiceListeningState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestTileServiceListeningState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4147,6 +4679,9 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestTileServiceListeningState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4209,6 +4744,11 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Ljava/lang/CharSequence;", "Landroid/graphics/drawable/Icon;", "I", "Lcom/android/internal/statusbar/IAddTileResultCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestAddTile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRequestAddTile, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4307,12 +4847,22 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceCancelRequestAddTile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceCancelRequestAddTile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceCancelRequestAddTile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4363,12 +4913,22 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetNavBarMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetNavBarMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceSetNavBarMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(navBarMode)
@@ -4418,12 +4978,22 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetNavBarMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetNavBarMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceGetNavBarMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 	} else {
@@ -4477,6 +5047,11 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/statusbar/ISessionListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterSessionListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterSessionListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4555,6 +5130,11 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterSessionListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterSessionListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4631,12 +5211,22 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionType)
@@ -4697,12 +5287,22 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionEnded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionEnded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceOnSessionEnded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionType)
@@ -4764,6 +5364,11 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/MediaRoute2Info;", "Lcom/android/internal/statusbar/IUndoMediaTransferCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4852,6 +5457,11 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/MediaRoute2Info;", "Landroid/graphics/drawable/Icon;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4943,6 +5553,11 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5016,6 +5631,11 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5088,12 +5708,22 @@ func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowRearDisplayDialog, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowRearDisplayDialog, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarService+"."+MethodIStatusBarServiceShowRearDisplayDialog, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 	if _paramMap == nil {
 		_data.WriteInt32(currentBaseState)

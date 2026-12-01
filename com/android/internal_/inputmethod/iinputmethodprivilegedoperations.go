@@ -104,12 +104,22 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(vis)
@@ -152,6 +162,11 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportStartInputAsync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportStartInputAsync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -208,6 +223,11 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -276,12 +296,22 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteBool(fullscreen)
@@ -322,12 +352,22 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -378,6 +418,11 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/view/inputmethod/InputMethodSubtype;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -449,12 +494,22 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsHideMySoftInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -518,12 +573,22 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShowMySoftInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -585,12 +650,22 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -633,12 +708,22 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -685,12 +770,22 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteBool(onlyCurrentIme)
@@ -739,12 +834,22 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -789,12 +894,22 @@ func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 	} else {
@@ -833,6 +948,11 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z", "Landroid/view/inputmethod/ImeTracker$Token;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -900,12 +1020,22 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(requestId)
@@ -948,12 +1078,22 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(requestId)
@@ -993,12 +1133,22 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethodPrivilegedOperations+"."+MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	if _paramMap == nil {
 		_data.WriteInt32(direction)

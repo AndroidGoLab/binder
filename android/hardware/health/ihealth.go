@@ -100,6 +100,11 @@ func (p *HealthProxy) RegisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthRegisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,6 +178,11 @@ func (p *HealthProxy) UnregisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthUnregisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthUnregisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -244,12 +254,22 @@ func (p *HealthProxy) Update(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -296,12 +316,22 @@ func (p *HealthProxy) GetChargeCounterUah(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -353,12 +383,22 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -410,12 +450,22 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -467,12 +517,22 @@ func (p *HealthProxy) GetCapacity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCapacity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCapacity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetCapacity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -524,12 +584,22 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -581,12 +651,22 @@ func (p *HealthProxy) GetChargeStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargeStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -639,12 +719,22 @@ func (p *HealthProxy) GetStorageInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetStorageInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -714,12 +804,22 @@ func (p *HealthProxy) GetDiskStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetDiskStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -789,12 +889,22 @@ func (p *HealthProxy) GetHealthInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetHealthInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -852,12 +962,22 @@ func (p *HealthProxy) SetChargingPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(in_value))
@@ -907,12 +1027,22 @@ func (p *HealthProxy) GetChargingPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {
@@ -965,12 +1095,22 @@ func (p *HealthProxy) GetBatteryHealthData(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHealth)
 	if _paramMap == nil {
 	} else {

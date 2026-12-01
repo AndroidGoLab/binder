@@ -70,6 +70,13 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -77,6 +84,9 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -136,6 +146,13 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -143,6 +160,9 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -199,12 +219,22 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -261,12 +291,22 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -319,6 +359,13 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -326,6 +373,9 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -394,6 +444,13 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -401,6 +458,9 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -491,12 +551,22 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 	if _paramMap == nil {
 	} else {

@@ -61,12 +61,22 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerGetOneTouchRecordSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiRecordListener)
 	if _paramMap == nil {
 		_data.WriteInt32(recorderAddress)
@@ -123,12 +133,22 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnOneTouchRecordResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnOneTouchRecordResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnOneTouchRecordResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiRecordListener)
 	if _paramMap == nil {
 		_data.WriteInt32(recorderAddress)
@@ -183,12 +203,22 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnTimerRecordingResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnTimerRecordingResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnTimerRecordingResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiRecordListener)
 	if _paramMap == nil {
 		_data.WriteInt32(recorderAddress)
@@ -243,12 +273,22 @@ func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnClearTimerRecordingResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnClearTimerRecordingResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiRecordListener+"."+MethodIHdmiRecordListenerOnClearTimerRecordingResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiRecordListener)
 	if _paramMap == nil {
 		_data.WriteInt32(recorderAddress)

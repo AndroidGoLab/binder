@@ -13,7 +13,8 @@ func TestTransport_ActiveTable(t *testing.T) {
 			"doThing": binder.FirstCallTransaction + 0,
 		},
 	}
-	tr := &Transport{table: table}
-	got := tr.ActiveTable()
+	tr := &Transport{supplemental: table}
+	got, err := tr.ActiveTable(t.Context())
+	assert.NoError(t, err)
 	assert.Equal(t, binder.FirstCallTransaction, got.Resolve("android.app.IFoo", "doThing"))
 }

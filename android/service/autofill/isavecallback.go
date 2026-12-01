@@ -57,6 +57,11 @@ func (p *SaveCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISaveCallback+"."+MethodISaveCallbackOnSuccess, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISaveCallback+"."+MethodISaveCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,6 +136,11 @@ func (p *SaveCallbackProxy) OnFailure(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISaveCallback+"."+MethodISaveCallbackOnFailure, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISaveCallback+"."+MethodISaveCallbackOnFailure, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

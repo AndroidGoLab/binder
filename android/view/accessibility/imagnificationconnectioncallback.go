@@ -69,12 +69,22 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -124,12 +134,22 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -173,12 +193,22 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -229,12 +259,22 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -280,12 +320,22 @@ func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -325,12 +375,22 @@ func (p *MagnificationConnectionCallbackProxy) OnMove(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)

@@ -63,6 +63,11 @@ func (p *RemoteTransitionProxy) StartAnimation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionStartAnimation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionStartAnimation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -145,6 +150,11 @@ func (p *RemoteTransitionProxy) MergeAnimation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/window/TransitionInfo;", "Landroid/view/SurfaceControl$Transaction;", "Landroid/os/IBinder;", "Landroid/window/IRemoteTransitionFinishedCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionMergeAnimation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionMergeAnimation, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -232,6 +242,11 @@ func (p *RemoteTransitionProxy) OnTransitionConsumed(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionOnTransitionConsumed, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteTransition+"."+MethodIRemoteTransitionOnTransitionConsumed, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

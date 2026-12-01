@@ -54,12 +54,22 @@ func (p *InputSurfaceConnectionProxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputSurfaceConnection+"."+MethodIInputSurfaceConnectionDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputSurfaceConnection+"."+MethodIInputSurfaceConnectionDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurfaceConnection+"."+MethodIInputSurfaceConnectionDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputSurfaceConnection)
 	if _paramMap == nil {
 	} else {
@@ -106,12 +116,22 @@ func (p *InputSurfaceConnectionProxy) SignalEndOfStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputSurfaceConnection+"."+MethodIInputSurfaceConnectionSignalEndOfStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputSurfaceConnection+"."+MethodIInputSurfaceConnectionSignalEndOfStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurfaceConnection+"."+MethodIInputSurfaceConnectionSignalEndOfStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputSurfaceConnection)
 	if _paramMap == nil {
 	} else {

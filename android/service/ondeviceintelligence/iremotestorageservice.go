@@ -59,12 +59,22 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteStorageService)
 	if _paramMap == nil {
 		_data.WriteString16(filePath)
@@ -114,6 +124,11 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteStorageService+"."+MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

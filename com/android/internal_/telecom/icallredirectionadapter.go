@@ -59,12 +59,22 @@ func (p *CallRedirectionAdapterProxy) CancelCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterCancelCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 	if _paramMap == nil {
 	} else {
@@ -100,12 +110,22 @@ func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterPlaceCallUnmodified, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 	if _paramMap == nil {
 	} else {
@@ -144,6 +164,11 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Landroid/telecom/PhoneAccountHandle;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterRedirectCall, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICallRedirectionAdapter+"."+MethodICallRedirectionAdapterRedirectCall, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

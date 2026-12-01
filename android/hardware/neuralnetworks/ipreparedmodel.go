@@ -75,12 +75,22 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronously, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -161,6 +171,11 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[Landroid/os/ParcelFileDescriptor;", "Z", "J", "J", "J"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFenced, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -271,6 +286,11 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelConfigureExecutionBurst, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -345,6 +365,11 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "Landroid/hardware/neuralnetworks/ExecutionConfig;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelCreateReusableExecution, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -439,12 +464,22 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteSynchronouslyWithConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -527,6 +562,11 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[Landroid/os/ParcelFileDescriptor;", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreparedModel+"."+MethodIPreparedModelExecuteFencedWithConfig, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

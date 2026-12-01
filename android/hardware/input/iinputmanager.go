@@ -268,12 +268,22 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -326,6 +336,11 @@ func (p *InputManagerProxy) GetInputDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -404,12 +419,22 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -475,12 +500,22 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -536,12 +571,22 @@ func (p *InputManagerProxy) EnableInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -592,12 +637,22 @@ func (p *InputManagerProxy) DisableInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -651,12 +706,22 @@ func (p *InputManagerProxy) HasKeys(
 	if _err != nil {
 		return _result, _outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerHasKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -780,12 +845,22 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -844,6 +919,11 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -922,12 +1002,22 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -980,12 +1070,22 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(speed)
@@ -1037,12 +1137,22 @@ func (p *InputManagerProxy) InjectInputEvent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1109,12 +1219,22 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1182,12 +1302,22 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1255,12 +1385,22 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(inputDeviceDescriptor)
@@ -1326,12 +1466,22 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(inputDeviceDescriptor)
@@ -1393,12 +1543,22 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -1469,12 +1629,22 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1554,12 +1724,22 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(keyboardLayoutDescriptor)
@@ -1620,12 +1800,22 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1688,12 +1878,22 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1753,12 +1953,22 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1834,12 +2044,22 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1900,12 +2120,22 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1967,6 +2197,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2078,6 +2313,11 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2179,6 +2419,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2300,12 +2545,22 @@ func (p *InputManagerProxy) RemapModifierKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(fromKey)
@@ -2358,12 +2613,22 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -2410,12 +2675,22 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -2484,6 +2759,11 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IInputDevicesChangedListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2556,12 +2836,22 @@ func (p *InputManagerProxy) IsInTabletMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -2614,6 +2904,11 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/ITabletModeChangedListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2686,12 +2981,22 @@ func (p *InputManagerProxy) IsMicMuted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -2746,6 +3051,11 @@ func (p *InputManagerProxy) Vibrate(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/VibrationEffect;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrate, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrate, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2834,6 +3144,11 @@ func (p *InputManagerProxy) VibrateCombined(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2920,6 +3235,11 @@ func (p *InputManagerProxy) CancelVibrate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2995,12 +3315,22 @@ func (p *InputManagerProxy) GetVibratorIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -3069,12 +3399,22 @@ func (p *InputManagerProxy) IsVibrating(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -3131,6 +3471,11 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IVibratorStateListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3214,6 +3559,11 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3294,12 +3644,22 @@ func (p *InputManagerProxy) GetBatteryState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -3360,12 +3720,22 @@ func (p *InputManagerProxy) SetPointerIconType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(typeId)
@@ -3416,12 +3786,22 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3482,6 +3862,11 @@ func (p *InputManagerProxy) SetPointerIcon(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/PointerIcon;", "I", "I", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3580,6 +3965,11 @@ func (p *InputManagerProxy) RequestPointerCapture(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3638,6 +4028,11 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3728,12 +4123,22 @@ func (p *InputManagerProxy) AddPortAssociation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(inputPort)
@@ -3787,12 +4192,22 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(inputPort)
@@ -3844,12 +4259,22 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(inputPort)
@@ -3903,12 +4328,22 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteString16(inputPort)
@@ -3959,12 +4394,22 @@ func (p *InputManagerProxy) GetSensorList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -4038,6 +4483,11 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IInputSensorEventListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4117,6 +4567,11 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4192,12 +4647,22 @@ func (p *InputManagerProxy) EnableSensor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -4263,12 +4728,22 @@ func (p *InputManagerProxy) DisableSensor(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -4323,12 +4798,22 @@ func (p *InputManagerProxy) FlushSensor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -4387,12 +4872,22 @@ func (p *InputManagerProxy) GetLights(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetLights, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -4467,12 +4962,22 @@ func (p *InputManagerProxy) GetLightState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetLightState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -4539,6 +5044,11 @@ func (p *InputManagerProxy) SetLightStates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I", "[Landroid/hardware/lights/LightState;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4658,6 +5168,11 @@ func (p *InputManagerProxy) OpenLightSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4738,6 +5253,11 @@ func (p *InputManagerProxy) CloseLightSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4812,12 +5332,22 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 	} else {
@@ -4866,6 +5396,11 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/input/IInputDeviceBatteryListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4944,6 +5479,11 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5019,12 +5559,22 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -5080,6 +5630,11 @@ func (p *InputManagerProxy) PilferPointers(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5154,6 +5709,11 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5227,6 +5787,11 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5299,12 +5864,22 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -5365,6 +5940,11 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IStickyModifierStateListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5438,6 +6018,11 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IStickyModifierStateListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -64,6 +64,11 @@ func (p *TvAdServiceProxy) RegisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceRegisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,6 +122,11 @@ func (p *TvAdServiceProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/ad/ITvAdServiceCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceUnregisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -174,6 +184,11 @@ func (p *TvAdServiceProxy) CreateSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputChannel;", "Landroid/media/tv/ad/ITvAdSessionCallback;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceCreateSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceCreateSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -243,6 +258,11 @@ func (p *TvAdServiceProxy) SendAppLinkCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceSendAppLinkCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdService+"."+MethodITvAdServiceSendAppLinkCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

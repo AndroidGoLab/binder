@@ -55,6 +55,11 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIForegroundServiceObserver+"."+MethodIForegroundServiceObserverOnForegroundStateChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIForegroundServiceObserver+"."+MethodIForegroundServiceObserverOnForegroundStateChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {

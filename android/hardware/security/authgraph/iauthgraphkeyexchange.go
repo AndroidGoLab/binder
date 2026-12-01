@@ -60,12 +60,22 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	if _paramMap == nil {
 	} else {
@@ -126,12 +136,22 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -226,12 +246,22 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -340,12 +370,22 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

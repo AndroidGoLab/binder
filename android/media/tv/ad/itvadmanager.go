@@ -120,6 +120,11 @@ func (p *TvAdManagerProxy) GetTvAdServiceList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerGetTvAdServiceList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerGetTvAdServiceList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -214,6 +219,11 @@ func (p *TvAdManagerProxy) SendAppLinkCommand(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendAppLinkCommand, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendAppLinkCommand, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -298,6 +308,11 @@ func (p *TvAdManagerProxy) CreateSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/ad/ITvAdClient;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerCreateSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerCreateSession, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -385,6 +400,11 @@ func (p *TvAdManagerProxy) ReleaseSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerReleaseSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerReleaseSession, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -461,6 +481,11 @@ func (p *TvAdManagerProxy) StartAdService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerStartAdService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerStartAdService, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -539,6 +564,11 @@ func (p *TvAdManagerProxy) StopAdService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerStopAdService, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerStopAdService, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -615,6 +645,11 @@ func (p *TvAdManagerProxy) ResetAdService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerResetAdService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerResetAdService, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -693,6 +728,11 @@ func (p *TvAdManagerProxy) SetSurface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/view/Surface;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSetSurface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSetSurface, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -783,6 +823,11 @@ func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerDispatchSurfaceChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerDispatchSurfaceChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -869,6 +914,11 @@ func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/graphics/Rect;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentVideoBounds, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentVideoBounds, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -957,6 +1007,11 @@ func (p *TvAdManagerProxy) SendCurrentChannelUri(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentChannelUri, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentChannelUri, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1043,6 +1098,11 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/util/List;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendTrackInfoList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendTrackInfoList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1145,6 +1205,11 @@ func (p *TvAdManagerProxy) SendCurrentTvInputId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentTvInputId, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendCurrentTvInputId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1226,6 +1291,11 @@ func (p *TvAdManagerProxy) SendSigningResult(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "[B", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendSigningResult, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerSendSigningResult, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1311,6 +1381,11 @@ func (p *TvAdManagerProxy) NotifyError(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyError, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyError, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1403,6 +1478,11 @@ func (p *TvAdManagerProxy) NotifyTvMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyTvMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyTvMessage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1492,6 +1572,11 @@ func (p *TvAdManagerProxy) RegisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRegisterCallback, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1568,6 +1653,11 @@ func (p *TvAdManagerProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/ad/ITvAdManagerCallback;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerUnregisterCallback, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1647,6 +1737,11 @@ func (p *TvAdManagerProxy) CreateMediaView(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/IBinder;", "Landroid/graphics/Rect;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerCreateMediaView, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerCreateMediaView, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1742,6 +1837,11 @@ func (p *TvAdManagerProxy) RelayoutMediaView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRelayoutMediaView, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRelayoutMediaView, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1828,6 +1928,11 @@ func (p *TvAdManagerProxy) RemoveMediaView(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRemoveMediaView, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerRemoveMediaView, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1906,6 +2011,11 @@ func (p *TvAdManagerProxy) NotifyTvInputSessionData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyTvInputSessionData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvAdManager+"."+MethodITvAdManagerNotifyTvInputSessionData, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

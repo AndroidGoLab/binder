@@ -82,12 +82,22 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(jobId)
@@ -146,12 +156,22 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(jobId)
@@ -209,12 +229,22 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(jobId)
@@ -269,12 +299,22 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(jobId)
@@ -328,6 +368,11 @@ func (p *JobCallbackProxy) DequeueWork(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -408,12 +453,22 @@ func (p *JobCallbackProxy) CompleteWork(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(jobId)
@@ -473,12 +528,22 @@ func (p *JobCallbackProxy) JobFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(jobId)
@@ -535,6 +600,11 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/job/JobWorkItem;", "J", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -623,6 +693,11 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -709,6 +784,11 @@ func (p *JobCallbackProxy) SetNotification(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/app/Notification;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

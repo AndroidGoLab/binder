@@ -100,12 +100,22 @@ func (p *SensorsProxy) Activate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsActivate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsActivate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsActivate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
@@ -161,12 +171,22 @@ func (p *SensorsProxy) Batch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsBatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsBatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsBatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
@@ -225,12 +245,22 @@ func (p *SensorsProxy) ConfigDirectReport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsConfigDirectReport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsConfigDirectReport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsConfigDirectReport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
@@ -292,12 +322,22 @@ func (p *SensorsProxy) Flush(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsFlush, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsFlush, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsFlush, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
@@ -347,12 +387,22 @@ func (p *SensorsProxy) GetSensorsList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsGetSensorsList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsGetSensorsList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 	} else {
@@ -425,6 +475,11 @@ func (p *SensorsProxy) Initialize(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/common/fmq/MQDescriptor;", "Landroid/hardware/common/fmq/MQDescriptor;", "Landroid/hardware/sensors/ISensorsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsInitialize, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsInitialize, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -516,12 +571,22 @@ func (p *SensorsProxy) InjectSensorData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsInjectSensorData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsInjectSensorData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsInjectSensorData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -578,12 +643,22 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsRegisterDirectChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsRegisterDirectChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsRegisterDirectChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -645,12 +720,22 @@ func (p *SensorsProxy) SetOperationMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsSetOperationMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsSetOperationMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsSetOperationMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
@@ -701,12 +786,22 @@ func (p *SensorsProxy) UnregisterDirectChannel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsUnregisterDirectChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISensors+"."+MethodISensorsUnregisterDirectChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensors+"."+MethodISensorsUnregisterDirectChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISensors)
 	if _paramMap == nil {
 		_data.WriteInt32(channelHandle)

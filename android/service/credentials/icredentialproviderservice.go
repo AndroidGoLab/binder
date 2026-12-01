@@ -60,6 +60,11 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,6 +129,11 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,6 +197,11 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/credentials/ClearCredentialStateRequest;", "Landroid/service/credentials/IClearCredentialStateCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

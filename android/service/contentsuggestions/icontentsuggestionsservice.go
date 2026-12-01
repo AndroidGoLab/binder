@@ -68,6 +68,11 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceProvideContextImage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceProvideContextImage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,6 +145,11 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceSuggestContentSelections, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceSuggestContentSelections, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -204,6 +214,11 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceClassifyContentSelections, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceClassifyContentSelections, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -267,6 +282,11 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceNotifyInteraction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsService+"."+MethodIContentSuggestionsServiceNotifyInteraction, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

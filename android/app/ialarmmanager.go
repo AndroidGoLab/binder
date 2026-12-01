@@ -90,6 +90,11 @@ func (p *AlarmManagerProxy) Set(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -211,12 +216,22 @@ func (p *AlarmManagerProxy) SetTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 		_data.WriteInt64(millis)
@@ -272,12 +287,22 @@ func (p *AlarmManagerProxy) SetTimeZone(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 		_data.WriteString16(zone)
@@ -329,6 +354,11 @@ func (p *AlarmManagerProxy) Remove(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "Landroid/app/IAlarmListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -411,12 +441,22 @@ func (p *AlarmManagerProxy) RemoveAll(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -466,12 +506,22 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 	} else {
@@ -523,6 +573,13 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -530,6 +587,9 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -590,12 +650,22 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -651,6 +721,13 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -658,6 +735,9 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -715,12 +795,22 @@ func (p *AlarmManagerProxy) GetConfigVersion(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	if _paramMap == nil {
 	} else {

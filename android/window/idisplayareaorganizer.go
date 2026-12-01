@@ -61,6 +61,11 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -126,6 +131,11 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaVanished, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaVanished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,6 +191,11 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/DisplayAreaInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizer+"."+MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

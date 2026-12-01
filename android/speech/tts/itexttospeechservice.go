@@ -101,6 +101,11 @@ func (p *TextToSpeechServiceProxy) Speak(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSpeak, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -201,6 +206,11 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSynthesizeToFileDescriptor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -300,6 +310,11 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "I", "Landroid/os/Bundle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlayAudio, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -406,6 +421,11 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServicePlaySilence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -491,12 +511,22 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsSpeaking, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 	} else {
@@ -549,6 +579,11 @@ func (p *TextToSpeechServiceProxy) Stop(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceStop, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -626,12 +661,22 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetLanguage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 	} else {
@@ -696,12 +741,22 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetClientDefaultLanguage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 	} else {
@@ -769,12 +824,22 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceIsLanguageAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 		_data.WriteString16(lang)
@@ -838,12 +903,22 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetFeaturesForLanguage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 		_data.WriteString16(lang)
@@ -921,6 +996,11 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadLanguage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1010,6 +1090,11 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1088,12 +1173,22 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetVoices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 	} else {
@@ -1165,6 +1260,11 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceLoadVoice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1248,12 +1348,22 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechService+"."+MethodITextToSpeechServiceGetDefaultVoiceNameFor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	if _paramMap == nil {
 		_data.WriteString16(lang)

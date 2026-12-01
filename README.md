@@ -2156,17 +2156,11 @@ and `-corpus-version` to select them. Baseline conversion uses its own
 
 ### Transaction Code Resolution
 
-Each binder method has a numeric transaction code that can differ between Android versions. The generated proxies call `ResolveCode()` at runtime to get the correct code for the device, using a multi-layer detection strategy:
+Generated proxies call `ResolveMethod` before marshaling. A single target-specific lookup returns the numeric code and its parameter signature. A nil signature means the source does not describe the parameters; a non-nil empty signature means there are no parameters.
 
-1. **DEX bytecode extraction** (primary) — scans `/system/framework/*.jar` and APEX module JARs, parses DEX bytecode, and reads `TRANSACTION_*` constants from `$Stub` classes. Individual interfaces are extracted on demand (lazy), and results are cached to avoid re-scanning. This gives definitive codes for the exact firmware running on the device. This method is expected to work on all Android devices. If it fails on your platform, please [open an issue](https://github.com/AndroidGoLab/binder/issues).
+On Android, the resolver reads the device's framework and APEX JARs and caches complete code/signature snapshots. Verified native overrides take precedence. An unreadable or conflicting source is an error, not evidence that a descriptor is absent. Compiled device revision tables supply fallback only when the method code is established without conflicting source data.
 
-2. **Compiled version tables + ELF filtering** (fallback) — pre-compiled tables from AOSP revision tags, narrowed by API level and exported symbols in `libbinder.so`. Used when framework JARs are not readable (e.g. non-Android host, restricted SELinux context).
-
-3. **Live transaction probing** (last resort) — sends a test transaction (`isUserAMonkey()` on ActivityManager) with each candidate code and picks the one that returns a valid response. Used only to distinguish between AOSP revisions when ELF inspection is ambiguous.
-
-Methods 2 and 3 exist only for environments where framework JARs are unavailable. On a standard Android device, the codes of framework interfaces are resolved dynamically from the device's own JARs; a descriptor that is not found is an error.
-
-`@VintfStability` interfaces (stable AIDL HALs such as `android.hardware.power.stats.IPowerStats`) are not in framework JARs. Their codes are frozen by versioned AIDL, so their generated proxies call `binder.ResolveCodeOrCompiled`: when the device has no table for the descriptor at all (`binder.ErrUnknownDescriptor`), they use the compiled transaction constants. Every other interface resolves strictly.
+Stable `@VintfStability` proxies can use their compiled AIDL declaration only when `ResolveMethod` reports `binder.ErrUnknownDescriptor`. A missing method on a known interface or a failed lookup never triggers this fallback.
 
 ## Testing and Verification
 

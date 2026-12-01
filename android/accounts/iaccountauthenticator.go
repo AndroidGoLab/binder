@@ -97,6 +97,11 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -185,6 +190,11 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -259,6 +269,11 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -336,6 +351,11 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -395,6 +415,11 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -472,6 +497,11 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -530,6 +560,11 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "[Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -612,6 +647,11 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -675,6 +715,11 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -740,6 +785,11 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -816,6 +866,11 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -906,6 +961,11 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -983,6 +1043,11 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1050,6 +1115,11 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -61,6 +61,11 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISyncAdapter+"."+MethodISyncAdapterOnUnsyncableAccount, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISyncAdapter+"."+MethodISyncAdapterOnUnsyncableAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,6 +122,11 @@ func (p *SyncAdapterProxy) StartSync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ISyncContext;", "Ljava/lang/String;", "Landroid/accounts/Account;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISyncAdapter+"."+MethodISyncAdapterStartSync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISyncAdapter+"."+MethodISyncAdapterStartSync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -192,6 +202,11 @@ func (p *SyncAdapterProxy) CancelSync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ISyncContext;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISyncAdapter+"."+MethodISyncAdapterCancelSync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISyncAdapter+"."+MethodISyncAdapterCancelSync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -177,6 +177,11 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -252,6 +257,11 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Z", "Landroid/database/IContentObserver;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -348,6 +358,11 @@ func (p *ContentServiceProxy) NotifyChange(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/net/Uri;", "Landroid/database/IContentObserver;", "Z", "I", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceNotifyChange, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceNotifyChange, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -463,6 +478,11 @@ func (p *ContentServiceProxy) RequestSync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRequestSync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRequestSync, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -553,6 +573,13 @@ func (p *ContentServiceProxy) Sync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSync, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -560,6 +587,9 @@ func (p *ContentServiceProxy) Sync(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -619,6 +649,13 @@ func (p *ContentServiceProxy) SyncAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -626,6 +663,9 @@ func (p *ContentServiceProxy) SyncAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -690,12 +730,22 @@ func (p *ContentServiceProxy) CancelSync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -766,6 +816,13 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -773,6 +830,9 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -844,12 +904,22 @@ func (p *ContentServiceProxy) CancelRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceCancelRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -907,12 +977,22 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -978,6 +1058,13 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -985,6 +1072,9 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1054,12 +1144,22 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1124,6 +1224,13 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1131,6 +1238,9 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1198,12 +1308,22 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1299,6 +1419,11 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1391,6 +1516,11 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1478,12 +1608,22 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1549,6 +1689,13 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1556,6 +1703,9 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1625,12 +1775,22 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1695,6 +1855,13 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1702,6 +1869,9 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1767,12 +1937,22 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteBool(flag)
@@ -1823,6 +2003,13 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1830,6 +2017,9 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteBool(flag)
@@ -1882,12 +2072,22 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 	} else {
@@ -1939,6 +2139,13 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1946,6 +2153,9 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2000,12 +2210,22 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 	} else {
@@ -2075,6 +2295,13 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2082,6 +2309,9 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2154,12 +2384,22 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 	} else {
@@ -2229,6 +2469,13 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2236,6 +2483,9 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2309,6 +2559,13 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2316,6 +2573,9 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteString16(authority)
@@ -2388,6 +2648,13 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2395,6 +2662,9 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteString16(accountType)
@@ -2458,12 +2728,22 @@ func (p *ContentServiceProxy) IsSyncActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2539,12 +2819,22 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2625,6 +2915,13 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2632,6 +2929,9 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2715,12 +3015,22 @@ func (p *ContentServiceProxy) IsSyncPending(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2796,6 +3106,13 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2803,6 +3120,9 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2881,6 +3201,11 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2957,6 +3282,11 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3031,6 +3361,11 @@ func (p *ContentServiceProxy) PutCache(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServicePutCache, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServicePutCache, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3124,6 +3459,11 @@ func (p *ContentServiceProxy) GetCache(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3214,12 +3554,22 @@ func (p *ContentServiceProxy) ResetTodayStats(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 	} else {
@@ -3269,12 +3619,22 @@ func (p *ContentServiceProxy) OnDbCorruption(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	if _paramMap == nil {
 		_data.WriteString16(tag)

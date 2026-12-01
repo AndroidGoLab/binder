@@ -67,6 +67,11 @@ func (p *WallpaperServiceProxy) Attach(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperService+"."+MethodIWallpaperServiceAttach, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperService+"."+MethodIWallpaperServiceAttach, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,6 +168,11 @@ func (p *WallpaperServiceProxy) Detach(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWallpaperService+"."+MethodIWallpaperServiceDetach, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWallpaperService+"."+MethodIWallpaperServiceDetach, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

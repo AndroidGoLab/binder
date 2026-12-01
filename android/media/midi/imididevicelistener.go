@@ -58,12 +58,22 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -109,12 +119,22 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -160,12 +180,22 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

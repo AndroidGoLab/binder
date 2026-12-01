@@ -58,12 +58,22 @@ func (p *InputSurfaceProxy) GetSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputSurface+"."+MethodIInputSurfaceGetSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputSurface)
 	if _paramMap == nil {
 	} else {
@@ -120,6 +130,11 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceGetConfigurable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -194,6 +209,11 @@ func (p *InputSurfaceProxy) Connect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IInputSink;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIInputSurface+"."+MethodIInputSurfaceConnect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

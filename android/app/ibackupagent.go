@@ -93,6 +93,11 @@ func (p *BackupAgentProxy) DoBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoBackup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -166,6 +171,11 @@ func (p *BackupAgentProxy) DoRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestore, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,6 +246,11 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreWithExcludedKeys, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreWithExcludedKeys, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -324,6 +339,11 @@ func (p *BackupAgentProxy) DoFullBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoFullBackup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoFullBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -393,6 +413,11 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoMeasureFullBackup, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoMeasureFullBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -457,6 +482,11 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "Landroid/app/backup/IBackupCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoQuotaExceeded, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoQuotaExceeded, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -525,6 +555,11 @@ func (p *BackupAgentProxy) DoRestoreFile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J", "I", "Ljava/lang/String;", "Ljava/lang/String;", "J", "J", "I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFile, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -605,6 +640,11 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFinished, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -661,12 +701,22 @@ func (p *BackupAgentProxy) Fail(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentFail, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentFail, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentFail, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	if _paramMap == nil {
 		_data.WriteString16(message)
@@ -706,12 +756,22 @@ func (p *BackupAgentProxy) GetLoggerResults(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetLoggerResults, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetLoggerResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentGetLoggerResults, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -757,12 +817,22 @@ func (p *BackupAgentProxy) GetOperationType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetOperationType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetOperationType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentGetOperationType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -807,12 +877,22 @@ func (p *BackupAgentProxy) ClearBackupRestoreEventLogger(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentClearBackupRestoreEventLogger, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentClearBackupRestoreEventLogger, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentClearBackupRestoreEventLogger, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	if _paramMap == nil {
 	} else {

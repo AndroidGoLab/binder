@@ -103,6 +103,11 @@ func (p *JobSchedulerProxy) Schedule(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,6 +192,11 @@ func (p *JobSchedulerProxy) Enqueue(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;", "Landroid/app/job/JobWorkItem;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -283,6 +293,11 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -376,12 +391,22 @@ func (p *JobSchedulerProxy) Cancel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 		_data.WriteString16(namespace)
@@ -434,12 +459,22 @@ func (p *JobSchedulerProxy) CancelAll(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 	} else {
@@ -487,12 +522,22 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 		_data.WriteString16(namespace)
@@ -542,6 +587,11 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -633,6 +683,11 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -712,6 +767,11 @@ func (p *JobSchedulerProxy) GetPendingJob(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -795,12 +855,22 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 		_data.WriteString16(namespace)
@@ -859,12 +929,22 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -920,6 +1000,13 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -927,6 +1014,9 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -984,6 +1074,11 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1072,12 +1167,22 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 	} else {
@@ -1135,6 +1240,11 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/IUserVisibleJobObserver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1209,6 +1319,11 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1282,6 +1397,13 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1289,6 +1411,9 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

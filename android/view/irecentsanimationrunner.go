@@ -62,12 +62,22 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationCanceled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationCanceled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationCanceled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationRunner)
 	if _paramMap == nil {
 		if taskIds == nil {
@@ -149,6 +159,11 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IRecentsAnimationController;", "[Landroid/view/RemoteAnimationTarget;", "[Landroid/view/RemoteAnimationTarget;", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationStart, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnAnimationStart, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -276,12 +291,22 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnTasksAppeared, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnTasksAppeared, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationRunner+"."+MethodIRecentsAnimationRunnerOnTasksAppeared, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationRunner)
 	if _paramMap == nil {
 		if app == nil {

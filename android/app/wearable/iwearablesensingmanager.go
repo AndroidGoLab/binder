@@ -75,6 +75,11 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,6 +158,11 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -233,6 +243,11 @@ func (p *WearableSensingManagerProxy) ProvideData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -329,6 +344,11 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -418,6 +438,11 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -506,6 +531,11 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -589,6 +619,11 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

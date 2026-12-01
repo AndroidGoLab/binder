@@ -15,7 +15,7 @@ import (
 // Example: resolving native SurfaceComposer methods absent from framework JARs.
 func TestSurfaceComposerAndroid14R35(t *testing.T) {
 	cfg := Options{OptionSurfaceComposerAndroid14R35()}.config()
-	tr := &Transport{table: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 2, "other": 3}}, overrides: cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture}
+	tr := &Transport{supplemental: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 2, "other": 3}}, overrides: cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture}
 	for method, want := range map[string]binder.TransactionCode{"getPhysicalDisplayIds": 6, "captureDisplayById": 26, "other": 3} {
 		code, err := tr.ResolveCode(context.Background(), "android.gui.ISurfaceComposer", method)
 		require.NoError(t, err)
@@ -29,12 +29,19 @@ func TestSurfaceComposerAndroid14R35(t *testing.T) {
 //
 // Example: an unrelated extracted signature cannot change capture serialization.
 func TestSurfaceComposerR35SignatureOverridesExtracted(t *testing.T) {
-	tr := &Transport{surfaceComposerCapture: binder.SurfaceComposerCaptureAndroid14R35, signaturesLoaded: true, signatures: map[string]dex.MethodSignatures{
-		"android.gui.ISurfaceComposer": {"captureDisplayById": {"J", "Landroid/gui/IScreenCaptureListener;"}, "getPhysicalDisplayIds": {"I"}, "other": {"I"}},
+	cfg := Options{OptionSurfaceComposerAndroid14R35()}.config()
+	tr := &Transport{overrides: cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture, sourceMethods: map[string]sourceInterface{
+		"android.gui.ISurfaceComposer": {Codes: dex.TransactionCodes{"other": 3}, Signatures: dex.MethodSignatures{"other": {"I"}}},
 	}}
-	require.Equal(t, []string{"J", "Landroid/gui/CaptureArgs;", "Landroid/gui/IScreenCaptureListener;"}, tr.ResolveMethodSignature(context.Background(), "android.gui.ISurfaceComposer", "captureDisplayById"))
-	require.Empty(t, tr.ResolveMethodSignature(context.Background(), "android.gui.ISurfaceComposer", "getPhysicalDisplayIds"))
-	require.Equal(t, []string{"I"}, tr.ResolveMethodSignature(context.Background(), "android.gui.ISurfaceComposer", "other"))
+	meta, err := tr.ResolveMethod(t.Context(), "android.gui.ISurfaceComposer", "captureDisplayById")
+	require.NoError(t, err)
+	require.Equal(t, []string{"J", "Landroid/gui/CaptureArgs;", "Landroid/gui/IScreenCaptureListener;"}, meta.Signature)
+	meta, err = tr.ResolveMethod(t.Context(), "android.gui.ISurfaceComposer", "getPhysicalDisplayIds")
+	require.NoError(t, err)
+	require.Equal(t, []string{}, meta.Signature)
+	meta, err = tr.ResolveMethod(t.Context(), "android.gui.ISurfaceComposer", "other")
+	require.NoError(t, err)
+	require.Equal(t, []string{"I"}, meta.Signature)
 }
 
 func TestStructuredSurfaceComposerDoesNotResolveLegacyCapture(t *testing.T) {
@@ -43,8 +50,8 @@ func TestStructuredSurfaceComposerDoesNotResolveLegacyCapture(t *testing.T) {
 	cfg := config{}
 	cfg.selectSurfaceComposerCapture(binder.SurfaceComposerCaptureStructured)
 	tr := &Transport{
-		table:     VersionTable{"android.gui.ISurfaceComposer": {"captureDisplayById": 27, "getPhysicalDisplayIds": 13}},
-		overrides: cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture,
+		supplemental: VersionTable{"android.gui.ISurfaceComposer": {"captureDisplayById": 27, "getPhysicalDisplayIds": 13}},
+		overrides:    cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture,
 	}
 	code, err := tr.ResolveCode(t.Context(), "android.gui.ISurfaceComposer", "getPhysicalDisplayIds")
 	require.NoError(t, err)
@@ -90,7 +97,7 @@ func TestRecognizeSurfaceComposer(t *testing.T) {
 //
 // Example: a caller may resolve its own capture contract from a cached table.
 func TestUnselectedSurfaceComposerPreservesResolvedCodes(t *testing.T) {
-	tr := &Transport{apiLevel: 34, table: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 6, "captureDisplayById": 26, "other": 7}}}
+	tr := &Transport{supplemental: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 6, "captureDisplayById": 26, "other": 7}}}
 	code, err := tr.ResolveCode(context.Background(), "android.gui.ISurfaceComposer", "captureDisplayById")
 	require.NoError(t, err)
 	require.Equal(t, binder.TransactionCode(26), code)
@@ -100,7 +107,7 @@ func TestUnselectedSurfaceComposerPreservesResolvedCodes(t *testing.T) {
 	code, err = tr.ResolveCode(context.Background(), "android.gui.ISurfaceComposer", "other")
 	require.NoError(t, err)
 	require.Equal(t, binder.TransactionCode(7), code)
-	tr = &Transport{table: VersionTable{}}
+	tr = &Transport{}
 	tr.MergeTable(VersionTable{"android.gui.ISurfaceComposer": {"captureDisplayById": 26}})
 	code, err = tr.ResolveCode(context.Background(), "android.gui.ISurfaceComposer", "captureDisplayById")
 	require.NoError(t, err)

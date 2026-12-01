@@ -65,12 +65,22 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)
@@ -124,12 +134,22 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundActivitiesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)
@@ -177,12 +197,22 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnForegroundServicesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)
@@ -229,12 +259,22 @@ func (p *ProcessObserverProxy) OnProcessDied(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessObserver+"."+MethodIProcessObserverOnProcessDied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)

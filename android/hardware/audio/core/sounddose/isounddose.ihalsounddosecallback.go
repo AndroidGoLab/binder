@@ -57,12 +57,22 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
 	if _paramMap == nil {
 		_data.WriteFloat32(currentDbA)
@@ -112,12 +122,22 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

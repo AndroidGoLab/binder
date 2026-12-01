@@ -75,12 +75,22 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 	} else {
@@ -138,12 +148,22 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 		_data.WriteInt32(size)
@@ -193,12 +213,22 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 	} else {
@@ -251,12 +281,22 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 		_data.WriteInt32(index)
@@ -313,12 +353,22 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 		_data.WriteInt32(index)
@@ -371,12 +421,22 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 	} else {
@@ -428,12 +488,22 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 	} else {
@@ -480,12 +550,22 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 	} else {
@@ -538,12 +618,22 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

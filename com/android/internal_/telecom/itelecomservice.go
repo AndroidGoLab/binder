@@ -276,6 +276,13 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -283,6 +290,9 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceShowInCallScreen, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteBool(showDialpad)
@@ -339,6 +349,13 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -346,6 +363,9 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultOutgoingPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(uriScheme)
@@ -411,6 +431,13 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -418,6 +445,9 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -478,12 +508,22 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -541,6 +581,13 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -548,6 +595,9 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallCapablePhoneAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteBool(includeDisabledAccounts)
@@ -616,6 +666,13 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -623,6 +680,9 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSelfManagedPhoneAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -685,6 +745,13 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -692,6 +759,9 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -755,6 +825,13 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -762,6 +839,9 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsSupportingScheme, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(uriScheme)
@@ -825,12 +905,22 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccountsForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -891,6 +981,13 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -898,6 +995,9 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -966,6 +1066,13 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -973,6 +1080,9 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetRegisteredPhoneAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1035,12 +1145,22 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountsCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -1092,12 +1212,22 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -1154,12 +1284,22 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetAllPhoneAccountHandles, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -1217,6 +1357,13 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1224,6 +1371,9 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManager, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1286,6 +1436,13 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1293,6 +1450,9 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSimCallManagerForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1356,6 +1516,13 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1363,6 +1530,9 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRegisterPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1422,6 +1592,13 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1429,6 +1606,9 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceUnregisterPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1488,12 +1668,22 @@ func (p *TelecomServiceProxy) ClearAccounts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceClearAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1545,6 +1735,13 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1552,6 +1749,9 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsVoiceMailNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1622,6 +1822,13 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1629,6 +1836,9 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetVoiceMailNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1696,6 +1906,13 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1703,6 +1920,9 @@ func (p *TelecomServiceProxy) GetLine1Number(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetLine1Number, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1769,12 +1989,22 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultPhoneApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -1831,6 +2061,13 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1838,6 +2075,9 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1892,6 +2132,13 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1899,6 +2146,9 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetDefaultDialerPackageForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1953,6 +2203,13 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1960,6 +2217,9 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetSystemDialerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2014,12 +2274,22 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceDumpCallAnalytics, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -2076,6 +2346,13 @@ func (p *TelecomServiceProxy) SilenceRinger(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2083,6 +2360,9 @@ func (p *TelecomServiceProxy) SilenceRinger(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSilenceRinger, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2132,6 +2412,13 @@ func (p *TelecomServiceProxy) IsInCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2139,6 +2426,9 @@ func (p *TelecomServiceProxy) IsInCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2196,6 +2486,13 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2203,6 +2500,9 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHasManageOngoingCallsPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2257,6 +2557,13 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2264,6 +2571,9 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInManagedCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2321,6 +2631,13 @@ func (p *TelecomServiceProxy) IsRinging(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2328,6 +2645,9 @@ func (p *TelecomServiceProxy) IsRinging(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsRinging, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2382,12 +2702,22 @@ func (p *TelecomServiceProxy) GetCallState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -2439,6 +2769,13 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2446,6 +2783,9 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCallStateUsingPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2503,6 +2843,13 @@ func (p *TelecomServiceProxy) EndCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceEndCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceEndCall, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2510,6 +2857,9 @@ func (p *TelecomServiceProxy) EndCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEndCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2564,6 +2914,13 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2571,6 +2928,9 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2621,6 +2981,13 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2628,6 +2995,9 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAcceptRingingCallWithVideoState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2680,6 +3050,13 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2687,6 +3064,9 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCancelMissedCallsNotification, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2737,6 +3117,13 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2744,6 +3131,9 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmi, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(dialString)
@@ -2803,6 +3193,13 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2810,6 +3207,9 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceHandlePinMmiForPhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2877,6 +3277,11 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/PhoneAccountHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetAdnUriForPhoneAccount, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2965,6 +3370,13 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2972,6 +3384,9 @@ func (p *TelecomServiceProxy) IsTtySupported(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsTtySupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -3029,6 +3444,13 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3036,6 +3458,9 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceGetCurrentTtyMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -3095,6 +3520,11 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/PhoneAccountHandle;", "Landroid/os/Bundle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingCall, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3185,6 +3615,11 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddNewIncomingConference, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3274,6 +3709,11 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddNewUnknownCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3358,6 +3798,11 @@ func (p *TelecomServiceProxy) StartConference(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/os/Bundle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceStartConference, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceStartConference, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3462,6 +3907,11 @@ func (p *TelecomServiceProxy) PlaceCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServicePlaceCall, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServicePlaceCall, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3553,12 +4003,22 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceEnablePhoneAccount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3623,12 +4083,22 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetDefaultDialer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -3683,12 +4153,22 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceStopBlockSuppression, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -3735,6 +4215,11 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCreateManageBlockedNumbersIntent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3816,6 +4301,11 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCreateLaunchEmergencyDialerIntent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3894,6 +4384,13 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3901,6 +4398,9 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsIncomingCallPermitted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3965,6 +4465,13 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3972,6 +4479,9 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsOutgoingCallPermitted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4035,12 +4545,22 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceWaitOnHandlers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -4090,6 +4610,11 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I", "Landroid/telecom/PhoneAccountHandle;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAcceptHandover, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4181,12 +4706,22 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4236,12 +4771,22 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInEmergencyCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -4295,6 +4840,11 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceHandleCallIntent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4372,12 +4922,22 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupStuckCalls, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -4424,12 +4984,22 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceCleanupOrphanPhoneAccounts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -4482,12 +5052,22 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsNonUiInCallServiceBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4542,12 +5122,22 @@ func (p *TelecomServiceProxy) ResetCarMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceResetCarMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 	} else {
@@ -4595,12 +5185,22 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallRedirectionApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4651,12 +5251,22 @@ func (p *TelecomServiceProxy) RequestLogMark(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceRequestLogMark, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(message)
@@ -4707,12 +5317,22 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(flattenedComponentName)
@@ -4763,12 +5383,22 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultCallScreeningApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4820,12 +5450,22 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceAddOrRemoveTestCallCompanionApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4879,12 +5519,22 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetSystemDialer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -4941,12 +5591,22 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestDefaultDialer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -4997,12 +5657,22 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceSetTestCallDiagnosticService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -5055,6 +5725,13 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5062,6 +5739,9 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITelecomService+"."+MethodITelecomServiceIsInSelfManagedCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -5134,6 +5814,11 @@ func (p *TelecomServiceProxy) AddCall(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/CallAttributes;", "Lcom/android/internal/telecom/ICallEventCallback;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddCall, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITelecomService+"."+MethodITelecomServiceAddCall, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

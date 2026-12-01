@@ -58,12 +58,22 @@ func (p *CarTelemetryProxy) Write(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
 	if _paramMap == nil {
 		{
@@ -131,6 +141,11 @@ func (p *CarTelemetryProxy) AddCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/automotive/telemetry/CallbackConfig;", "Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -213,6 +228,11 @@ func (p *CarTelemetryProxy) RemoveCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

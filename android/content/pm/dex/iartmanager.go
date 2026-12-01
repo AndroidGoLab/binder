@@ -59,6 +59,11 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -144,6 +149,13 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -151,6 +163,9 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIArtManager)
 	if _paramMap == nil {
 		_data.WriteInt32(profileType)

@@ -59,6 +59,13 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -66,6 +73,9 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -139,6 +149,13 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -146,6 +163,9 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -218,6 +238,13 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -225,6 +252,9 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)

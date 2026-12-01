@@ -65,6 +65,11 @@ func (p *VibratorControlServiceProxy) RegisterVibratorController(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceRegisterVibratorController, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceRegisterVibratorController, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,6 +123,11 @@ func (p *VibratorControlServiceProxy) UnregisterVibratorController(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/vibrator/IVibratorController;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceUnregisterVibratorController, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceUnregisterVibratorController, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -173,6 +183,11 @@ func (p *VibratorControlServiceProxy) SetVibrationParams(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/frameworks/vibrator/VibrationParam;", "Landroid/frameworks/vibrator/IVibratorController;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceSetVibrationParams, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceSetVibrationParams, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -248,6 +263,11 @@ func (p *VibratorControlServiceProxy) ClearVibrationParams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceClearVibrationParams, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceClearVibrationParams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -305,6 +325,11 @@ func (p *VibratorControlServiceProxy) OnRequestVibrationParamsComplete(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[Landroid/frameworks/vibrator/VibrationParam;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceOnRequestVibrationParamsComplete, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorControlService+"."+MethodIVibratorControlServiceOnRequestVibrationParamsComplete, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

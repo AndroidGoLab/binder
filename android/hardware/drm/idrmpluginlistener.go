@@ -63,12 +63,22 @@ func (p *DrmPluginListenerProxy) OnEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(eventType))
@@ -131,12 +141,22 @@ func (p *DrmPluginListenerProxy) OnExpirationUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnExpirationUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnExpirationUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnExpirationUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -189,12 +209,22 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnKeysChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnKeysChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnKeysChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -264,12 +294,22 @@ func (p *DrmPluginListenerProxy) OnSessionLostState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnSessionLostState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnSessionLostState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPluginListener+"."+MethodIDrmPluginListenerOnSessionLostState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPluginListener)
 	if _paramMap == nil {
 		if sessionId == nil {

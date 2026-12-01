@@ -53,6 +53,11 @@ func (p *DreamOverlayProxy) GetClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDreamOverlay+"."+MethodIDreamOverlayGetClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDreamOverlay+"."+MethodIDreamOverlayGetClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {

@@ -66,12 +66,22 @@ func (p *SecureElementChannelProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	if _paramMap == nil {
 	} else {
@@ -118,12 +128,22 @@ func (p *SecureElementChannelProxy) IsClosed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	if _paramMap == nil {
 	} else {
@@ -175,12 +195,22 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	if _paramMap == nil {
 	} else {
@@ -232,12 +262,22 @@ func (p *SecureElementChannelProxy) GetSelectResponse(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	if _paramMap == nil {
 	} else {
@@ -290,12 +330,22 @@ func (p *SecureElementChannelProxy) Transmit(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	if _paramMap == nil {
 		if command == nil {
@@ -358,12 +408,22 @@ func (p *SecureElementChannelProxy) SelectNext(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 	if _paramMap == nil {
 	} else {

@@ -63,12 +63,22 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	if _paramMap == nil {
 		_data.WriteString16(usage)
@@ -113,12 +123,22 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	if _paramMap == nil {
 		_data.WriteString16(usage)
@@ -165,12 +185,22 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -221,12 +251,22 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

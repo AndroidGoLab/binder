@@ -65,12 +65,22 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	if _paramMap == nil {
 		_data.WriteInt32(token)
@@ -124,12 +134,22 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	if _paramMap == nil {
 		_data.WriteInt32(token)
@@ -177,12 +197,22 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	if _paramMap == nil {
 		_data.WriteInt32(token)
@@ -230,12 +260,22 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
 	if _paramMap == nil {
 		_data.WriteInt32(token)

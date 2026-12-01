@@ -66,6 +66,11 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnCreated, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,12 +125,22 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -194,12 +209,22 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnImsConfigurationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -245,12 +270,22 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnConfigurationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -296,12 +331,22 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnDestroyed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnDestroyed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnDestroyed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnDestroyed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)

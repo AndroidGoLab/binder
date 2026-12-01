@@ -67,12 +67,22 @@ func (p *CryptoPluginProxy) Decrypt(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -133,12 +143,22 @@ func (p *CryptoPluginProxy) GetLogMessages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	if _paramMap == nil {
 	} else {
@@ -210,12 +230,22 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(width)
@@ -269,12 +299,22 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(mime)
@@ -330,12 +370,22 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -394,12 +444,22 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

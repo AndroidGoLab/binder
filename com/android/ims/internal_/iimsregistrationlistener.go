@@ -86,12 +86,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 	} else {
@@ -127,12 +137,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 	} else {
@@ -169,12 +189,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(imsRadioTech)
@@ -214,12 +244,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(imsRadioTech)
@@ -259,12 +299,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -309,12 +359,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 	} else {
@@ -350,12 +410,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 	} else {
@@ -393,12 +463,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceClass)
@@ -443,12 +523,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(serviceClass)
@@ -522,12 +612,22 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(count)
@@ -567,6 +667,11 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -638,12 +743,22 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 	if _paramMap == nil {
 		_data.WriteInt32(targetAccessTech)

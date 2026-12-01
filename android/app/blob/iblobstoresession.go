@@ -86,12 +86,22 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 		_data.WriteInt64(offsetBytes)
@@ -149,12 +159,22 @@ func (p *BlobStoreSessionProxy) OpenRead(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionOpenRead, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -208,12 +228,22 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPackageAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPackageAccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPackageAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -266,12 +296,22 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowSameSignatureAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowSameSignatureAccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowSameSignatureAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -318,12 +358,22 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPublicAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPublicAccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAllowPublicAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -372,12 +422,22 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPackageAccessAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPackageAccessAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPackageAccessAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -435,12 +495,22 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsSameSignatureAccessAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsSameSignatureAccessAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsSameSignatureAccessAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -492,12 +562,22 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPublicAccessAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPublicAccessAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionIsPublicAccessAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -549,12 +629,22 @@ func (p *BlobStoreSessionProxy) GetSize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionGetSize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionGetSize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionGetSize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -606,12 +696,22 @@ func (p *BlobStoreSessionProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -658,12 +758,22 @@ func (p *BlobStoreSessionProxy) Abandon(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAbandon, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAbandon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionAbandon, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 	if _paramMap == nil {
 	} else {
@@ -711,6 +821,11 @@ func (p *BlobStoreSessionProxy) Commit(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/IBlobCommitCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionCommit, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBlobStoreSession+"."+MethodIBlobStoreSessionCommit, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

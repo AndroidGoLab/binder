@@ -86,12 +86,22 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -141,12 +151,22 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(acquiredInfo)
@@ -190,6 +210,13 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -197,6 +224,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -249,6 +279,13 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -256,6 +293,9 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -300,12 +340,22 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 	} else {
@@ -343,12 +393,22 @@ func (p *FaceServiceReceiverProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)
@@ -392,12 +452,22 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -447,12 +517,22 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteBool(success)
@@ -497,12 +577,22 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteBool(success)
@@ -577,6 +667,13 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -584,6 +681,9 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -629,12 +729,22 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -680,12 +790,22 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

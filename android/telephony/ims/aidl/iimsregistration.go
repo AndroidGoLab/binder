@@ -75,12 +75,22 @@ func (p *ImsRegistrationProxy) GetRegistrationTechnology(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationGetRegistrationTechnology, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationGetRegistrationTechnology, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistration+"."+MethodIImsRegistrationGetRegistrationTechnology, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	if _paramMap == nil {
 	} else {
@@ -133,6 +143,11 @@ func (p *ImsRegistrationProxy) AddRegistrationCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsRegistrationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationAddRegistrationCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationAddRegistrationCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -188,6 +203,11 @@ func (p *ImsRegistrationProxy) RemoveRegistrationCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationRemoveRegistrationCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationRemoveRegistrationCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -241,6 +261,11 @@ func (p *ImsRegistrationProxy) AddEmergencyRegistrationCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsRegistrationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationAddEmergencyRegistrationCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationAddEmergencyRegistrationCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -296,6 +321,11 @@ func (p *ImsRegistrationProxy) RemoveEmergencyRegistrationCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationRemoveEmergencyRegistrationCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationRemoveEmergencyRegistrationCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -350,12 +380,22 @@ func (p *ImsRegistrationProxy) TriggerFullNetworkRegistration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerFullNetworkRegistration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerFullNetworkRegistration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerFullNetworkRegistration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	if _paramMap == nil {
 		_data.WriteInt32(sipCode)
@@ -397,12 +437,22 @@ func (p *ImsRegistrationProxy) TriggerUpdateSipDelegateRegistration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerUpdateSipDelegateRegistration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerUpdateSipDelegateRegistration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerUpdateSipDelegateRegistration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	if _paramMap == nil {
 	} else {
@@ -438,12 +488,22 @@ func (p *ImsRegistrationProxy) TriggerSipDelegateDeregistration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerSipDelegateDeregistration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerSipDelegateDeregistration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerSipDelegateDeregistration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	if _paramMap == nil {
 	} else {
@@ -480,12 +540,22 @@ func (p *ImsRegistrationProxy) TriggerDeregistration(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerDeregistration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerDeregistration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistration+"."+MethodIImsRegistrationTriggerDeregistration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)

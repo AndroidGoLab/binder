@@ -56,6 +56,11 @@ func (p *TvRemoteProviderProxy) SetRemoteServiceInputSink(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteProvider+"."+MethodITvRemoteProviderSetRemoteServiceInputSink, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteProvider+"."+MethodITvRemoteProviderSetRemoteServiceInputSink, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,6 +114,11 @@ func (p *TvRemoteProviderProxy) OnInputBridgeConnected(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvRemoteProvider+"."+MethodITvRemoteProviderOnInputBridgeConnected, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvRemoteProvider+"."+MethodITvRemoteProviderOnInputBridgeConnected, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

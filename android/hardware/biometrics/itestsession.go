@@ -73,12 +73,22 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionSetTestHalEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionSetTestHalEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionSetTestHalEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteBool(enableTestHal)
@@ -128,6 +138,13 @@ func (p *TestSessionProxy) StartEnroll(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionStartEnroll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionStartEnroll, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -135,6 +152,9 @@ func (p *TestSessionProxy) StartEnroll(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionStartEnroll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -184,6 +204,13 @@ func (p *TestSessionProxy) FinishEnroll(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionFinishEnroll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionFinishEnroll, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -191,6 +218,9 @@ func (p *TestSessionProxy) FinishEnroll(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionFinishEnroll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -240,6 +270,13 @@ func (p *TestSessionProxy) AcceptAuthentication(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionAcceptAuthentication, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionAcceptAuthentication, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -247,6 +284,9 @@ func (p *TestSessionProxy) AcceptAuthentication(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionAcceptAuthentication, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -296,6 +336,13 @@ func (p *TestSessionProxy) RejectAuthentication(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionRejectAuthentication, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionRejectAuthentication, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -303,6 +350,9 @@ func (p *TestSessionProxy) RejectAuthentication(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionRejectAuthentication, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -353,6 +403,13 @@ func (p *TestSessionProxy) NotifyAcquired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyAcquired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyAcquired, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -360,6 +417,9 @@ func (p *TestSessionProxy) NotifyAcquired(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionNotifyAcquired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -413,6 +473,13 @@ func (p *TestSessionProxy) NotifyError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyError, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -420,6 +487,9 @@ func (p *TestSessionProxy) NotifyError(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionNotifyError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -472,6 +542,13 @@ func (p *TestSessionProxy) CleanupInternalState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionCleanupInternalState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionCleanupInternalState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -479,6 +556,9 @@ func (p *TestSessionProxy) CleanupInternalState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestSession+"."+MethodITestSessionCleanupInternalState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITestSession)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

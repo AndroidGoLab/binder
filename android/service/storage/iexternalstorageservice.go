@@ -72,6 +72,11 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,6 +149,11 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -204,6 +214,11 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/storage/StorageVolume;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -276,6 +291,11 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -343,12 +363,22 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

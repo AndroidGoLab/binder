@@ -71,12 +71,22 @@ func (p *ImsVideoCallCallbackProxy) ReceiveSessionModifyRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackReceiveSessionModifyRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackReceiveSessionModifyRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackReceiveSessionModifyRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -124,12 +134,22 @@ func (p *ImsVideoCallCallbackProxy) ReceiveSessionModifyResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackReceiveSessionModifyResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackReceiveSessionModifyResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackReceiveSessionModifyResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(status)
@@ -187,12 +207,22 @@ func (p *ImsVideoCallCallbackProxy) HandleCallSessionEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackHandleCallSessionEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackHandleCallSessionEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackHandleCallSessionEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(event)
@@ -233,12 +263,22 @@ func (p *ImsVideoCallCallbackProxy) ChangePeerDimensions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangePeerDimensions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangePeerDimensions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangePeerDimensions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(width)
@@ -281,12 +321,22 @@ func (p *ImsVideoCallCallbackProxy) ChangeCallDataUsage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeCallDataUsage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeCallDataUsage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeCallDataUsage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(dataUsage)
@@ -326,12 +376,22 @@ func (p *ImsVideoCallCallbackProxy) ChangeCameraCapabilities(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeCameraCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeCameraCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeCameraCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -377,12 +437,22 @@ func (p *ImsVideoCallCallbackProxy) ChangeVideoQuality(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeVideoQuality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeVideoQuality, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsVideoCallCallback+"."+MethodIImsVideoCallCallbackChangeVideoQuality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(videoQuality)

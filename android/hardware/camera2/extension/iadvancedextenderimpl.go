@@ -87,12 +87,22 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -174,12 +184,22 @@ func (p *AdvancedExtenderImplProxy) Init(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -257,12 +277,22 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -335,12 +365,22 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -414,12 +454,22 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -493,12 +543,22 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -578,6 +638,11 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -651,12 +716,22 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -717,12 +792,22 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -782,12 +867,22 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -839,12 +934,22 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -897,12 +1002,22 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)

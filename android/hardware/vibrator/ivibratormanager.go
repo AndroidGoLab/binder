@@ -77,12 +77,22 @@ func (p *VibratorManagerProxy) GetCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	if _paramMap == nil {
 	} else {
@@ -134,12 +144,22 @@ func (p *VibratorManagerProxy) GetVibratorIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibratorIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibratorIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibratorIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	if _paramMap == nil {
 	} else {
@@ -205,6 +225,11 @@ func (p *VibratorManagerProxy) GetVibrator(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibrator, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerGetVibrator, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -282,12 +307,22 @@ func (p *VibratorManagerProxy) PrepareSynced(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerPrepareSynced, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerPrepareSynced, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerPrepareSynced, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	if _paramMap == nil {
 		{
@@ -348,6 +383,11 @@ func (p *VibratorManagerProxy) TriggerSynced(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/vibrator/IVibratorCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerTriggerSynced, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerTriggerSynced, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -420,12 +460,22 @@ func (p *VibratorManagerProxy) CancelSynced(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerCancelSynced, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVibratorManager+"."+MethodIVibratorManagerCancelSynced, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManager+"."+MethodIVibratorManagerCancelSynced, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 	if _paramMap == nil {
 	} else {

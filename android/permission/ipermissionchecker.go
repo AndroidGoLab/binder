@@ -72,6 +72,11 @@ func (p *PermissionCheckerProxy) CheckPermission(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -172,6 +177,11 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,6 +266,11 @@ func (p *PermissionCheckerProxy) CheckOp(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSourceState;", "Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

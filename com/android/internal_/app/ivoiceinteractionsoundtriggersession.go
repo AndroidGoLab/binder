@@ -70,12 +70,22 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	if _paramMap == nil {
 	} else {
@@ -137,6 +147,11 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;", "Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -235,6 +250,11 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -317,12 +337,22 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
@@ -385,12 +415,22 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
@@ -450,12 +490,22 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
@@ -518,12 +568,22 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	if _paramMap == nil {
 	} else {

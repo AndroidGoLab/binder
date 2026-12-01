@@ -52,12 +52,22 @@ func (p *SomeServiceProxy) ReadDisk(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISomeService+"."+MethodISomeServiceReadDisk, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISomeService+"."+MethodISomeServiceReadDisk, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISomeService+"."+MethodISomeServiceReadDisk, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISomeService)
 	if _paramMap == nil {
 		_data.WriteInt32(times)

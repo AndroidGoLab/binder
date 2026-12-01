@@ -93,12 +93,22 @@ func (p *ResourceManagerServiceProxy) Config(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		{
@@ -167,6 +177,11 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ClientInfoParcel;", "Landroid/media/IResourceManagerClient;", "[Landroid/media/MediaResourceParcel;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceAddResource, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -269,12 +284,22 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveResource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -350,12 +375,22 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceRemoveClient, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -413,12 +448,22 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -500,12 +545,22 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverridePid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(originalPid)
@@ -562,6 +617,11 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IResourceManagerClient;", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceOverrideProcessInfo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -644,12 +704,22 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceMarkClientForPendingRemoval, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -706,12 +776,22 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(pid)
@@ -762,12 +842,22 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -824,12 +914,22 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -886,12 +986,22 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -948,12 +1058,22 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResourceManagerService+"."+MethodIResourceManagerServiceNotifyClientConfigChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

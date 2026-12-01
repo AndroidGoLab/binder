@@ -66,12 +66,22 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 	if _paramMap == nil {
 	} else {
@@ -136,12 +146,22 @@ func (p *ClientInterfaceProxy) SignalPoll(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 	if _paramMap == nil {
 	} else {
@@ -206,12 +226,22 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 	if _paramMap == nil {
 	} else {
@@ -263,12 +293,22 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 	if _paramMap == nil {
 	} else {
@@ -320,6 +360,11 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -396,6 +441,11 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Landroid/net/wifi/nl80211/ISendMgmtFrameEvent;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

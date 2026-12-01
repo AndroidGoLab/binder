@@ -70,12 +70,22 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -119,12 +129,22 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(frequency)

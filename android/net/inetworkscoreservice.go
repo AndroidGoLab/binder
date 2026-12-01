@@ -82,12 +82,22 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUpdateScores, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 		if networks == nil {
@@ -162,12 +172,22 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceClearScores, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 	} else {
@@ -220,12 +240,22 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceSetActiveScorer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -280,12 +310,22 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceDisableScoring, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 	} else {
@@ -335,6 +375,11 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/INetworkScoreCache;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRegisterNetworkScoreCache, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -416,6 +461,11 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceUnregisterNetworkScoreCache, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -491,12 +541,22 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceRequestScores, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 		if networks == nil {
@@ -571,6 +631,13 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -578,6 +645,9 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceIsCallerActiveScorer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UID)
@@ -632,12 +702,22 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorerPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 	} else {
@@ -689,12 +769,22 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetActiveScorer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 	} else {
@@ -751,12 +841,22 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreService+"."+MethodINetworkScoreServiceGetAllValidScorers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	if _paramMap == nil {
 	} else {

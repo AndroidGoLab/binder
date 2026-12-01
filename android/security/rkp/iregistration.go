@@ -60,6 +60,11 @@ func (p *RegistrationProxy) GetKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationGetKey, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationGetKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,6 +122,11 @@ func (p *RegistrationProxy) CancelGetKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -172,6 +182,11 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "Landroid/security/rkp/IStoreUpgradedKeyCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

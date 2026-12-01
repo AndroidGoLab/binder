@@ -89,12 +89,22 @@ func (p *MidiManagerProxy) GetDevices(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiManager+"."+MethodIMidiManagerGetDevices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiManager)
 	if _paramMap == nil {
 	} else {
@@ -165,12 +175,22 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiManager+"."+MethodIMidiManagerGetDevicesForTransport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiManager)
 	if _paramMap == nil {
 		_data.WriteInt32(transport)
@@ -245,6 +265,11 @@ func (p *MidiManagerProxy) RegisterListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/media/midi/IMidiDeviceListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -327,6 +352,11 @@ func (p *MidiManagerProxy) UnregisterListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerUnregisterListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerUnregisterListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -408,6 +438,11 @@ func (p *MidiManagerProxy) OpenDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/media/midi/MidiDeviceInfo;", "Landroid/media/midi/IMidiDeviceOpenCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerOpenDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerOpenDevice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -500,6 +535,11 @@ func (p *MidiManagerProxy) OpenBluetoothDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerOpenBluetoothDevice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerOpenBluetoothDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -590,6 +630,11 @@ func (p *MidiManagerProxy) CloseDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerCloseDevice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerCloseDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -676,6 +721,11 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/IMidiDeviceServer;", "I", "I", "[Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerRegisterDeviceServer, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -815,6 +865,11 @@ func (p *MidiManagerProxy) UnregisterDeviceServer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerUnregisterDeviceServer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerUnregisterDeviceServer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -888,12 +943,22 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiManager+"."+MethodIMidiManagerGetServiceDeviceInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -957,12 +1022,22 @@ func (p *MidiManagerProxy) GetDeviceStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiManager+"."+MethodIMidiManagerGetDeviceStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMidiManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1030,6 +1105,11 @@ func (p *MidiManagerProxy) SetDeviceStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/IMidiDeviceServer;", "Landroid/media/midi/MidiDeviceStatus;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerSetDeviceStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerSetDeviceStatus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1114,6 +1194,11 @@ func (p *MidiManagerProxy) UpdateTotalBytes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/IMidiDeviceServer;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerUpdateTotalBytes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMidiManager+"."+MethodIMidiManagerUpdateTotalBytes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

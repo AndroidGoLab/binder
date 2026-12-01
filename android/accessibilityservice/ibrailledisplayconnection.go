@@ -54,12 +54,22 @@ func (p *BrailleDisplayConnectionProxy) Disconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBrailleDisplayConnection)
 	if _paramMap == nil {
 	} else {
@@ -96,12 +106,22 @@ func (p *BrailleDisplayConnectionProxy) Write(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBrailleDisplayConnection+"."+MethodIBrailleDisplayConnectionWrite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBrailleDisplayConnection)
 	if _paramMap == nil {
 		_data.WriteByteArray(output)

@@ -55,12 +55,22 @@ func (p *AmbientContextObserverProxy) OnEvents(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnEvents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnEvents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnEvents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAmbientContextObserver)
 	if _paramMap == nil {
 		if events == nil {
@@ -120,12 +130,22 @@ func (p *AmbientContextObserverProxy) OnRegistrationComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnRegistrationComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnRegistrationComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextObserver+"."+MethodIAmbientContextObserverOnRegistrationComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAmbientContextObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(statusCode)

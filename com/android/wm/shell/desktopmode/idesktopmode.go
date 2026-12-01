@@ -73,12 +73,22 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -138,12 +148,22 @@ func (p *DesktopModeProxy) StashDesktopApps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -194,12 +214,22 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -250,12 +280,22 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -295,12 +335,22 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -356,12 +406,22 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -407,6 +467,11 @@ func (p *DesktopModeProxy) SetTaskListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/desktopmode/IDesktopTaskListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

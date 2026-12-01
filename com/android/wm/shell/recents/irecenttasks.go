@@ -70,6 +70,11 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksRegisterRecentTasksListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksRegisterRecentTasksListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,6 +128,11 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/recents/IRecentTasksListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksUnregisterRecentTasksListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksUnregisterRecentTasksListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -178,6 +188,13 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -185,6 +202,9 @@ func (p *RecentTasksProxy) GetRecentTasks(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRecentTasks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	if _paramMap == nil {
 		_data.WriteInt32(maxNum)
@@ -254,12 +274,22 @@ func (p *RecentTasksProxy) GetRunningTasks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentTasks+"."+MethodIRecentTasksGetRunningTasks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	if _paramMap == nil {
 		_data.WriteInt32(maxNum)
@@ -337,6 +367,11 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "Landroid/content/Intent;", "Landroid/os/Bundle;", "Landroid/app/IApplicationThread;", "Landroid/view/IRecentsAnimationRunner;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksStartRecentsTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecentTasks+"."+MethodIRecentTasksStartRecentsTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

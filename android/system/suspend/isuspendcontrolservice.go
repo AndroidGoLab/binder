@@ -56,6 +56,11 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,6 +139,11 @@ func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/suspend/IWakelockCallback;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlService+"."+MethodISuspendControlServiceRegisterWakelockCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

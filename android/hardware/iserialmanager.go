@@ -54,12 +54,22 @@ func (p *SerialManagerProxy) GetSerialPorts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISerialManager)
 	if _paramMap == nil {
 	} else {
@@ -125,12 +135,22 @@ func (p *SerialManagerProxy) OpenSerialPort(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISerialManager)
 	if _paramMap == nil {
 		_data.WriteString16(name)

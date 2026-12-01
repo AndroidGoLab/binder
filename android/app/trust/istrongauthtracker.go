@@ -55,6 +55,13 @@ func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -62,6 +69,9 @@ func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStrongAuthTracker)
 	if _paramMap == nil {
 		_data.WriteInt32(strongAuthRequired)
@@ -104,6 +114,13 @@ func (p *StrongAuthTrackerProxy) OnIsNonStrongBiometricAllowedChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -111,6 +128,9 @@ func (p *StrongAuthTrackerProxy) OnIsNonStrongBiometricAllowedChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStrongAuthTracker+"."+MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStrongAuthTracker)
 	if _paramMap == nil {
 		_data.WriteBool(allowed)

@@ -62,6 +62,13 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -69,6 +76,9 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -126,12 +136,22 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -186,6 +206,13 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -193,6 +220,9 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -255,12 +285,22 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)

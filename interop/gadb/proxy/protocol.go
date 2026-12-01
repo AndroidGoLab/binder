@@ -33,6 +33,20 @@ const (
 	capabilitiesMagic = "BCP1"
 )
 
+// validateRequestSize rejects invalid raw input before writing any frame bytes.
+//
+// Example: an oversized payload leaves the current connection usable.
+func validateRequestSize(
+	descriptor string,
+	data []byte,
+) error {
+	const headerBytes = 12
+	if len(descriptor) > maxMessageLen-headerBytes || len(data) > maxMessageLen-headerBytes-len(descriptor) {
+		return fmt.Errorf("transaction request exceeds %d bytes", maxMessageLen)
+	}
+	return nil
+}
+
 // WriteRequest serializes a transaction request onto w.
 func WriteRequest(
 	w io.Writer,
@@ -41,26 +55,30 @@ func WriteRequest(
 	flags uint32,
 	data []byte,
 ) error {
-	descBytes := []byte(descriptor)
-	// total_len covers: descriptor_len(4) + descriptor + code(4) + flags(4) + data
-	totalLen := 4 + len(descBytes) + 4 + 4 + len(data)
+	if err := validateRequestSize(descriptor, data); err != nil {
+		return err
+	}
+	totalLen := 12 + len(descriptor) + len(data)
 
 	buf := make([]byte, 4+totalLen)
 	binary.BigEndian.PutUint32(buf[0:4], uint32(totalLen))
 	off := 4
-	binary.BigEndian.PutUint32(buf[off:off+4], uint32(len(descBytes)))
+	binary.BigEndian.PutUint32(buf[off:off+4], uint32(len(descriptor)))
 	off += 4
-	copy(buf[off:off+len(descBytes)], descBytes)
-	off += len(descBytes)
+	copy(buf[off:off+len(descriptor)], descriptor)
+	off += len(descriptor)
 	binary.BigEndian.PutUint32(buf[off:off+4], code)
 	off += 4
 	binary.BigEndian.PutUint32(buf[off:off+4], flags)
 	off += 4
 	copy(buf[off:], data)
 
-	_, err := w.Write(buf)
+	n, err := w.Write(buf)
 	if err != nil {
 		return fmt.Errorf("writing request: %w", err)
+	}
+	if n != len(buf) {
+		return fmt.Errorf("writing request: %w", io.ErrShortWrite)
 	}
 	return nil
 }
@@ -123,6 +141,9 @@ func WriteResponse(
 	statusCode uint32,
 	data []byte,
 ) error {
+	if len(data) > maxMessageLen-4 {
+		return fmt.Errorf("transaction response exceeds %d bytes", maxMessageLen)
+	}
 	// total_len covers: status_code(4) + data
 	totalLen := 4 + len(data)
 

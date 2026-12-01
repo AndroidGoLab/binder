@@ -79,12 +79,22 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -131,12 +141,22 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -194,12 +214,22 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 		_data.WriteString16(newProvider)
@@ -254,12 +284,22 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -329,12 +369,22 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -404,12 +454,22 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -461,12 +521,22 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -523,12 +593,22 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {
@@ -581,12 +661,22 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -636,12 +726,22 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 	if _paramMap == nil {
 	} else {

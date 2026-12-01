@@ -91,6 +91,11 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -232,6 +237,11 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -315,6 +325,11 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -396,6 +411,11 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "I", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -486,6 +506,11 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -574,6 +599,11 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -664,6 +694,11 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -752,6 +787,11 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/PeriodicAdvertisingParameters;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -842,6 +882,11 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -930,6 +975,11 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

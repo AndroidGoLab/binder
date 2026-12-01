@@ -231,12 +231,22 @@ func (p *AppOpsServiceProxy) CheckOperation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -303,6 +313,13 @@ func (p *AppOpsServiceProxy) NoteOperation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -310,6 +327,9 @@ func (p *AppOpsServiceProxy) NoteOperation(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -397,6 +417,11 @@ func (p *AppOpsServiceProxy) StartOperation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Z", "Ljava/lang/String;", "Z", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperation, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -515,6 +540,11 @@ func (p *AppOpsServiceProxy) FinishOperation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -603,6 +633,11 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingMode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -682,6 +717,11 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingMode, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -754,12 +794,22 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServicePermissionToOpCode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServicePermissionToOpCode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServicePermissionToOpCode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteString16(permission)
@@ -818,12 +868,22 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckAudioOperation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckAudioOperation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckAudioOperation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -888,12 +948,22 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceShouldCollectNotes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceShouldCollectNotes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceShouldCollectNotes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(opCode)
@@ -949,12 +1019,22 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetCameraAudioRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetCameraAudioRestriction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetCameraAudioRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -1008,6 +1088,11 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Lcom/android/internal/app/IAppOpsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingModeWithFlags, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingModeWithFlags, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1095,6 +1180,11 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSource;", "Z", "Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperation, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1205,6 +1295,11 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/content/AttributionSource;", "Z", "Z", "Ljava/lang/String;", "Z", "Z", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperation, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1328,6 +1423,11 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1416,12 +1516,22 @@ func (p *AppOpsServiceProxy) CheckPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1479,12 +1589,22 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 	} else {
@@ -1544,12 +1664,22 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1622,6 +1752,11 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOps, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1730,6 +1865,11 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetOpsForPackage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1850,6 +1990,11 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "I", "I", "J", "J", "I", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOps, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOps, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1976,6 +2121,11 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2092,12 +2242,22 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceOffsetHistory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceOffsetHistory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceOffsetHistory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt64(duration)
@@ -2150,12 +2310,22 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetHistoryParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetHistoryParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetHistoryParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -2212,12 +2382,22 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceAddHistoricalOps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceAddHistoricalOps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceAddHistoricalOps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2273,12 +2453,22 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetHistoryParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetHistoryParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetHistoryParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 	} else {
@@ -2326,12 +2516,22 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetPackageOpsNoHistory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetPackageOpsNoHistory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetPackageOpsNoHistory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -2381,12 +2581,22 @@ func (p *AppOpsServiceProxy) ClearHistory(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceClearHistory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceClearHistory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceClearHistory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 	} else {
@@ -2434,12 +2644,22 @@ func (p *AppOpsServiceProxy) RebootHistory(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceRebootHistory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceRebootHistory, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceRebootHistory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt64(offlineDurationMillis)
@@ -2491,6 +2711,11 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetUidOps, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2602,12 +2827,22 @@ func (p *AppOpsServiceProxy) SetUidMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUidMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUidMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUidMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -2667,12 +2902,22 @@ func (p *AppOpsServiceProxy) SetMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -2733,12 +2978,22 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetAllModes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetAllModes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceResetAllModes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(reqUserId)
@@ -2796,12 +3051,22 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetAudioRestriction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetAudioRestriction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetAudioRestriction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -2879,6 +3144,11 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;", "Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestrictions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestrictions, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2968,6 +3238,11 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/os/IBinder;", "I", "Landroid/os/PackageTagsList;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestriction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceSetUserRestriction, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -3059,6 +3334,13 @@ func (p *AppOpsServiceProxy) RemoveUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceRemoveUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceRemoveUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3066,6 +3348,9 @@ func (p *AppOpsServiceProxy) RemoveUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceRemoveUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -3117,6 +3402,11 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Lcom/android/internal/app/IAppOpsActiveCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingActive, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingActive, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3208,6 +3498,11 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingActive, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3282,12 +3577,22 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsOperationActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsOperationActive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsOperationActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -3353,12 +3658,22 @@ func (p *AppOpsServiceProxy) IsProxying(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsProxying, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsProxying, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceIsProxying, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(op)
@@ -3427,6 +3742,11 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Lcom/android/internal/app/IAppOpsStartedCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingStarted, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingStarted, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3518,6 +3838,11 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingStarted, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3591,6 +3916,11 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Lcom/android/internal/app/IAppOpsNotedCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingNoted, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingNoted, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3682,6 +4012,11 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingNoted, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingNoted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3755,6 +4090,11 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/app/IAppOpsAsyncNotedCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingAsyncNoted, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartWatchingAsyncNoted, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3833,6 +4173,11 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingAsyncNoted, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStopWatchingAsyncNoted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3908,12 +4253,22 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceExtractAsyncOps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -3989,6 +4344,13 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRaw, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRaw, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3996,6 +4358,9 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRaw, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -4059,12 +4424,22 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReloadNonHistoricalState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceReloadNonHistoricalState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceReloadNonHistoricalState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 	} else {
@@ -4115,12 +4490,22 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectNoteOpCallsForValidation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectNoteOpCallsForValidation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCollectNoteOpCallsForValidation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteString16(stackTrace)
@@ -4185,6 +4570,11 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSourceState;", "Z", "Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteProxyOperationWithState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4295,6 +4685,11 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/content/AttributionSourceState;", "Z", "Z", "Ljava/lang/String;", "Z", "Z", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartProxyOperationWithState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4418,6 +4813,11 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperationWithState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishProxyOperationWithState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4508,6 +4908,13 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRawForDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRawForDevice, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4515,6 +4922,9 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationRawForDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -4585,12 +4995,22 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationForDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationForDevice, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceCheckOperationForDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -4661,6 +5081,13 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4668,6 +5095,9 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppOpsService+"."+MethodIAppOpsServiceNoteOperationForDevice, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -4759,6 +5189,11 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "Z", "Ljava/lang/String;", "Z", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceStartOperationForDevice, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -4881,6 +5316,11 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperationForDevice, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceFinishOperationForDevice, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4970,6 +5410,11 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppOpsService+"."+MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

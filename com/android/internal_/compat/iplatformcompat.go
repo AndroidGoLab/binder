@@ -117,12 +117,22 @@ func (p *PlatformCompatProxy) ReportChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -183,6 +193,13 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -190,6 +207,9 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -247,12 +267,22 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -307,12 +337,22 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -378,6 +418,13 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -385,6 +432,9 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -447,12 +497,22 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -512,12 +572,22 @@ func (p *PlatformCompatProxy) SetOverrides(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -577,12 +647,22 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -640,12 +720,22 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -706,12 +796,22 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -772,12 +872,22 @@ func (p *PlatformCompatProxy) ClearOverride(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -837,12 +947,22 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt64(changeId)
@@ -901,12 +1021,22 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -964,12 +1094,22 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1030,12 +1170,22 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1095,12 +1245,22 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1159,12 +1319,22 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1215,12 +1385,22 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1271,12 +1451,22 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1342,12 +1532,22 @@ func (p *PlatformCompatProxy) ListAllChanges(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 	} else {
@@ -1417,12 +1617,22 @@ func (p *PlatformCompatProxy) ListUIChanges(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 	if _paramMap == nil {
 	} else {
@@ -1492,6 +1702,11 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

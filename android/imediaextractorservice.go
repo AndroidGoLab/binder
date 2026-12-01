@@ -60,6 +60,11 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeExtractor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -146,6 +151,11 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceMakeIDataSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -227,12 +237,22 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaExtractorService+"."+MethodIMediaExtractorServiceGetSupportedTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 	if _paramMap == nil {
 	} else {

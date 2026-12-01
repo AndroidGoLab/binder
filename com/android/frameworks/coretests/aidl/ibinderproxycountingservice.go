@@ -56,6 +56,11 @@ func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceRegisterCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceRegisterCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,6 +133,11 @@ func (p *BinderProxyCountingServiceProxy) UnregisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/frameworks/coretests/aidl/ITestRemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceUnregisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinderProxyCountingService+"."+MethodIBinderProxyCountingServiceUnregisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

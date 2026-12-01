@@ -76,12 +76,22 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 	} else {
@@ -139,6 +149,11 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/ITimeZoneDetectorListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -213,6 +228,11 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -285,12 +305,22 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -351,12 +381,22 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 	} else {
@@ -414,12 +454,22 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 		_data.WriteString16(timeZoneId)
@@ -475,12 +525,22 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -542,12 +602,22 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -609,12 +679,22 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

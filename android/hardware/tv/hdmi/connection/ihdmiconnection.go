@@ -63,12 +63,22 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetPortInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	if _paramMap == nil {
 	} else {
@@ -139,12 +149,22 @@ func (p *HdmiConnectionProxy) IsConnected(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionIsConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -200,6 +220,11 @@ func (p *HdmiConnectionProxy) SetCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/connection/IHdmiConnectionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -274,12 +299,22 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionSetHpdSignal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(signal))
@@ -333,12 +368,22 @@ func (p *HdmiConnectionProxy) GetHpdSignal(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiConnection+"."+MethodIHdmiConnectionGetHpdSignal, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)

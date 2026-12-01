@@ -349,12 +349,22 @@ func (p *SupplicantStaNetworkProxy) Disable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkDisable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkDisable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkDisable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -402,12 +412,22 @@ func (p *SupplicantStaNetworkProxy) Enable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(noConnect)
@@ -458,12 +478,22 @@ func (p *SupplicantStaNetworkProxy) EnableSaePkOnlyMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSaePkOnlyMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSaePkOnlyMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSaePkOnlyMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -513,12 +543,22 @@ func (p *SupplicantStaNetworkProxy) EnableSuiteBEapOpenSslCiphers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -566,12 +606,22 @@ func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -621,12 +671,22 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetAuthAlg, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -679,12 +739,22 @@ func (p *SupplicantStaNetworkProxy) GetBssid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetBssid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -736,12 +806,22 @@ func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAltSubjectMatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAltSubjectMatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAltSubjectMatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -793,12 +873,22 @@ func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapAnonymousIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -850,12 +940,22 @@ func (p *SupplicantStaNetworkProxy) GetEapCACert(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapCACert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapCACert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapCACert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -907,12 +1007,22 @@ func (p *SupplicantStaNetworkProxy) GetEapCAPath(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapCAPath, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapCAPath, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapCAPath, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -964,12 +1074,22 @@ func (p *SupplicantStaNetworkProxy) GetEapClientCert(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapClientCert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapClientCert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapClientCert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1021,12 +1141,22 @@ func (p *SupplicantStaNetworkProxy) GetEapDomainSuffixMatch(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapDomainSuffixMatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapDomainSuffixMatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapDomainSuffixMatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1078,12 +1208,22 @@ func (p *SupplicantStaNetworkProxy) GetEapEngine(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapEngine, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapEngine, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapEngine, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1135,12 +1275,22 @@ func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapEngineId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapEngineId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapEngineId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1192,12 +1342,22 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1249,12 +1409,22 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1307,12 +1477,22 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1364,12 +1544,22 @@ func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPhase2Method, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1422,12 +1612,22 @@ func (p *SupplicantStaNetworkProxy) GetEapPrivateKeyId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPrivateKeyId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPrivateKeyId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapPrivateKeyId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1479,12 +1679,22 @@ func (p *SupplicantStaNetworkProxy) GetEapSubjectMatch(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapSubjectMatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapSubjectMatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEapSubjectMatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1536,12 +1746,22 @@ func (p *SupplicantStaNetworkProxy) GetEdmg(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEdmg, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEdmg, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetEdmg, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1593,12 +1813,22 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupCipher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1651,12 +1881,22 @@ func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetGroupMgmtCipher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1709,12 +1949,22 @@ func (p *SupplicantStaNetworkProxy) GetId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1766,12 +2016,22 @@ func (p *SupplicantStaNetworkProxy) GetIdStr(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetIdStr, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetIdStr, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetIdStr, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1823,12 +2083,22 @@ func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetInterfaceName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetInterfaceName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetInterfaceName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1880,12 +2150,22 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetKeyMgmt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1938,12 +2218,22 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetOcsp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -1996,12 +2286,22 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPairwiseCipher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2054,12 +2354,22 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetProto, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2112,12 +2422,22 @@ func (p *SupplicantStaNetworkProxy) GetPsk(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPsk, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2169,12 +2489,22 @@ func (p *SupplicantStaNetworkProxy) GetPskPassphrase(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPskPassphrase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPskPassphrase, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetPskPassphrase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2226,12 +2556,22 @@ func (p *SupplicantStaNetworkProxy) GetRequirePmf(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetRequirePmf, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetRequirePmf, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetRequirePmf, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2283,12 +2623,22 @@ func (p *SupplicantStaNetworkProxy) GetSaePassword(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSaePassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSaePassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSaePassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2340,12 +2690,22 @@ func (p *SupplicantStaNetworkProxy) GetSaePasswordId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSaePasswordId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSaePasswordId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSaePasswordId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2397,12 +2757,22 @@ func (p *SupplicantStaNetworkProxy) GetScanSsid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetScanSsid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetScanSsid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetScanSsid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2454,12 +2824,22 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetSsid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2511,12 +2891,22 @@ func (p *SupplicantStaNetworkProxy) GetType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2569,12 +2959,22 @@ func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWapiCertSuite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWapiCertSuite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWapiCertSuite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2627,12 +3027,22 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(keyIdx)
@@ -2687,12 +3097,22 @@ func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepTxKeyIdx, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepTxKeyIdx, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWepTxKeyIdx, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2744,12 +3164,22 @@ func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2802,6 +3232,11 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/ISupplicantStaNetworkCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2874,12 +3309,22 @@ func (p *SupplicantStaNetworkProxy) Select(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSelect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSelect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSelect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -2928,12 +3373,22 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if identity == nil {
@@ -3002,12 +3457,22 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -3055,12 +3520,22 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		{
@@ -3126,12 +3601,22 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -3179,12 +3664,22 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3241,12 +3736,22 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if auts == nil {
@@ -3305,12 +3810,22 @@ func (p *SupplicantStaNetworkProxy) SetAuthAlg(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetAuthAlg, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetAuthAlg, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetAuthAlg, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(authAlgMask))
@@ -3361,12 +3876,22 @@ func (p *SupplicantStaNetworkProxy) SetBssid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetBssid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetBssid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetBssid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if bssid == nil {
@@ -3425,12 +3950,22 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetDppKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetDppKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetDppKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3487,12 +4022,22 @@ func (p *SupplicantStaNetworkProxy) SetEapAltSubjectMatch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAltSubjectMatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAltSubjectMatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAltSubjectMatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(match)
@@ -3543,12 +4088,22 @@ func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAnonymousIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAnonymousIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapAnonymousIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if identity == nil {
@@ -3607,12 +4162,22 @@ func (p *SupplicantStaNetworkProxy) SetEapCACert(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCACert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCACert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCACert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -3663,12 +4228,22 @@ func (p *SupplicantStaNetworkProxy) SetEapCAPath(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCAPath, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCAPath, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapCAPath, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -3719,12 +4294,22 @@ func (p *SupplicantStaNetworkProxy) SetEapClientCert(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapClientCert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapClientCert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapClientCert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -3775,12 +4360,22 @@ func (p *SupplicantStaNetworkProxy) SetEapDomainSuffixMatch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapDomainSuffixMatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapDomainSuffixMatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapDomainSuffixMatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(match)
@@ -3831,12 +4426,22 @@ func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if identity == nil {
@@ -3895,12 +4500,22 @@ func (p *SupplicantStaNetworkProxy) SetEapEngine(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngine, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngine, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngine, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -3951,12 +4566,22 @@ func (p *SupplicantStaNetworkProxy) SetEapEngineID(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngineID, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngineID, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapEngineID, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -4007,12 +4632,22 @@ func (p *SupplicantStaNetworkProxy) SetEapErp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapErp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapErp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapErp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -4063,12 +4698,22 @@ func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapIdentity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if identity == nil {
@@ -4127,12 +4772,22 @@ func (p *SupplicantStaNetworkProxy) SetEapMethod(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(method))
@@ -4183,12 +4838,22 @@ func (p *SupplicantStaNetworkProxy) SetEapPassword(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if password == nil {
@@ -4247,12 +4912,22 @@ func (p *SupplicantStaNetworkProxy) SetEapPhase2Method(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPhase2Method, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPhase2Method, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPhase2Method, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(method))
@@ -4303,12 +4978,22 @@ func (p *SupplicantStaNetworkProxy) SetEapPrivateKeyId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPrivateKeyId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPrivateKeyId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapPrivateKeyId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(id)
@@ -4359,12 +5044,22 @@ func (p *SupplicantStaNetworkProxy) SetEapSubjectMatch(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapSubjectMatch, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapSubjectMatch, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEapSubjectMatch, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(match)
@@ -4415,12 +5110,22 @@ func (p *SupplicantStaNetworkProxy) SetEdmg(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEdmg, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEdmg, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetEdmg, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -4471,12 +5176,22 @@ func (p *SupplicantStaNetworkProxy) SetGroupCipher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupCipher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupCipher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupCipher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(groupCipherMask))
@@ -4527,12 +5242,22 @@ func (p *SupplicantStaNetworkProxy) SetGroupMgmtCipher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupMgmtCipher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupMgmtCipher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetGroupMgmtCipher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(groupMgmtCipherMask))
@@ -4583,12 +5308,22 @@ func (p *SupplicantStaNetworkProxy) SetIdStr(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetIdStr, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetIdStr, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetIdStr, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(idStr)
@@ -4639,12 +5374,22 @@ func (p *SupplicantStaNetworkProxy) SetKeyMgmt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetKeyMgmt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetKeyMgmt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetKeyMgmt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(keyMgmtMask))
@@ -4695,12 +5440,22 @@ func (p *SupplicantStaNetworkProxy) SetOcsp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetOcsp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetOcsp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetOcsp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(ocspType))
@@ -4751,12 +5506,22 @@ func (p *SupplicantStaNetworkProxy) SetPairwiseCipher(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPairwiseCipher, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPairwiseCipher, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPairwiseCipher, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(pairwiseCipherMask))
@@ -4807,12 +5572,22 @@ func (p *SupplicantStaNetworkProxy) SetPmkCache(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPmkCache, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPmkCache, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPmkCache, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if serializedEntry == nil {
@@ -4871,12 +5646,22 @@ func (p *SupplicantStaNetworkProxy) SetProactiveKeyCaching(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProactiveKeyCaching, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProactiveKeyCaching, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProactiveKeyCaching, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -4927,12 +5712,22 @@ func (p *SupplicantStaNetworkProxy) SetProto(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProto, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProto, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetProto, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(protoMask))
@@ -4983,12 +5778,22 @@ func (p *SupplicantStaNetworkProxy) SetPsk(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPsk, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPsk, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPsk, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if psk == nil {
@@ -5047,12 +5852,22 @@ func (p *SupplicantStaNetworkProxy) SetPskPassphrase(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPskPassphrase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPskPassphrase, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetPskPassphrase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(psk)
@@ -5103,12 +5918,22 @@ func (p *SupplicantStaNetworkProxy) SetRequirePmf(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRequirePmf, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRequirePmf, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRequirePmf, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -5159,12 +5984,22 @@ func (p *SupplicantStaNetworkProxy) SetSaeH2eMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaeH2eMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaeH2eMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaeH2eMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(mode))
@@ -5215,12 +6050,22 @@ func (p *SupplicantStaNetworkProxy) SetSaePassword(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePassword, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePassword, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePassword, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(saePassword)
@@ -5271,12 +6116,22 @@ func (p *SupplicantStaNetworkProxy) SetSaePasswordId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePasswordId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePasswordId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSaePasswordId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(saePasswordId)
@@ -5327,12 +6182,22 @@ func (p *SupplicantStaNetworkProxy) SetScanSsid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetScanSsid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetScanSsid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetScanSsid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -5383,12 +6248,22 @@ func (p *SupplicantStaNetworkProxy) SetSsid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSsid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSsid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetSsid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if ssid == nil {
@@ -5447,12 +6322,22 @@ func (p *SupplicantStaNetworkProxy) SetUpdateIdentifier(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetUpdateIdentifier, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetUpdateIdentifier, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetUpdateIdentifier, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(id)
@@ -5503,12 +6388,22 @@ func (p *SupplicantStaNetworkProxy) SetWapiCertSuite(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWapiCertSuite, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWapiCertSuite, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWapiCertSuite, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteString16(suite)
@@ -5560,12 +6455,22 @@ func (p *SupplicantStaNetworkProxy) SetWepKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(keyIdx)
@@ -5627,12 +6532,22 @@ func (p *SupplicantStaNetworkProxy) SetWepTxKeyIdx(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepTxKeyIdx, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepTxKeyIdx, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetWepTxKeyIdx, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(keyIdx)
@@ -5683,12 +6598,22 @@ func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRoamingConsortiumSelection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRoamingConsortiumSelection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetRoamingConsortiumSelection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		if selectedRcoi == nil {
@@ -5747,12 +6672,22 @@ func (p *SupplicantStaNetworkProxy) SetMinimumTlsVersionEapPhase1Param(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(tlsVersion))
@@ -5803,12 +6738,22 @@ func (p *SupplicantStaNetworkProxy) SetStrictConservativePeerMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetStrictConservativePeerMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetStrictConservativePeerMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetStrictConservativePeerMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -5858,12 +6803,22 @@ func (p *SupplicantStaNetworkProxy) DisableEht(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkDisableEht, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkDisableEht, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkDisableEht, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 	} else {
@@ -5911,12 +6866,22 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetVendorData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetVendorData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantStaNetwork+"."+MethodISupplicantStaNetworkSetVendorData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	if _paramMap == nil {
 		{

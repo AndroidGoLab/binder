@@ -58,12 +58,22 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -103,12 +113,22 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -149,12 +169,22 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)

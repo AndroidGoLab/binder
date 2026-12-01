@@ -79,6 +79,13 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -86,6 +93,9 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -156,6 +166,13 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -163,6 +180,9 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -230,6 +250,13 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -237,6 +264,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -304,6 +334,13 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -311,6 +348,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -378,6 +418,13 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -385,6 +432,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -452,6 +502,13 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -459,6 +516,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -526,6 +586,13 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -533,6 +600,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -586,6 +656,13 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -593,6 +670,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -660,6 +740,13 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -667,6 +754,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

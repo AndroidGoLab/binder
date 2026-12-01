@@ -269,6 +269,11 @@ func (p *ActivityClientControllerProxy) ActivityIdle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityIdle, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -336,6 +341,11 @@ func (p *ActivityClientControllerProxy) ActivityResumed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityResumed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityResumed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -393,6 +403,11 @@ func (p *ActivityClientControllerProxy) ActivityRefreshed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityRefreshed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityRefreshed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -445,12 +460,22 @@ func (p *ActivityClientControllerProxy) ActivityTopResumedStateLost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityTopResumedStateLost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityTopResumedStateLost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityTopResumedStateLost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIActivityClientController)
 	if _paramMap == nil {
 	} else {
@@ -498,6 +523,11 @@ func (p *ActivityClientControllerProxy) ActivityPaused(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityPaused, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityPaused, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -575,6 +605,11 @@ func (p *ActivityClientControllerProxy) ActivityStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityStopped, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -650,6 +685,11 @@ func (p *ActivityClientControllerProxy) ActivityDestroyed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityDestroyed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityDestroyed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -703,6 +743,11 @@ func (p *ActivityClientControllerProxy) ActivityLocalRelaunch(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityLocalRelaunch, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityLocalRelaunch, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -758,6 +803,11 @@ func (p *ActivityClientControllerProxy) ActivityRelaunched(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityRelaunched, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerActivityRelaunched, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -812,6 +862,11 @@ func (p *ActivityClientControllerProxy) ReportSizeConfigurations(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/window/SizeConfigurationBuckets;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerReportSizeConfigurations, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerReportSizeConfigurations, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -876,6 +931,11 @@ func (p *ActivityClientControllerProxy) MoveActivityTaskToBack(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerMoveActivityTaskToBack, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerMoveActivityTaskToBack, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -958,6 +1018,11 @@ func (p *ActivityClientControllerProxy) ShouldUpRecreateTask(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerShouldUpRecreateTask, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerShouldUpRecreateTask, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1043,6 +1108,11 @@ func (p *ActivityClientControllerProxy) NavigateUpTo(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/content/Intent;", "Ljava/lang/String;", "I", "Landroid/content/Intent;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerNavigateUpTo, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerNavigateUpTo, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1146,6 +1216,11 @@ func (p *ActivityClientControllerProxy) ReleaseActivityInstance(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerReleaseActivityInstance, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerReleaseActivityInstance, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1226,6 +1301,11 @@ func (p *ActivityClientControllerProxy) FinishActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/content/Intent;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerFinishActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerFinishActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1320,6 +1400,11 @@ func (p *ActivityClientControllerProxy) FinishActivityAffinity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerFinishActivityAffinity, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerFinishActivityAffinity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1400,6 +1485,11 @@ func (p *ActivityClientControllerProxy) FinishSubActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerFinishSubActivity, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerFinishSubActivity, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1479,6 +1569,11 @@ func (p *ActivityClientControllerProxy) SetForceSendResultForMediaProjection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetForceSendResultForMediaProjection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetForceSendResultForMediaProjection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1551,6 +1646,11 @@ func (p *ActivityClientControllerProxy) IsTopOfTask(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsTopOfTask, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsTopOfTask, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1630,6 +1730,11 @@ func (p *ActivityClientControllerProxy) WillActivityBeVisible(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerWillActivityBeVisible, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerWillActivityBeVisible, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1707,6 +1812,11 @@ func (p *ActivityClientControllerProxy) GetDisplayId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetDisplayId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetDisplayId, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1786,6 +1896,11 @@ func (p *ActivityClientControllerProxy) GetTaskForActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetTaskForActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetTaskForActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1867,6 +1982,11 @@ func (p *ActivityClientControllerProxy) GetTaskConfiguration(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetTaskConfiguration, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetTaskConfiguration, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1951,6 +2071,11 @@ func (p *ActivityClientControllerProxy) GetActivityTokenBelow(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetActivityTokenBelow, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetActivityTokenBelow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2029,6 +2154,11 @@ func (p *ActivityClientControllerProxy) GetCallingActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetCallingActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetCallingActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2113,6 +2243,11 @@ func (p *ActivityClientControllerProxy) GetCallingPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetCallingPackage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetCallingPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2190,6 +2325,11 @@ func (p *ActivityClientControllerProxy) GetLaunchedFromUid(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetLaunchedFromUid, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetLaunchedFromUid, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2269,6 +2409,11 @@ func (p *ActivityClientControllerProxy) GetActivityCallerUid(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetActivityCallerUid, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetActivityCallerUid, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2355,6 +2500,11 @@ func (p *ActivityClientControllerProxy) GetLaunchedFromPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetLaunchedFromPackage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetLaunchedFromPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2433,6 +2583,11 @@ func (p *ActivityClientControllerProxy) GetActivityCallerPackage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetActivityCallerPackage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetActivityCallerPackage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2521,6 +2676,11 @@ func (p *ActivityClientControllerProxy) CheckActivityCallerContentUriPermission(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/IBinder;", "Landroid/net/Uri;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerCheckActivityCallerContentUriPermission, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerCheckActivityCallerContentUriPermission, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2624,6 +2784,11 @@ func (p *ActivityClientControllerProxy) SetRequestedOrientation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetRequestedOrientation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetRequestedOrientation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2699,6 +2864,11 @@ func (p *ActivityClientControllerProxy) GetRequestedOrientation(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetRequestedOrientation, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerGetRequestedOrientation, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2778,6 +2948,11 @@ func (p *ActivityClientControllerProxy) ConvertFromTranslucent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerConvertFromTranslucent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerConvertFromTranslucent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2856,6 +3031,11 @@ func (p *ActivityClientControllerProxy) ConvertToTranslucent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerConvertToTranslucent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerConvertToTranslucent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2944,6 +3124,11 @@ func (p *ActivityClientControllerProxy) IsImmersive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsImmersive, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsImmersive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3023,6 +3208,11 @@ func (p *ActivityClientControllerProxy) SetImmersive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetImmersive, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetImmersive, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3099,6 +3289,11 @@ func (p *ActivityClientControllerProxy) EnterPictureInPictureMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/app/PictureInPictureParams;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerEnterPictureInPictureMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerEnterPictureInPictureMode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3188,6 +3383,11 @@ func (p *ActivityClientControllerProxy) SetPictureInPictureParams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetPictureInPictureParams, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetPictureInPictureParams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3271,6 +3471,11 @@ func (p *ActivityClientControllerProxy) SetShouldDockBigOverlays(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetShouldDockBigOverlays, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetShouldDockBigOverlays, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3327,6 +3532,11 @@ func (p *ActivityClientControllerProxy) ToggleFreeformWindowingMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerToggleFreeformWindowingMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerToggleFreeformWindowingMode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3403,6 +3613,11 @@ func (p *ActivityClientControllerProxy) RequestMultiwindowFullscreen(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerRequestMultiwindowFullscreen, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerRequestMultiwindowFullscreen, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3467,6 +3682,11 @@ func (p *ActivityClientControllerProxy) StartLockTaskModeByToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStartLockTaskModeByToken, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStartLockTaskModeByToken, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3520,6 +3740,11 @@ func (p *ActivityClientControllerProxy) StopLockTaskModeByToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStopLockTaskModeByToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStopLockTaskModeByToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3575,6 +3800,11 @@ func (p *ActivityClientControllerProxy) ShowLockTaskEscapeMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerShowLockTaskEscapeMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerShowLockTaskEscapeMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3629,6 +3859,11 @@ func (p *ActivityClientControllerProxy) SetTaskDescription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/app/ActivityManager$TaskDescription;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetTaskDescription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetTaskDescription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3712,6 +3947,11 @@ func (p *ActivityClientControllerProxy) ShowAssistFromActivity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerShowAssistFromActivity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerShowAssistFromActivity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3800,6 +4040,11 @@ func (p *ActivityClientControllerProxy) IsRootVoiceInteraction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsRootVoiceInteraction, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsRootVoiceInteraction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3878,6 +4123,11 @@ func (p *ActivityClientControllerProxy) StartLocalVoiceInteraction(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStartLocalVoiceInteraction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStartLocalVoiceInteraction, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3961,6 +4211,11 @@ func (p *ActivityClientControllerProxy) StopLocalVoiceInteraction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStopLocalVoiceInteraction, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerStopLocalVoiceInteraction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4035,6 +4290,11 @@ func (p *ActivityClientControllerProxy) SetShowWhenLocked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetShowWhenLocked, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetShowWhenLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4093,6 +4353,11 @@ func (p *ActivityClientControllerProxy) SetInheritShowWhenLocked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetInheritShowWhenLocked, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetInheritShowWhenLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4150,6 +4415,11 @@ func (p *ActivityClientControllerProxy) SetTurnScreenOn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetTurnScreenOn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetTurnScreenOn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4228,6 +4498,11 @@ func (p *ActivityClientControllerProxy) SetAllowCrossUidActivitySwitchFromBelow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetAllowCrossUidActivitySwitchFromBelow, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetAllowCrossUidActivitySwitchFromBelow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4285,6 +4560,11 @@ func (p *ActivityClientControllerProxy) ReportActivityFullyDrawn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerReportActivityFullyDrawn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerReportActivityFullyDrawn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4346,6 +4626,11 @@ func (p *ActivityClientControllerProxy) OverrideActivityTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerOverrideActivityTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerOverrideActivityTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4414,6 +4699,11 @@ func (p *ActivityClientControllerProxy) ClearOverrideActivityTransition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerClearOverrideActivityTransition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerClearOverrideActivityTransition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4474,6 +4764,11 @@ func (p *ActivityClientControllerProxy) OverridePendingTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerOverridePendingTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerOverridePendingTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4561,6 +4856,11 @@ func (p *ActivityClientControllerProxy) SetVrMode(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z", "Landroid/content/ComponentName;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetVrMode, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetVrMode, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4653,6 +4953,11 @@ func (p *ActivityClientControllerProxy) SetRecentsScreenshotEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetRecentsScreenshotEnabled, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetRecentsScreenshotEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4709,6 +5014,11 @@ func (p *ActivityClientControllerProxy) InvalidateHomeTaskSnapshot(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerInvalidateHomeTaskSnapshot, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerInvalidateHomeTaskSnapshot, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4784,6 +5094,11 @@ func (p *ActivityClientControllerProxy) DismissKeyguard(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Lcom/android/internal/policy/IKeyguardDismissCallback;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerDismissKeyguard, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerDismissKeyguard, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4869,6 +5184,11 @@ func (p *ActivityClientControllerProxy) RegisterRemoteAnimations(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerRegisterRemoteAnimations, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerRegisterRemoteAnimations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4951,6 +5271,11 @@ func (p *ActivityClientControllerProxy) UnregisterRemoteAnimations(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerUnregisterRemoteAnimations, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerUnregisterRemoteAnimations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5025,6 +5350,11 @@ func (p *ActivityClientControllerProxy) OnBackPressed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerOnBackPressed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerOnBackPressed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5086,6 +5416,11 @@ func (p *ActivityClientControllerProxy) SplashScreenAttached(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSplashScreenAttached, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSplashScreenAttached, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5142,6 +5477,11 @@ func (p *ActivityClientControllerProxy) RequestCompatCameraControl(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z", "Z", "Landroid/app/ICompatCameraControlCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerRequestCompatCameraControl, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerRequestCompatCameraControl, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5209,6 +5549,11 @@ func (p *ActivityClientControllerProxy) EnableTaskLocaleOverride(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerEnableTaskLocaleOverride, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerEnableTaskLocaleOverride, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5283,6 +5628,11 @@ func (p *ActivityClientControllerProxy) IsRequestedToLaunchInTaskFragment(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsRequestedToLaunchInTaskFragment, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerIsRequestedToLaunchInTaskFragment, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -5369,6 +5719,11 @@ func (p *ActivityClientControllerProxy) SetActivityRecordInputSinkEnabled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetActivityRecordInputSinkEnabled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIActivityClientController+"."+MethodIActivityClientControllerSetActivityRecordInputSinkEnabled, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -63,12 +63,22 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGpsGeofenceHardware)
 	if _paramMap == nil {
 	} else {
@@ -128,12 +138,22 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGpsGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -210,12 +230,22 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareRemoveHardwareGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareRemoveHardwareGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareRemoveHardwareGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGpsGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -271,12 +301,22 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwarePauseHardwareGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwarePauseHardwareGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwarePauseHardwareGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGpsGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -333,12 +373,22 @@ func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareResumeHardwareGeofence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareResumeHardwareGeofence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGpsGeofenceHardware+"."+MethodIGpsGeofenceHardwareResumeHardwareGeofence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGpsGeofenceHardware)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)

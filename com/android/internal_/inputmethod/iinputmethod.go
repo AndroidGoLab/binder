@@ -113,6 +113,11 @@ func (p *InputMethodProxy) InitializeInternal(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodInitializeInternal, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodInitializeInternal, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,6 +174,11 @@ func (p *InputMethodProxy) OnCreateInlineSuggestionsRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InlineSuggestionsRequestInfo;", "Lcom/android/internal/inputmethod/IInlineSuggestionsRequestCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodOnCreateInlineSuggestionsRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodOnCreateInlineSuggestionsRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -233,6 +243,11 @@ func (p *InputMethodProxy) BindInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodBindInput, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodBindInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -287,12 +302,22 @@ func (p *InputMethodProxy) UnbindInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodUnbindInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodUnbindInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodUnbindInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 	} else {
@@ -329,6 +354,11 @@ func (p *InputMethodProxy) StartInput(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/IInputMethod$StartInputParams;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodStartInput, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodStartInput, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -385,12 +415,22 @@ func (p *InputMethodProxy) OnNavButtonFlagsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodOnNavButtonFlagsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodOnNavButtonFlagsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodOnNavButtonFlagsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 		_data.WriteInt32(navButtonFlags)
@@ -431,6 +471,11 @@ func (p *InputMethodProxy) CreateSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputChannel;", "Lcom/android/internal/inputmethod/IInputMethodSessionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodCreateSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodCreateSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -496,6 +541,11 @@ func (p *InputMethodProxy) SetSessionEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodSetSessionEnabled, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodSetSessionEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -555,6 +605,11 @@ func (p *InputMethodProxy) ShowSoftInput(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/view/inputmethod/ImeTracker$Token;", "I", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodShowSoftInput, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodShowSoftInput, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -634,6 +689,11 @@ func (p *InputMethodProxy) HideSoftInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodHideSoftInput, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodHideSoftInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -708,12 +768,22 @@ func (p *InputMethodProxy) UpdateEditorToolType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodUpdateEditorToolType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodUpdateEditorToolType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodUpdateEditorToolType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 		_data.WriteInt32(toolType)
@@ -753,6 +823,11 @@ func (p *InputMethodProxy) ChangeInputMethodSubtype(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodChangeInputMethodSubtype, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodChangeInputMethodSubtype, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -812,6 +887,11 @@ func (p *InputMethodProxy) CanStartStylusHandwriting(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/inputmethod/IConnectionlessHandwritingCallback;", "Landroid/view/inputmethod/CursorAnchorInfo;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodCanStartStylusHandwriting, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodCanStartStylusHandwriting, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -883,12 +963,22 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodStartStylusHandwriting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodStartStylusHandwriting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodStartStylusHandwriting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 		_data.WriteInt32(requestId)
@@ -959,12 +1049,22 @@ func (p *InputMethodProxy) CommitHandwritingDelegationTextIfAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodCommitHandwritingDelegationTextIfAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodCommitHandwritingDelegationTextIfAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodCommitHandwritingDelegationTextIfAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 	} else {
@@ -1000,12 +1100,22 @@ func (p *InputMethodProxy) DiscardHandwritingDelegationText(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodDiscardHandwritingDelegationText, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodDiscardHandwritingDelegationText, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodDiscardHandwritingDelegationText, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 	} else {
@@ -1041,12 +1151,22 @@ func (p *InputMethodProxy) InitInkWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodInitInkWindow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodInitInkWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodInitInkWindow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 	} else {
@@ -1082,12 +1202,22 @@ func (p *InputMethodProxy) FinishStylusHandwriting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodFinishStylusHandwriting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodFinishStylusHandwriting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodFinishStylusHandwriting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 	} else {
@@ -1123,12 +1253,22 @@ func (p *InputMethodProxy) RemoveStylusHandwritingWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodRemoveStylusHandwritingWindow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodRemoveStylusHandwritingWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodRemoveStylusHandwritingWindow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 	} else {
@@ -1165,12 +1305,22 @@ func (p *InputMethodProxy) SetStylusWindowIdleTimeoutForTest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodSetStylusWindowIdleTimeoutForTest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInputMethod+"."+MethodIInputMethodSetStylusWindowIdleTimeoutForTest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputMethod+"."+MethodIInputMethodSetStylusWindowIdleTimeoutForTest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	if _paramMap == nil {
 		_data.WriteInt64(timeout)

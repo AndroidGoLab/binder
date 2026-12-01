@@ -64,6 +64,11 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,6 +155,11 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -225,6 +235,11 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/IDisplayAreaOrganizer;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -317,6 +332,11 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayAreaOrganizerController+"."+MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -67,12 +67,22 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -117,12 +127,22 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	if _paramMap == nil {
 	} else {
@@ -160,12 +180,22 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -219,6 +249,11 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -293,6 +328,11 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/ISurfaceControlViewHostParent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -60,12 +60,22 @@ func (p *CasListenerProxy) OnEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICasListener)
 	if _paramMap == nil {
 		_data.WriteInt32(event)
@@ -133,12 +143,22 @@ func (p *CasListenerProxy) OnSessionEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICasListener)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -215,12 +235,22 @@ func (p *CasListenerProxy) OnStatusUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICasListener)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(event))

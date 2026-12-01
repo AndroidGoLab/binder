@@ -55,12 +55,22 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheUpdateScores, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheUpdateScores, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheUpdateScores, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreCache)
 	if _paramMap == nil {
 		if networks == nil {
@@ -119,12 +129,22 @@ func (p *NetworkScoreCacheProxy) ClearScores(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheClearScores, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheClearScores, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkScoreCache+"."+MethodINetworkScoreCacheClearScores, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkScoreCache)
 	if _paramMap == nil {
 	} else {

@@ -70,12 +70,22 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteBool(connected)
@@ -117,12 +127,22 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnStorageStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteString16(path)
@@ -170,12 +190,22 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -227,12 +257,22 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeRecordChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -278,12 +318,22 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnVolumeForgotten, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteString16(fsUuid)
@@ -324,12 +374,22 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskScanned, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -378,12 +438,22 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageEventListener+"."+MethodIStorageEventListenerOnDiskDestroyed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageEventListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

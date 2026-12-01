@@ -66,12 +66,22 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	if _paramMap == nil {
 	} else {
@@ -107,12 +117,22 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	if _paramMap == nil {
 	} else {
@@ -149,12 +169,22 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)
@@ -193,12 +223,22 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	if _paramMap == nil {
 	} else {
@@ -234,12 +274,22 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	if _paramMap == nil {
 	} else {
@@ -275,12 +325,22 @@ func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 	if _paramMap == nil {
 	} else {

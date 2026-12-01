@@ -84,6 +84,11 @@ func (p *GraphicBufferSourceProxy) Configure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -160,12 +165,22 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteBool(suspend)
@@ -219,12 +234,22 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt64(repeatAfterUs)
@@ -275,12 +300,22 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteFloat32(maxFps)
@@ -332,12 +367,22 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteFloat64(fps)
@@ -391,12 +436,22 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt64(startTimeUs)
@@ -447,12 +502,22 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt64(stopTimeUs)
@@ -502,12 +567,22 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 	} else {
@@ -560,12 +635,22 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt32(aspects)
@@ -616,12 +701,22 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt64(timeOffsetsUs)
@@ -671,12 +766,22 @@ func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	if _paramMap == nil {
 	} else {

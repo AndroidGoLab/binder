@@ -63,6 +63,11 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,6 +129,11 @@ func (p *ControlsSubscriberProxy) OnNext(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/service/controls/Control;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -189,6 +199,11 @@ func (p *ControlsSubscriberProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -245,6 +260,11 @@ func (p *ControlsSubscriberProxy) OnComplete(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

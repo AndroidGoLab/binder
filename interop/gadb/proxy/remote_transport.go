@@ -27,7 +27,8 @@ const methodMetadataTimeout = 5 * time.Second
 // Daemon. It implements a Transact method compatible with generated
 // proxy code.
 type RemoteTransport struct {
-	conn net.Conn
+	conn    net.Conn
+	retired error
 	// mu serializes all exchanges and guards the negotiated target metadata caches.
 	mu             sync.Mutex
 	featureAnswers map[string]wireFeatureState
@@ -82,19 +83,41 @@ func (rt *RemoteTransport) Transact(
 	if data != nil {
 		rawData = data.Data()
 	}
+	if err := validateRequestSize(descriptor, rawData); err != nil {
+		return nil, err
+	}
 
 	rt.mu.Lock()
 	defer rt.mu.Unlock()
+	if err := rt.retired; err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if deadline, ok := ctx.Deadline(); ok {
+		if err := rt.conn.SetDeadline(deadline); err != nil {
+			return nil, rt.retire(err)
+		}
+	}
 
 	if err := WriteRequest(rt.conn, descriptor, code, flags, rawData); err != nil {
-		return nil, fmt.Errorf("sending request: %w", err)
+		return nil, rt.retire(fmt.Errorf("sending request: %w", err))
 	}
 
 	statusCode, replyData, err := ReadResponse(rt.conn)
 	if err != nil {
-		return nil, fmt.Errorf("reading response: %w", err)
+		return nil, rt.retire(fmt.Errorf("reading response: %w", err))
 	}
 
+	if _, ok := ctx.Deadline(); ok {
+		if err := rt.conn.SetDeadline(time.Time{}); err != nil {
+			return nil, rt.retire(err)
+		}
+	}
+	if statusCode != 0 && (statusCode != statusTransactFailed || len(replyData) != 0) {
+		return nil, rt.retire(fmt.Errorf("invalid raw transaction status %d with %d data bytes", statusCode, len(replyData)))
+	}
 	if statusCode != 0 {
 		return nil, &TransactError{
 			Descriptor: descriptor,
@@ -126,6 +149,9 @@ func (rt *RemoteTransport) ResolveMethod(
 
 	rt.mu.Lock()
 	defer rt.mu.Unlock()
+	if err := rt.retired; err != nil {
+		return binder.MethodMetadata{}, err
+	}
 	if err := ctx.Err(); err != nil {
 		return binder.MethodMetadata{}, err
 	}
@@ -141,14 +167,14 @@ func (rt *RemoteTransport) ResolveMethod(
 		return binder.MethodMetadata{}, fmt.Errorf("setting method lookup deadline: %w", err)
 	}
 	if err := writeMethodQuery(rt.conn, name); err != nil {
-		return binder.MethodMetadata{}, errors.Join(fmt.Errorf("sending method query: %w", err), rt.conn.Close())
+		return binder.MethodMetadata{}, rt.retire(fmt.Errorf("sending method query: %w", err))
 	}
 	answer, err := readMethodAnswer(rt.conn)
 	if err != nil {
-		return binder.MethodMetadata{}, errors.Join(fmt.Errorf("reading method answer: %w", err), rt.conn.Close())
+		return binder.MethodMetadata{}, rt.retire(fmt.Errorf("reading method answer: %w", err))
 	}
 	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-		return binder.MethodMetadata{}, errors.Join(fmt.Errorf("clearing method lookup deadline: %w", err), rt.conn.Close())
+		return binder.MethodMetadata{}, rt.retire(fmt.Errorf("clearing method lookup deadline: %w", err))
 	}
 	if err := ctx.Err(); err != nil {
 		return binder.MethodMetadata{}, err
@@ -164,6 +190,14 @@ func (rt *RemoteTransport) ResolveMethod(
 	return answer.Metadata, nil
 }
 
+// retire closes a stream that can no longer be trusted; caller holds mu.
+//
+// Example: stop all later requests after a short frame write.
+func (rt *RemoteTransport) retire(cause error) error {
+	rt.retired = errors.Join(cause, rt.conn.Close())
+	return rt.retired
+}
+
 // ProtocolCapabilities returns the daemon's negotiated target snapshot.
 //
 // Example: choose a target-specific wire format on a non-Android host.
@@ -173,7 +207,11 @@ func (rt *RemoteTransport) ProtocolCapabilities() binder.ProtocolCapabilities {
 
 // Close closes the TCP connection to the daemon.
 func (rt *RemoteTransport) Close() error {
-	return rt.conn.Close()
+	err := rt.conn.Close()
+	if errors.Is(err, net.ErrClosed) {
+		return nil
+	}
+	return err
 }
 
 // TransactError indicates that the daemon returned a non-zero status code.

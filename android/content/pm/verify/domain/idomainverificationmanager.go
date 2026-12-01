@@ -76,12 +76,22 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 	} else {
@@ -147,12 +157,22 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -213,6 +233,13 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -220,6 +247,9 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -283,6 +313,13 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -290,6 +327,9 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(domain)
@@ -368,12 +408,22 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(domainSetId)
@@ -442,6 +492,13 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -449,6 +506,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -507,6 +567,13 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -514,6 +581,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 	if _paramMap == nil {
 		_data.WriteString16(domainSetId)
@@ -585,6 +655,11 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -664,6 +739,11 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

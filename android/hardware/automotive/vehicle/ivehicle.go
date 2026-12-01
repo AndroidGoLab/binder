@@ -74,12 +74,22 @@ func (p *VehicleProxy) GetAllPropConfigs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetAllPropConfigs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	if _paramMap == nil {
 	} else {
@@ -137,12 +147,22 @@ func (p *VehicleProxy) GetPropConfigs(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVehicle+"."+MethodIVehicleGetPropConfigs, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 	if _paramMap == nil {
 		{
@@ -214,6 +234,11 @@ func (p *VehicleProxy) GetValues(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/IVehicleCallback;", "Landroid/hardware/automotive/vehicle/GetValueRequests;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetValues, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleGetValues, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -298,6 +323,11 @@ func (p *VehicleProxy) SetValues(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleSetValues, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleSetValues, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -381,6 +411,11 @@ func (p *VehicleProxy) Subscribe(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/IVehicleCallback;", "[Landroid/hardware/automotive/vehicle/SubscribeOptions;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleSubscribe, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleSubscribe, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -478,6 +513,11 @@ func (p *VehicleProxy) Unsubscribe(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleUnsubscribe, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleUnsubscribe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -564,6 +604,11 @@ func (p *VehicleProxy) ReturnSharedMemory(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/IVehicleCallback;", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVehicle+"."+MethodIVehicleReturnSharedMemory, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

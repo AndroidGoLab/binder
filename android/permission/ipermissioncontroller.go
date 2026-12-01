@@ -110,6 +110,11 @@ func (p *PermissionControllerProxy) RevokeRuntimePermissions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermissions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermissions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -184,12 +189,22 @@ func (p *PermissionControllerProxy) GetRuntimePermissionBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetRuntimePermissionBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetRuntimePermissionBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetRuntimePermissionBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -239,12 +254,22 @@ func (p *PermissionControllerProxy) StageAndApplyRuntimePermissionsBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -295,12 +320,22 @@ func (p *PermissionControllerProxy) ApplyStagedRuntimePermissionBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerApplyStagedRuntimePermissionBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerApplyStagedRuntimePermissionBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerApplyStagedRuntimePermissionBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -359,12 +394,22 @@ func (p *PermissionControllerProxy) GetAppPermissions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetAppPermissions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetAppPermissions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetAppPermissions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -414,12 +459,22 @@ func (p *PermissionControllerProxy) RevokeRuntimePermission(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeRuntimePermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -464,12 +519,22 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerCountPermissionApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerCountPermissionApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerCountPermissionApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		if permissionNames == nil {
@@ -537,12 +602,22 @@ func (p *PermissionControllerProxy) GetPermissionUsages(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetPermissionUsages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetPermissionUsages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPermissionUsages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteBool(countSystem)
@@ -596,12 +671,22 @@ func (p *PermissionControllerProxy) SetRuntimePermissionGrantStateByDeviceAdminF
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(callerPackageName)
@@ -659,12 +744,22 @@ func (p *PermissionControllerProxy) GrantOrUpgradeDefaultRuntimePermissions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -711,12 +806,22 @@ func (p *PermissionControllerProxy) NotifyOneTimePermissionSessionTimeout(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -760,12 +865,22 @@ func (p *PermissionControllerProxy) UpdateUserSensitiveForApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerUpdateUserSensitiveForApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerUpdateUserSensitiveForApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerUpdateUserSensitiveForApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -815,12 +930,22 @@ func (p *PermissionControllerProxy) GetPrivilegesDescriptionStringForProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(deviceProfileName)
@@ -870,12 +995,22 @@ func (p *PermissionControllerProxy) GetPlatformPermissionsForGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetPlatformPermissionsForGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetPlatformPermissionsForGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetPlatformPermissionsForGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(permissionGroupName)
@@ -925,12 +1060,22 @@ func (p *PermissionControllerProxy) GetGroupOfPlatformPermission(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetGroupOfPlatformPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetGroupOfPlatformPermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetGroupOfPlatformPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(permissionName)
@@ -979,12 +1124,22 @@ func (p *PermissionControllerProxy) GetUnusedAppCount(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetUnusedAppCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetUnusedAppCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetUnusedAppCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1031,12 +1186,22 @@ func (p *PermissionControllerProxy) GetHibernationEligibility(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetHibernationEligibility, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerGetHibernationEligibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerGetHibernationEligibility, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1088,12 +1253,22 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeSelfPermissionsOnKill, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeSelfPermissionsOnKill, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionController+"."+MethodIPermissionControllerRevokeSelfPermissionsOnKill, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPermissionController)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

@@ -55,12 +55,22 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVcnStatusCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(statusCode)
@@ -103,12 +113,22 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVcnStatusCallback)
 	if _paramMap == nil {
 		_data.WriteString16(gatewayConnectionName)

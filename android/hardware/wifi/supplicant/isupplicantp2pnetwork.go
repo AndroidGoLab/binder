@@ -78,12 +78,22 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -135,12 +145,22 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -210,12 +230,22 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -267,12 +297,22 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -324,12 +364,22 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -381,12 +431,22 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -439,12 +499,22 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -496,12 +566,22 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -553,12 +633,22 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 	} else {
@@ -611,12 +701,22 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 	if _paramMap == nil {
 		{

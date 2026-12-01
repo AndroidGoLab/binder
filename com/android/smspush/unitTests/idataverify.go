@@ -55,12 +55,22 @@ func (p *DataVerifyProxy) VerifyData(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyVerifyData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyVerifyData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataVerify+"."+MethodIDataVerifyVerifyData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataVerify)
 	if _paramMap == nil {
 		_data.WriteByteArray(pdu)
@@ -115,12 +125,22 @@ func (p *DataVerifyProxy) ResetData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyResetData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyResetData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataVerify+"."+MethodIDataVerifyResetData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDataVerify)
 	if _paramMap == nil {
 	} else {

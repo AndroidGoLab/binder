@@ -86,6 +86,11 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCreateTestSession, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -169,6 +174,13 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -176,6 +188,9 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetSensorProperties, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -236,12 +251,22 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorDumpSensorServiceStateProto, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteBool(clearSchedulerBuffer)
@@ -304,6 +329,11 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;", "J", "I", "Landroid/hardware/biometrics/IBiometricSensorReceiver;", "Ljava/lang/String;", "J", "I", "Z", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorPrepareForAuthentication, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -409,12 +439,22 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorStartPreparedClient, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteInt32(cookie)
@@ -466,6 +506,11 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorCancelAuthenticationFromService, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -545,6 +590,13 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -552,6 +604,9 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorIsHardwareDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -606,6 +661,13 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -613,6 +675,9 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorHasEnrolledTemplates, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -670,6 +735,13 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -677,6 +749,9 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetLockoutModeForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -732,6 +807,11 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/biometrics/IInvalidationCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorInvalidateAuthenticatorId, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -808,6 +888,13 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -815,6 +902,9 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorGetAuthenticatorId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -871,6 +961,11 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "[B"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBiometricAuthenticator+"."+MethodIBiometricAuthenticatorResetLockout, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

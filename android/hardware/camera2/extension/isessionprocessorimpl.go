@@ -87,6 +87,11 @@ func (p *SessionProcessorImplProxy) InitSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplInitSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplInitSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -225,6 +230,11 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplDeInitSession, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplDeInitSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -298,6 +308,11 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/IRequestProcessorImpl;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplOnCaptureSessionStart, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplOnCaptureSessionStart, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -373,12 +388,22 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionEnd(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplOnCaptureSessionEnd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplOnCaptureSessionEnd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplOnCaptureSessionEnd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	if _paramMap == nil {
 	} else {
@@ -426,6 +451,11 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/ICaptureCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStartRepeating, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStartRepeating, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -503,12 +533,22 @@ func (p *SessionProcessorImplProxy) StopRepeating(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStopRepeating, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStopRepeating, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStopRepeating, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	if _paramMap == nil {
 	} else {
@@ -557,6 +597,11 @@ func (p *SessionProcessorImplProxy) StartCapture(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/ICaptureCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStartCapture, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStartCapture, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -638,12 +683,22 @@ func (p *SessionProcessorImplProxy) SetParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplSetParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplSetParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplSetParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -701,6 +756,11 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/CaptureRequest;", "Landroid/hardware/camera2/extension/ICaptureCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStartTrigger, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplStartTrigger, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -787,12 +847,22 @@ func (p *SessionProcessorImplProxy) GetRealtimeCaptureLatency(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplGetRealtimeCaptureLatency, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplGetRealtimeCaptureLatency, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionProcessorImpl+"."+MethodISessionProcessorImplGetRealtimeCaptureLatency, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	if _paramMap == nil {
 	} else {

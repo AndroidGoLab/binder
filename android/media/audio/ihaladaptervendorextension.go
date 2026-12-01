@@ -66,12 +66,22 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(scope))
@@ -146,12 +156,22 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	if _err != nil {
 		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(scope))
@@ -300,12 +320,22 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
 	if _paramMap == nil {
 		_data.WriteString16(rawValue)
@@ -379,12 +409,22 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
 	if _paramMap == nil {
 		_data.WriteString16(rawValue)
@@ -459,12 +499,22 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(scope))

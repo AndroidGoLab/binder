@@ -61,12 +61,22 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsApkVeritySupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	if _paramMap == nil {
 	} else {
@@ -120,12 +130,22 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	if _paramMap == nil {
 		_data.WriteByteArray(certificateBytes)
@@ -184,6 +204,11 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceCreateAuthToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -263,6 +288,11 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IInstalld$IFsveritySetupAuthToken;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFileIntegrityService+"."+MethodIFileIntegrityServiceSetupFsverity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

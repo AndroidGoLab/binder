@@ -94,6 +94,11 @@ func (p *BluetoothHidDeviceProxy) RegisterApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceRegisterApp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceRegisterApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -208,6 +213,11 @@ func (p *BluetoothHidDeviceProxy) UnregisterApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceUnregisterApp, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceUnregisterApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -290,6 +300,11 @@ func (p *BluetoothHidDeviceProxy) SendReport(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "[B", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceSendReport, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceSendReport, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -389,6 +404,11 @@ func (p *BluetoothHidDeviceProxy) ReplyReport(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "B", "B", "[B", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceReplyReport, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceReplyReport, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -490,6 +510,11 @@ func (p *BluetoothHidDeviceProxy) ReportError(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceReportError, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceReportError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -583,6 +608,11 @@ func (p *BluetoothHidDeviceProxy) Unplug(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceUnplug, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceUnplug, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -672,6 +702,11 @@ func (p *BluetoothHidDeviceProxy) Connect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceConnect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceConnect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -763,6 +798,11 @@ func (p *BluetoothHidDeviceProxy) Disconnect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceDisconnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -851,6 +891,11 @@ func (p *BluetoothHidDeviceProxy) GetConnectedDevices(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetConnectedDevices, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetConnectedDevices, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -950,6 +995,11 @@ func (p *BluetoothHidDeviceProxy) GetDevicesMatchingConnectionStates(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetDevicesMatchingConnectionStates, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetDevicesMatchingConnectionStates, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1067,6 +1117,11 @@ func (p *BluetoothHidDeviceProxy) GetConnectionState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetConnectionState, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetConnectionState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1156,6 +1211,11 @@ func (p *BluetoothHidDeviceProxy) GetUserAppName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetUserAppName, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceGetUserAppName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1237,6 +1297,11 @@ func (p *BluetoothHidDeviceProxy) SetConnectionPolicy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceSetConnectionPolicy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHidDevice+"."+MethodIBluetoothHidDeviceSetConnectionPolicy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

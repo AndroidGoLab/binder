@@ -64,12 +64,22 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetFeatureResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	if _paramMap == nil {
 		_data.WriteInt32(feature)
@@ -121,12 +131,22 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetFeatureResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	if _paramMap == nil {
 		_data.WriteInt32(feature)
@@ -176,12 +196,22 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnGetVideoQuality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	if _paramMap == nil {
 		_data.WriteInt32(status)
@@ -224,12 +254,22 @@ func (p *msConfigListenerProxy) OnSetVideoQuality(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorImsConfigListener+"."+MethodImsConfigListenerOnSetVideoQuality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorImsConfigListener)
 	if _paramMap == nil {
 		_data.WriteInt32(status)

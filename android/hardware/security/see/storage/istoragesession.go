@@ -66,12 +66,22 @@ func (p *StorageSessionProxy) CommitChanges(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionCommitChanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	if _paramMap == nil {
 	} else {
@@ -118,12 +128,22 @@ func (p *StorageSessionProxy) AbandonChanges(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionAbandonChanges, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	if _paramMap == nil {
 	} else {
@@ -172,6 +192,11 @@ func (p *StorageSessionProxy) OpenFile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/security/see/storage/OpenOptions;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenFile, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -259,12 +284,22 @@ func (p *StorageSessionProxy) DeleteFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionDeleteFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	if _paramMap == nil {
 		_data.WriteString16(filePath)
@@ -326,12 +361,22 @@ func (p *StorageSessionProxy) RenameFile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStorageSession+"."+MethodIStorageSessionRenameFile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 	if _paramMap == nil {
 		_data.WriteString16(currentPath)
@@ -395,6 +440,11 @@ func (p *StorageSessionProxy) OpenDir(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStorageSession+"."+MethodIStorageSessionOpenDir, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

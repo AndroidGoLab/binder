@@ -99,6 +99,11 @@ func (p *StreamOutProxy) GetStreamCommon(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -172,12 +177,22 @@ func (p *StreamOutProxy) UpdateMetadata(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -234,12 +249,22 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -295,12 +320,22 @@ func (p *StreamOutProxy) GetHwVolume(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 	} else {
@@ -366,12 +401,22 @@ func (p *StreamOutProxy) SetHwVolume(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		{
@@ -431,12 +476,22 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 	} else {
@@ -489,12 +544,22 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WriteFloat32(leveldB)
@@ -544,12 +609,22 @@ func (p *StreamOutProxy) GetDualMonoMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 	} else {
@@ -603,12 +678,22 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
@@ -658,12 +743,22 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 	} else {
@@ -730,12 +825,22 @@ func (p *StreamOutProxy) SetLatencyMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(mode))
@@ -785,12 +890,22 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 	} else {
@@ -848,12 +963,22 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -911,12 +1036,22 @@ func (p *StreamOutProxy) SelectPresentation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 	if _paramMap == nil {
 		_data.WriteInt32(presentationId)

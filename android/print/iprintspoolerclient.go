@@ -62,12 +62,22 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -113,12 +123,22 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -163,12 +183,22 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	if _paramMap == nil {
 	} else {
@@ -205,12 +235,22 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

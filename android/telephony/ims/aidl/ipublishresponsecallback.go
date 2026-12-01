@@ -56,12 +56,22 @@ func (p *PublishResponseCallbackProxy) OnCommandError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPublishResponseCallback+"."+MethodIPublishResponseCallbackOnCommandError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPublishResponseCallback+"."+MethodIPublishResponseCallbackOnCommandError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPublishResponseCallback+"."+MethodIPublishResponseCallbackOnCommandError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPublishResponseCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(code)
@@ -101,12 +111,22 @@ func (p *PublishResponseCallbackProxy) OnNetworkResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPublishResponseCallback+"."+MethodIPublishResponseCallbackOnNetworkResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPublishResponseCallback+"."+MethodIPublishResponseCallbackOnNetworkResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPublishResponseCallback+"."+MethodIPublishResponseCallbackOnNetworkResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPublishResponseCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

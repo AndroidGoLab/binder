@@ -120,6 +120,11 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitScreenListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,6 +178,11 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/splitscreen/ISplitScreenListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitScreenListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -228,6 +238,11 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenRegisterSplitSelectListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -282,6 +297,11 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenUnregisterSplitSelectListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -335,12 +355,22 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenRemoveFromSideStage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	if _paramMap == nil {
 		_data.WriteInt32(taskId)
@@ -380,12 +410,22 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreen, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	if _paramMap == nil {
 		_data.WriteInt32(toTopTaskId)
@@ -425,12 +465,22 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenExitSplitScreenOnHide, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	if _paramMap == nil {
 		_data.WriteBool(exitSplitScreenOnHide)
@@ -472,6 +522,11 @@ func (p *SplitScreenProxy) StartTask(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTask, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTask, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -539,6 +594,11 @@ func (p *SplitScreenProxy) StartShortcut(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/Bundle;", "Landroid/os/UserHandle;", "Lcom/android/internal/logging/InstanceId;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcut, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -626,6 +686,11 @@ func (p *SplitScreenProxy) StartIntent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "I", "Landroid/content/Intent;", "I", "Landroid/os/Bundle;", "Lcom/android/internal/logging/InstanceId;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -723,6 +788,11 @@ func (p *SplitScreenProxy) StartTasks(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;", "I", "Landroid/os/Bundle;", "I", "I", "Landroid/window/RemoteTransition;", "Lcom/android/internal/logging/InstanceId;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTasks, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -826,6 +896,11 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "I", "Landroid/os/Bundle;", "I", "Landroid/os/Bundle;", "I", "I", "Landroid/window/RemoteTransition;", "Lcom/android/internal/logging/InstanceId;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTask, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -938,6 +1013,11 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1046,6 +1126,11 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartTasksWithLegacyTransition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1148,6 +1233,11 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "I", "Landroid/os/Bundle;", "I", "Landroid/os/Bundle;", "I", "I", "Landroid/view/RemoteAnimationAdapter;", "Lcom/android/internal/logging/InstanceId;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentAndTaskWithLegacyTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1260,6 +1350,11 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1371,6 +1466,11 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "I", "Landroid/content/pm/ShortcutInfo;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;", "I", "Landroid/content/pm/ShortcutInfo;", "Landroid/os/Bundle;", "I", "I", "Landroid/view/RemoteAnimationAdapter;", "Lcom/android/internal/logging/InstanceId;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntentsWithLegacyTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1514,6 +1614,11 @@ func (p *SplitScreenProxy) StartIntents(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenStartIntents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1644,12 +1749,22 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnGoingToRecentsLegacy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	if _paramMap == nil {
 		if appTargets == nil {
@@ -1743,12 +1858,22 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenOnStartingSplitLegacy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	if _paramMap == nil {
 		if appTargets == nil {
@@ -1841,12 +1966,22 @@ func (p *SplitScreenProxy) SwitchSplitPosition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISplitScreen+"."+MethodISplitScreenSwitchSplitPosition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	if _paramMap == nil {
 	} else {

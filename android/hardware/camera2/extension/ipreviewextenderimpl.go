@@ -98,6 +98,11 @@ func (p *PreviewExtenderImplProxy) OnInit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -183,6 +188,11 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -254,12 +264,22 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -316,12 +336,22 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -378,12 +408,22 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -442,12 +482,22 @@ func (p *PreviewExtenderImplProxy) Init(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -508,12 +558,22 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 		_data.WriteString16(cameraId)
@@ -577,12 +637,22 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -639,12 +709,22 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -696,12 +776,22 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {
@@ -753,6 +843,11 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -827,6 +922,11 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -899,12 +999,22 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 	if _paramMap == nil {
 	} else {

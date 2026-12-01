@@ -68,12 +68,22 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	if _paramMap == nil {
 	} else {
@@ -139,12 +149,22 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	if _paramMap == nil {
 		_data.WriteInt64(id)
@@ -205,12 +225,22 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	if _paramMap == nil {
 		_data.WriteInt64(id)
@@ -271,12 +301,22 @@ func (p *CarDisplayProxyProxy) HideWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	if _paramMap == nil {
 		_data.WriteInt64(id)
@@ -327,12 +367,22 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	if _paramMap == nil {
 		_data.WriteInt64(id)
@@ -383,12 +433,22 @@ func (p *CarDisplayProxyProxy) GetSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 	if _paramMap == nil {
 		_data.WriteInt64(id)

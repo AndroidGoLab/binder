@@ -67,6 +67,11 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,12 +153,22 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -210,12 +225,22 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
@@ -295,6 +320,11 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "Ljava/util/List;", "Ljava/util/List;", "Landroid/telephony/mbms/IGroupCallCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -401,12 +431,22 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)

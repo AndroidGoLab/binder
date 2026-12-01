@@ -87,6 +87,11 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnReadyForSpeech, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnReadyForSpeech, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,12 +146,22 @@ func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBeginningOfSpeech, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	if _paramMap == nil {
 	} else {
@@ -183,12 +198,22 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnRmsChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	if _paramMap == nil {
 		_data.WriteFloat32(rmsdB)
@@ -228,12 +253,22 @@ func (p *RecognitionListenerProxy) OnBufferReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnBufferReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	if _paramMap == nil {
 		_data.WriteByteArray(buffer)
@@ -272,12 +307,22 @@ func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSpeech, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	if _paramMap == nil {
 	} else {
@@ -314,12 +359,22 @@ func (p *RecognitionListenerProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)
@@ -359,6 +414,11 @@ func (p *RecognitionListenerProxy) OnResults(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnResults, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnResults, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -416,6 +476,11 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnPartialResults, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnPartialResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -472,6 +537,11 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnSegmentResults, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnSegmentResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -526,12 +596,22 @@ func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEndOfSegmentedSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 	if _paramMap == nil {
 	} else {
@@ -568,6 +648,11 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnLanguageDetection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnLanguageDetection, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -625,6 +710,11 @@ func (p *RecognitionListenerProxy) OnEvent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEvent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionListener+"."+MethodIRecognitionListenerOnEvent, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

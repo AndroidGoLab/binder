@@ -120,6 +120,11 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetAllProfiles, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetAllProfiles, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -182,6 +187,11 @@ func (p *EuiccCardControllerProxy) GetProfile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/telephony/euicc/IGetProfileCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetProfile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetProfile, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -249,6 +259,11 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEnabledProfile, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEnabledProfile, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -315,6 +330,11 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "Lcom/android/internal/telephony/euicc/IDisableProfileCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDisableProfile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDisableProfile, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -386,6 +406,11 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "Lcom/android/internal/telephony/euicc/ISwitchToProfileCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSwitchToProfile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSwitchToProfile, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -460,6 +485,11 @@ func (p *EuiccCardControllerProxy) SetNickname(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetNickname, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetNickname, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -529,6 +559,11 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDeleteProfile, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerDeleteProfile, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -595,6 +630,11 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerResetMemory, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerResetMemory, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -660,6 +700,11 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetDefaultSmdpAddress, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetDefaultSmdpAddress, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -721,6 +766,11 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/telephony/euicc/IGetSmdsAddressCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetSmdsAddress, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetSmdsAddress, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -784,6 +834,11 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/telephony/euicc/ISetDefaultSmdpAddressCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetDefaultSmdpAddress, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerSetDefaultSmdpAddress, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -850,6 +905,11 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetRulesAuthTable, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetRulesAuthTable, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -911,6 +971,11 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/telephony/euicc/IGetEuiccChallengeCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccChallenge, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccChallenge, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -974,6 +1039,11 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo1, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo1, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1035,6 +1105,11 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/telephony/euicc/IGetEuiccInfo2Callback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo2, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerGetEuiccInfo2, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1102,6 +1177,11 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "[B", "[B", "[B", "[B", "Lcom/android/internal/telephony/euicc/IAuthenticateServerCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerAuthenticateServer, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerAuthenticateServer, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1184,6 +1264,11 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerPrepareDownload, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerPrepareDownload, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1259,6 +1344,11 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerLoadBoundProfilePackage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerLoadBoundProfilePackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1325,6 +1415,11 @@ func (p *EuiccCardControllerProxy) CancelSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "[B", "I", "Lcom/android/internal/telephony/euicc/ICancelSessionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerCancelSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerCancelSession, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1395,6 +1490,11 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerListNotifications, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerListNotifications, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1460,6 +1560,11 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Lcom/android/internal/telephony/euicc/IRetrieveNotificationListCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotificationList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotificationList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1527,6 +1632,11 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotification, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRetrieveNotification, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1592,6 +1702,11 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Lcom/android/internal/telephony/euicc/IRemoveNotificationFromListCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRemoveNotificationFromList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccCardController+"."+MethodIEuiccCardControllerRemoveNotificationFromList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

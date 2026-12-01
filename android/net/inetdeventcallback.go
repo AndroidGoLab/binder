@@ -74,12 +74,22 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -157,12 +167,22 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -214,12 +234,22 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(netId)
@@ -271,12 +301,22 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
 	if _paramMap == nil {
 		_data.WriteString16(ipAddr)

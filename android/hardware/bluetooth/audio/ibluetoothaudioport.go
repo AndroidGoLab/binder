@@ -70,12 +70,22 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortGetPresentationPosition, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortGetPresentationPosition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortGetPresentationPosition, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 	} else {
@@ -133,12 +143,22 @@ func (p *BluetoothAudioPortProxy) StartStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStartStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStartStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStartStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 		_data.WriteBool(isLowLatency)
@@ -188,12 +208,22 @@ func (p *BluetoothAudioPortProxy) StopStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStopStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStopStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortStopStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 	} else {
@@ -240,12 +270,22 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSuspendStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSuspendStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSuspendStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 	} else {
@@ -293,12 +333,22 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSourceMetadata, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSourceMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSourceMetadata, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -355,12 +405,22 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSinkMetadata, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSinkMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortUpdateSinkMetadata, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -417,12 +477,22 @@ func (p *BluetoothAudioPortProxy) SetLatencyMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSetLatencyMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSetLatencyMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAudioPort+"."+MethodIBluetoothAudioPortSetLatencyMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(latencyMode))

@@ -69,6 +69,11 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -154,12 +159,22 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 	if _paramMap == nil {
 	} else {
@@ -211,12 +226,22 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 	if _paramMap == nil {
 	} else {
@@ -268,12 +293,22 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 	if _paramMap == nil {
 	} else {
@@ -330,12 +365,22 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 	if _paramMap == nil {
 	} else {

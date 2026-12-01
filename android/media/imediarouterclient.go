@@ -57,12 +57,22 @@ func (p *MediaRouterClientProxy) OnStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 	if _paramMap == nil {
 	} else {
@@ -98,12 +108,22 @@ func (p *MediaRouterClientProxy) OnRestoreRoute(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 	if _paramMap == nil {
 	} else {
@@ -140,12 +160,22 @@ func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 	if _paramMap == nil {
 		_data.WriteString16(routeId)

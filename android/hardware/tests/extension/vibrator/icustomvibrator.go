@@ -62,12 +62,22 @@ func (p *CustomVibratorProxy) GetVendorCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICustomVibrator+"."+MethodICustomVibratorGetVendorCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICustomVibrator+"."+MethodICustomVibratorGetVendorCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorGetVendorCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICustomVibrator)
 	if _paramMap == nil {
 	} else {
@@ -120,12 +130,22 @@ func (p *CustomVibratorProxy) SetDirectionality(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICustomVibrator+"."+MethodICustomVibratorSetDirectionality, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICustomVibrator+"."+MethodICustomVibratorSetDirectionality, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICustomVibrator+"."+MethodICustomVibratorSetDirectionality, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICustomVibrator)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(directionality))
@@ -177,6 +197,11 @@ func (p *CustomVibratorProxy) Perform(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/vibrator/IVibratorCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorICustomVibrator+"."+MethodICustomVibratorPerform, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorICustomVibrator+"."+MethodICustomVibratorPerform, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

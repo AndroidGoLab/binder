@@ -64,12 +64,22 @@ func (p *EArcProxy) SetEArcEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -119,12 +129,22 @@ func (p *EArcProxy) IsEArcEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	if _paramMap == nil {
 	} else {
@@ -177,6 +197,11 @@ func (p *EArcProxy) SetCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/earc/IEArcCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcSetCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcSetCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -250,12 +275,22 @@ func (p *EArcProxy) GetState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -312,12 +347,22 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEArc)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)

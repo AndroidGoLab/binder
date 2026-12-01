@@ -55,12 +55,22 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -116,12 +126,22 @@ func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
 	if _paramMap == nil {
 	} else {

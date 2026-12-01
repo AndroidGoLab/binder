@@ -59,12 +59,22 @@ func (p *MbmsStreamingSessionCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -107,12 +117,22 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 	if _paramMap == nil {
 		if services == nil {
@@ -171,12 +191,22 @@ func (p *MbmsStreamingSessionCallbackProxy) OnMiddlewareReady(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingSessionCallback+"."+MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 	if _paramMap == nil {
 	} else {

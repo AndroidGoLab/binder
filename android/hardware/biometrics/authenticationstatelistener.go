@@ -64,12 +64,22 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(requestReason)
@@ -108,12 +118,22 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	if _paramMap == nil {
 	} else {
@@ -150,6 +170,13 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -157,6 +184,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(requestReason)
@@ -199,6 +229,13 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -206,6 +243,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(requestReason)
@@ -250,12 +290,22 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

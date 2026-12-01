@@ -115,12 +115,22 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -171,12 +181,22 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		if packageNames == nil {
@@ -246,12 +266,22 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -302,12 +332,22 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -358,12 +398,22 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -413,12 +463,22 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -483,12 +543,22 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -553,12 +623,22 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -623,12 +703,22 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -693,12 +783,22 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -763,12 +863,22 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -833,12 +943,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -903,12 +1023,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -973,12 +1103,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -1043,12 +1183,22 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 	} else {
@@ -1114,12 +1264,22 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1175,12 +1335,22 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1239,6 +1409,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1246,6 +1423,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1310,6 +1490,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1317,6 +1504,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1383,6 +1573,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1390,6 +1587,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1456,6 +1656,13 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1463,6 +1670,9 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(name)
@@ -1527,12 +1737,22 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 	if _paramMap == nil {
 		_data.WriteString16(reason)

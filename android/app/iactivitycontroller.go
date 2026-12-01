@@ -70,6 +70,11 @@ func (p *ActivityControllerProxy) ActivityStarting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerActivityStarting, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerActivityStarting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,12 +157,22 @@ func (p *ActivityControllerProxy) ActivityResuming(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerActivityResuming, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerActivityResuming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerActivityResuming, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	if _paramMap == nil {
 		_data.WriteString16(pkg)
@@ -218,12 +233,22 @@ func (p *ActivityControllerProxy) AppCrashed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerAppCrashed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerAppCrashed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppCrashed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	if _paramMap == nil {
 		_data.WriteString16(processName)
@@ -296,12 +321,22 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerAppEarlyNotResponding, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerAppEarlyNotResponding, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppEarlyNotResponding, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	if _paramMap == nil {
 		_data.WriteString16(processName)
@@ -365,12 +400,22 @@ func (p *ActivityControllerProxy) AppNotResponding(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerAppNotResponding, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerAppNotResponding, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerAppNotResponding, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	if _paramMap == nil {
 		_data.WriteString16(processName)
@@ -432,12 +477,22 @@ func (p *ActivityControllerProxy) SystemNotResponding(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerSystemNotResponding, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIActivityController+"."+MethodIActivityControllerSystemNotResponding, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityController+"."+MethodIActivityControllerSystemNotResponding, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	if _paramMap == nil {
 		_data.WriteString16(msg)

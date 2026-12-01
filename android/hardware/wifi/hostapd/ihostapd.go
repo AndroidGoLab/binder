@@ -68,12 +68,22 @@ func (p *HostapdProxy) AddAccessPoint(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdAddAccessPoint, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdAddAccessPoint, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdAddAccessPoint, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHostapd)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -141,12 +151,22 @@ func (p *HostapdProxy) ForceClientDisconnect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdForceClientDisconnect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdForceClientDisconnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdForceClientDisconnect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHostapd)
 	if _paramMap == nil {
 		_data.WriteString16(ifaceName)
@@ -211,6 +231,11 @@ func (p *HostapdProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/hostapd/IHostapdCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -284,12 +309,22 @@ func (p *HostapdProxy) RemoveAccessPoint(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdRemoveAccessPoint, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdRemoveAccessPoint, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdRemoveAccessPoint, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHostapd)
 	if _paramMap == nil {
 		_data.WriteString16(ifaceName)
@@ -340,12 +375,22 @@ func (p *HostapdProxy) SetDebugParams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdSetDebugParams, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdSetDebugParams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdSetDebugParams, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHostapd)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(level))
@@ -395,12 +440,22 @@ func (p *HostapdProxy) Terminate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdTerminate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHostapd+"."+MethodIHostapdTerminate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHostapd+"."+MethodIHostapdTerminate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHostapd)
 	if _paramMap == nil {
 	} else {

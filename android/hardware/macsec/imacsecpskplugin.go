@@ -66,12 +66,22 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
 	if _paramMap == nil {
 		if keyId == nil {
@@ -153,12 +163,22 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
 	if _paramMap == nil {
 		if keyId == nil {
@@ -235,12 +255,22 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
 	if _paramMap == nil {
 		if keyId == nil {
@@ -319,12 +349,22 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
 	if _paramMap == nil {
 		if keyId == nil {
@@ -400,12 +440,22 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
 	if _paramMap == nil {
 		if keyId == nil {

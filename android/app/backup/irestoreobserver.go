@@ -61,12 +61,22 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
 	if _paramMap == nil {
 		if result == nil {
@@ -126,12 +136,22 @@ func (p *RestoreObserverProxy) RestoreStarting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(numPackages)
@@ -172,12 +192,22 @@ func (p *RestoreObserverProxy) OnUpdate(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(nowBeingRestored)
@@ -220,12 +250,22 @@ func (p *RestoreObserverProxy) RestoreFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)

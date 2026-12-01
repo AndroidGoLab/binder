@@ -60,6 +60,11 @@ func (p *FillCallbackProxy) OnCancellable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFillCallback+"."+MethodIFillCallbackOnCancellable, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFillCallback+"."+MethodIFillCallbackOnCancellable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,6 +118,11 @@ func (p *FillCallbackProxy) OnSuccess(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/autofill/FillResponse;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFillCallback+"."+MethodIFillCallbackOnSuccess, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -170,6 +180,11 @@ func (p *FillCallbackProxy) OnFailure(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFillCallback+"."+MethodIFillCallbackOnFailure, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFillCallback+"."+MethodIFillCallbackOnFailure, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

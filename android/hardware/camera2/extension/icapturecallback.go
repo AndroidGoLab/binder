@@ -75,12 +75,22 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
@@ -134,12 +144,22 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
@@ -190,12 +210,22 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
@@ -246,12 +276,22 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
@@ -302,12 +342,22 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
@@ -360,12 +410,22 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(shutterTimestamp)
@@ -428,12 +488,22 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(progress)
@@ -485,12 +555,22 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)

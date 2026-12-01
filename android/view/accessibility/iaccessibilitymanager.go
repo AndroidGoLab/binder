@@ -182,6 +182,13 @@ func (p *AccessibilityManagerProxy) Interrupt(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerInterrupt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerInterrupt, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -189,6 +196,9 @@ func (p *AccessibilityManagerProxy) Interrupt(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerInterrupt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -228,6 +238,11 @@ func (p *AccessibilityManagerProxy) SendAccessibilityEvent(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/accessibility/AccessibilityEvent;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendAccessibilityEvent, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendAccessibilityEvent, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -288,6 +303,11 @@ func (p *AccessibilityManagerProxy) AddClient(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/accessibility/IAccessibilityManagerClient;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAddClient, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAddClient, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -371,6 +391,11 @@ func (p *AccessibilityManagerProxy) RemoveClient(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRemoveClient, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRemoveClient, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -452,6 +477,11 @@ func (p *AccessibilityManagerProxy) GetInstalledAccessibilityServiceList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetInstalledAccessibilityServiceList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetInstalledAccessibilityServiceList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -531,6 +561,11 @@ func (p *AccessibilityManagerProxy) GetEnabledAccessibilityServiceList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetEnabledAccessibilityServiceList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetEnabledAccessibilityServiceList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -631,6 +666,11 @@ func (p *AccessibilityManagerProxy) AddAccessibilityInteractionConnection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAddAccessibilityInteractionConnection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAddAccessibilityInteractionConnection, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -730,6 +770,11 @@ func (p *AccessibilityManagerProxy) RemoveAccessibilityInteractionConnection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRemoveAccessibilityInteractionConnection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRemoveAccessibilityInteractionConnection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -802,6 +847,11 @@ func (p *AccessibilityManagerProxy) SetPictureInPictureActionReplacingConnection
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/accessibility/IAccessibilityInteractionConnection;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetPictureInPictureActionReplacingConnection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetPictureInPictureActionReplacingConnection, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -878,6 +928,11 @@ func (p *AccessibilityManagerProxy) RegisterUiTestAutomationService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/accessibilityservice/IAccessibilityServiceClient;", "Landroid/accessibilityservice/AccessibilityServiceInfo;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRegisterUiTestAutomationService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRegisterUiTestAutomationService, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -975,6 +1030,11 @@ func (p *AccessibilityManagerProxy) UnregisterUiTestAutomationService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterUiTestAutomationService, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterUiTestAutomationService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1047,6 +1107,11 @@ func (p *AccessibilityManagerProxy) GetWindowToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetWindowToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetWindowToken, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1127,12 +1192,22 @@ func (p *AccessibilityManagerProxy) NotifyAccessibilityButtonClicked(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyAccessibilityButtonClicked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyAccessibilityButtonClicked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyAccessibilityButtonClicked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -1186,12 +1261,22 @@ func (p *AccessibilityManagerProxy) NotifyAccessibilityButtonVisibilityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyAccessibilityButtonVisibilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyAccessibilityButtonVisibilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyAccessibilityButtonVisibilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteBool(available)
@@ -1242,12 +1327,22 @@ func (p *AccessibilityManagerProxy) PerformAccessibilityShortcut(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerPerformAccessibilityShortcut, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerPerformAccessibilityShortcut, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerPerformAccessibilityShortcut, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteString16(targetName)
@@ -1298,12 +1393,22 @@ func (p *AccessibilityManagerProxy) GetAccessibilityShortcutTargets(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetAccessibilityShortcutTargets, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetAccessibilityShortcutTargets, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetAccessibilityShortcutTargets, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(shortcutType)
@@ -1372,12 +1477,22 @@ func (p *AccessibilityManagerProxy) SendFingerprintGesture(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendFingerprintGesture, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendFingerprintGesture, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendFingerprintGesture, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(gestureKeyCode)
@@ -1433,6 +1548,11 @@ func (p *AccessibilityManagerProxy) GetAccessibilityWindowId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetAccessibilityWindowId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetAccessibilityWindowId, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1510,12 +1630,22 @@ func (p *AccessibilityManagerProxy) GetRecommendedTimeoutMillis(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetRecommendedTimeoutMillis, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetRecommendedTimeoutMillis, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetRecommendedTimeoutMillis, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 	} else {
@@ -1569,6 +1699,11 @@ func (p *AccessibilityManagerProxy) RegisterSystemAction(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/RemoteAction;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRegisterSystemAction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRegisterSystemAction, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1628,12 +1763,22 @@ func (p *AccessibilityManagerProxy) UnregisterSystemAction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterSystemAction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterSystemAction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterSystemAction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(actionId)
@@ -1673,6 +1818,11 @@ func (p *AccessibilityManagerProxy) SetMagnificationConnection(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/accessibility/IMagnificationConnection;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetMagnificationConnection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetMagnificationConnection, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1728,6 +1878,11 @@ func (p *AccessibilityManagerProxy) AssociateEmbeddedHierarchy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAssociateEmbeddedHierarchy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAssociateEmbeddedHierarchy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1809,6 +1964,11 @@ func (p *AccessibilityManagerProxy) DisassociateEmbeddedHierarchy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerDisassociateEmbeddedHierarchy, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerDisassociateEmbeddedHierarchy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1880,12 +2040,22 @@ func (p *AccessibilityManagerProxy) GetFocusStrokeWidth(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetFocusStrokeWidth, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetFocusStrokeWidth, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetFocusStrokeWidth, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 	} else {
@@ -1937,12 +2107,22 @@ func (p *AccessibilityManagerProxy) GetFocusColor(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetFocusColor, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetFocusColor, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetFocusColor, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 	} else {
@@ -1994,12 +2174,22 @@ func (p *AccessibilityManagerProxy) IsAudioDescriptionByDefaultEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAudioDescriptionByDefaultEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAudioDescriptionByDefaultEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAudioDescriptionByDefaultEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 	} else {
@@ -2052,6 +2242,13 @@ func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetSystemAudioCaptioningEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetSystemAudioCaptioningEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2059,6 +2256,9 @@ func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetSystemAudioCaptioningEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteBool(isEnabled)
@@ -2111,6 +2311,13 @@ func (p *AccessibilityManagerProxy) IsSystemAudioCaptioningUiEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsSystemAudioCaptioningUiEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsSystemAudioCaptioningUiEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2118,6 +2325,9 @@ func (p *AccessibilityManagerProxy) IsSystemAudioCaptioningUiEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsSystemAudioCaptioningUiEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2173,6 +2383,13 @@ func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningUiEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetSystemAudioCaptioningUiEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetSystemAudioCaptioningUiEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2180,6 +2397,9 @@ func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningUiEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetSystemAudioCaptioningUiEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteBool(isEnabled)
@@ -2235,6 +2455,13 @@ func (p *AccessibilityManagerProxy) SetAccessibilityWindowAttributes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetAccessibilityWindowAttributes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetAccessibilityWindowAttributes, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2242,6 +2469,9 @@ func (p *AccessibilityManagerProxy) SetAccessibilityWindowAttributes(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSetAccessibilityWindowAttributes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2297,6 +2527,11 @@ func (p *AccessibilityManagerProxy) RegisterProxyForDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accessibilityservice/IAccessibilityServiceClient;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRegisterProxyForDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerRegisterProxyForDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2378,12 +2613,22 @@ func (p *AccessibilityManagerProxy) UnregisterProxyForDisplay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterProxyForDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterProxyForDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerUnregisterProxyForDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2439,12 +2684,22 @@ func (p *AccessibilityManagerProxy) InjectInputEventToInputFilter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerInjectInputEventToInputFilter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerInjectInputEventToInputFilter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerInjectInputEventToInputFilter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2503,6 +2758,11 @@ func (p *AccessibilityManagerProxy) StartFlashNotificationSequence(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStartFlashNotificationSequence, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStartFlashNotificationSequence, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2587,12 +2847,22 @@ func (p *AccessibilityManagerProxy) StopFlashNotificationSequence(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStopFlashNotificationSequence, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStopFlashNotificationSequence, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStopFlashNotificationSequence, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteString16(opPkg)
@@ -2650,12 +2920,22 @@ func (p *AccessibilityManagerProxy) StartFlashNotificationEvent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStartFlashNotificationEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStartFlashNotificationEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerStartFlashNotificationEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteString16(opPkg)
@@ -2718,6 +2998,13 @@ func (p *AccessibilityManagerProxy) IsAccessibilityTargetAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAccessibilityTargetAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAccessibilityTargetAllowed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2725,6 +3012,9 @@ func (p *AccessibilityManagerProxy) IsAccessibilityTargetAllowed(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAccessibilityTargetAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -2787,6 +3077,13 @@ func (p *AccessibilityManagerProxy) SendRestrictedDialogIntent(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendRestrictedDialogIntent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendRestrictedDialogIntent, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2794,6 +3091,9 @@ func (p *AccessibilityManagerProxy) SendRestrictedDialogIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerSendRestrictedDialogIntent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -2855,6 +3155,11 @@ func (p *AccessibilityManagerProxy) IsAccessibilityServiceWarningRequired(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accessibilityservice/AccessibilityServiceInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAccessibilityServiceWarningRequired, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerIsAccessibilityServiceWarningRequired, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2935,12 +3240,22 @@ func (p *AccessibilityManagerProxy) GetWindowTransformationSpec(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetWindowTransformationSpec, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetWindowTransformationSpec, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerGetWindowTransformationSpec, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(windowId)
@@ -3002,12 +3317,22 @@ func (p *AccessibilityManagerProxy) AttachAccessibilityOverlayToDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAttachAccessibilityOverlayToDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAttachAccessibilityOverlayToDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerAttachAccessibilityOverlayToDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -3067,6 +3392,13 @@ func (p *AccessibilityManagerProxy) NotifyQuickSettingsTilesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyQuickSettingsTilesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyQuickSettingsTilesChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3074,6 +3406,9 @@ func (p *AccessibilityManagerProxy) NotifyQuickSettingsTilesChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityManager+"."+MethodIAccessibilityManagerNotifyQuickSettingsTilesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

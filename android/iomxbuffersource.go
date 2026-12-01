@@ -63,12 +63,22 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	if _paramMap == nil {
 	} else {
@@ -115,12 +125,22 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	if _paramMap == nil {
 	} else {
@@ -167,12 +187,22 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	if _paramMap == nil {
 	} else {
@@ -220,12 +250,22 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt32(bufferID)
@@ -277,12 +317,22 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 	if _paramMap == nil {
 		_data.WriteInt32(bufferID)

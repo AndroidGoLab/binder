@@ -96,6 +96,7 @@ type listTransport struct {
 	request []byte
 	reply   *parcel.Parcel
 	sig     []string
+	api int
 }
 
 func (*listTransport) ResolveCode(context.Context, string, string) (binder.TransactionCode, error) {
@@ -106,6 +107,8 @@ func (t *listTransport) ResolveMethodSignature(context.Context, string, string) 
 func (t *listTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
 	return binder.MethodMetadata{Code: binder.FirstCallTransaction, Signature: t.sig}, nil
 }
+
+func (t *listTransport) APILevel() int { return t.api }
 
 func (t *listTransport) Transact(_ context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	t.request = append([]byte(nil), data.Data()...)
@@ -351,6 +354,27 @@ func TestProxyKnownEmptyAndUnknownSignatures(t *testing.T) {
 	}
 	if len(expanded.request) != len(knownEmpty.request)+4 || lastInt32(expanded.request) != 0 {
 		t.Fatalf("expanded zero-argument request %x; empty baseline %x", expanded.request, knownEmpty.request)
+	}
+}
+
+func TestProxyAddedBinderUsesTargetAPI(t *testing.T) {
+	const descriptor = "Landroid/os/IBinder;"
+	for _, api := range []int{0, 29, 34} {
+		tr := &listTransport{sig: []string{descriptor}, api: api, reply: parcel.New()}
+		binder.WriteStatus(tr.reply, nil)
+		err := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1)).Empty(t.Context())
+		if api == 0 {
+			if !errors.Is(err, binder.ErrSignatureMismatch) || tr.request != nil {
+				t.Fatalf("unknown API sent %x, err %v", tr.request, err)
+			}
+			continue
+		}
+		if err != nil { t.Fatal(err) }
+		expected := parcel.New()
+		expected.SetTargetAPILevel(api)
+		expected.WriteInterfaceToken(DescriptorIList)
+		if err := expected.WriteBinderReference(t.Context(), parcel.BinderReference{}); err != nil { t.Fatal(err) }
+		if !slices.Equal(tr.request, expected.Data()) { t.Fatalf("API %d: request %x want %x", api, tr.request, expected.Data()) }
 	}
 }
 

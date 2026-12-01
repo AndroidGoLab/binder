@@ -648,12 +648,19 @@ type JARContents struct {
 // TRANSACTION_* constants (from $Stub classes) and method signatures
 // (from $Stub$Proxy classes) in a single pass over the DEX data.
 // This avoids parsing the same JAR twice.
-func ExtractAllFromJAR(path string) (*JARContents, error) {
+func ExtractAllFromJAR(path string) (_ *JARContents, resultErr error) {
 	zr, err := zip.OpenReader(path)
 	if err != nil {
 		return nil, fmt.Errorf("opening JAR %q: %w", path, err)
 	}
-	defer zr.Close()
+	// Report a ZIP close error alongside extraction errors.
+	//
+	// Example: identify the archive that could not be finalized.
+	defer func() {
+		if err := zr.Close(); err != nil {
+			resultErr = errors.Join(resultErr, fmt.Errorf("closing JAR %q: %w", path, err))
+		}
+	}()
 
 	hasDEX := false
 	for _, zf := range zr.File {

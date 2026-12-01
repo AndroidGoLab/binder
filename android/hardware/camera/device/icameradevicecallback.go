@@ -61,12 +61,22 @@ func (p *CameraDeviceCallbackProxy) Notify(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackNotify, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackNotify, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackNotify, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		{
@@ -133,12 +143,22 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackProcessCaptureResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackProcessCaptureResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackProcessCaptureResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		{
@@ -206,12 +226,22 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	if _err != nil {
 		return _result, _outBuffers, fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outBuffers, fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackRequestStreamBuffers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		{
@@ -335,12 +365,22 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackReturnStreamBuffers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackReturnStreamBuffers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceCallback+"."+MethodICameraDeviceCallbackReturnStreamBuffers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 	if _paramMap == nil {
 		{

@@ -55,12 +55,22 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINumberVerificationCallback)
 	if _paramMap == nil {
 		_data.WriteString16(phoneNumber)
@@ -100,12 +110,22 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINumberVerificationCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(reason)

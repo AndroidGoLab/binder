@@ -55,12 +55,22 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceListener)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -100,12 +110,22 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDeviceListener+"."+MethodIVirtualDeviceListenerOnVirtualDeviceClosed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceListener)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)

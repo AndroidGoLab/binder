@@ -131,6 +131,11 @@ func (p *UiModeManagerProxy) AddCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -204,6 +209,13 @@ func (p *UiModeManagerProxy) EnableCarMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -211,6 +223,9 @@ func (p *UiModeManagerProxy) EnableCarMode(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(flags)
@@ -267,12 +282,22 @@ func (p *UiModeManagerProxy) DisableCarMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(flags)
@@ -323,6 +348,13 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -330,6 +362,9 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(flags)
@@ -382,12 +417,22 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -440,12 +485,22 @@ func (p *UiModeManagerProxy) SetNightMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -495,12 +550,22 @@ func (p *UiModeManagerProxy) GetNightMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -553,12 +618,22 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(nightModeCustomType)
@@ -608,12 +683,22 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -666,12 +751,22 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(attentionModeThemeOverlayType)
@@ -721,12 +816,22 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -779,12 +884,22 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -834,12 +949,22 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -891,12 +1016,22 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -950,12 +1085,22 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(nightModeCustom)
@@ -1014,12 +1159,22 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteBool(active)
@@ -1074,12 +1229,22 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -1132,12 +1297,22 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt64(time)
@@ -1187,12 +1362,22 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -1245,12 +1430,22 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt64(time)
@@ -1302,6 +1497,11 @@ func (p *UiModeManagerProxy) RequestProjection(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1387,6 +1587,13 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1394,6 +1601,9 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(projectionType)
@@ -1453,6 +1663,11 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IOnProjectionStateChangedListener;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1530,6 +1745,11 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1602,12 +1822,22 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 		_data.WriteInt32(projectionType)
@@ -1675,12 +1905,22 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {
@@ -1732,12 +1972,22 @@ func (p *UiModeManagerProxy) GetContrast(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	if _paramMap == nil {
 	} else {

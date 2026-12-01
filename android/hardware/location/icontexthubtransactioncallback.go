@@ -56,12 +56,22 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubTransactionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)
@@ -124,12 +134,22 @@ func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIContextHubTransactionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(result)

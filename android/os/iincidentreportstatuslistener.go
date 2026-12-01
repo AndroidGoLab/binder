@@ -65,12 +65,22 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 	if _paramMap == nil {
 	} else {
@@ -108,12 +118,22 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 	if _paramMap == nil {
 		_data.WriteInt32(section)
@@ -155,12 +175,22 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 	if _paramMap == nil {
 	} else {
@@ -196,12 +226,22 @@ func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 	if _paramMap == nil {
 	} else {

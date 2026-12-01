@@ -65,6 +65,11 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnSubscribe, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnSubscribe, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,6 +123,11 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/bufferstreams/BufferCacheUpdate;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnBufferCacheUpdate, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnBufferCacheUpdate, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -174,12 +184,22 @@ func (p *BufferSubscriberProxy) OnNext(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnNext, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnNext, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnNext, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -224,12 +244,22 @@ func (p *BufferSubscriberProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	if _paramMap == nil {
 	} else {
@@ -265,12 +295,22 @@ func (p *BufferSubscriberProxy) OnComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnComplete, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBufferSubscriber+"."+MethodIBufferSubscriberOnComplete, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	if _paramMap == nil {
 	} else {

@@ -78,6 +78,11 @@ func (p *SessionControllerCallbackProxy) OnEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnEvent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -135,12 +140,22 @@ func (p *SessionControllerCallbackProxy) OnSessionDestroyed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnSessionDestroyed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnSessionDestroyed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnSessionDestroyed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	if _paramMap == nil {
 	} else {
@@ -177,6 +192,11 @@ func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/PlaybackState;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnPlaybackStateChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnPlaybackStateChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -233,12 +253,22 @@ func (p *SessionControllerCallbackProxy) OnMetadataChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnMetadataChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnMetadataChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnMetadataChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -284,12 +314,22 @@ func (p *SessionControllerCallbackProxy) OnQueueChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -335,6 +375,11 @@ func (p *SessionControllerCallbackProxy) OnQueueTitleChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueTitleChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnQueueTitleChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -385,6 +430,11 @@ func (p *SessionControllerCallbackProxy) OnExtrasChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnExtrasChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnExtrasChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -441,12 +491,22 @@ func (p *SessionControllerCallbackProxy) OnVolumeInfoChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnVolumeInfoChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnVolumeInfoChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionControllerCallback+"."+MethodISessionControllerCallbackOnVolumeInfoChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

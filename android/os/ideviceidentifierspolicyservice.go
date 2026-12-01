@@ -54,12 +54,22 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerial, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdentifiersPolicyService)
 	if _paramMap == nil {
 	} else {
@@ -111,6 +121,13 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -118,6 +135,9 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDeviceIdentifiersPolicyService+"."+MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDeviceIdentifiersPolicyService)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)

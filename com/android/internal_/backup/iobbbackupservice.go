@@ -60,6 +60,11 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,6 +135,11 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "J", "I", "Ljava/lang/String;", "J", "J", "I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -66,6 +66,11 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,6 +157,11 @@ func (p *RestoreSessionProxy) RestoreAll(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -243,6 +253,11 @@ func (p *RestoreSessionProxy) RestorePackages(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/app/backup/IRestoreObserver;", "[Ljava/lang/String;", "Landroid/app/backup/IBackupManagerMonitor;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -351,6 +366,11 @@ func (p *RestoreSessionProxy) RestorePackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -437,12 +457,22 @@ func (p *RestoreSessionProxy) EndRestoreSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionEndRestoreSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionEndRestoreSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreSession+"."+MethodIRestoreSessionEndRestoreSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
 	if _paramMap == nil {
 	} else {

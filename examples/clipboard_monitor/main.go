@@ -113,42 +113,15 @@ func run(
 	return nil
 }
 
-// setPrimaryClipText places a plain-text clip on the clipboard by building
-// the SetPrimaryClip transaction parcel manually. This bypasses the generated
-// ClipData.MarshalParcel (which writes an incomplete ClipDescription) and
-// instead uses MarshalPlainTextClipData for the correct wire format.
+// setPrimaryClipText builds plain text ClipData for the generated clipboard proxy.
+//
+// Example: publish a label and a single text item on the primary display.
 func setPrimaryClipText(
 	ctx context.Context,
 	remote binder.IBinder,
 	label string,
 	text string,
-) (_err error) {
-	metadata, err := remote.ResolveMethod(ctx, content.DescriptorIClipboard, content.MethodIClipboardSetPrimaryClip)
-	if err != nil {
-		return fmt.Errorf("resolving setPrimaryClip: %w", err)
-	}
-	sig := metadata.Signature
-	identity := remote.Identity()
-
-	data := parcel.New()
-	defer
-	// Release the request without replacing the original transaction result.
-	//
-	// Example: retain a primary status error when disposal also fails.
-	func() {
-		binder.ReportParcelRecycleError(ctx, &_err, "setPrimaryClip", "request", data.Recycle())
-	}()
-
-	data.WriteInterfaceToken(content.DescriptorIClipboard)
-
-	compiledDescs := []string{
-		"Landroid/content/ClipData;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-
+) error {
 	clipData := &content.ClipData{
 		ClipDescription: content.ClipDescription{
 			Label:     &label,
@@ -159,54 +132,7 @@ func setPrimaryClipText(
 		},
 	}
 
-	if sig == nil || binder.SignatureMatches(compiledDescs, sig) {
-		data.WriteInt32(1) // non-null ClipData
-		if err := clipData.MarshalParcel(ctx, data); err != nil {
-			return fmt.Errorf("marshaling ClipData: %w", err)
-		}
-		data.WriteString16(identity.PackageName)
-		data.WriteString16(identity.AttributionTag)
-		data.WriteInt32(identity.UserID)
-		data.WriteInt32(defaultDeviceID)
-	} else {
-		paramMap := binder.MatchParamsToSignature(compiledDescs, sig)
-		for _, pi := range paramMap {
-			switch pi {
-			case 0:
-				data.WriteInt32(1) // non-null ClipData
-				if err := clipData.MarshalParcel(ctx, data); err != nil {
-					return fmt.Errorf("marshaling ClipData: %w", err)
-				}
-			case 1:
-				data.WriteString16(identity.PackageName)
-			case 2:
-				data.WriteString16(identity.AttributionTag)
-			case 3:
-				data.WriteInt32(identity.UserID)
-			case 4:
-				data.WriteInt32(defaultDeviceID)
-			}
-		}
-	}
-
-	reply, err := remote.Transact(ctx, metadata.Code, 0, data)
-	switch {
-	case reply != nil && reply != data:
-		defer
-		// Release the reply without replacing the original transaction result.
-		//
-		// Example: retain a primary status error when disposal also fails.
-		func() {
-			binder.ReportParcelRecycleError(ctx, &_err, "setPrimaryClip", "reply", reply.Recycle())
-		}()
-	case err == nil:
-		err = fmt.Errorf("expected a distinct Binder reply")
-	}
-	if err != nil {
-		return err
-	}
-
-	return binder.ReadStatus(reply)
+	return content.NewClipboardProxy(remote).SetPrimaryClip(ctx, *clipData, defaultDeviceID)
 }
 
 // getPrimaryClipText reads the primary clip from the clipboard and extracts
@@ -222,8 +148,20 @@ func getPrimaryClipText(
 	}
 	sig := metadata.Signature
 	identity := remote.Identity()
-
+	compiledDescs := []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}
+	plan, err := binder.PlanMethodParameters(compiledDescs, sig, false)
+	if err != nil {
+		return empty, err
+	}
+	var api int
+	if binder.MethodParameterPlanUsesBinderDefault(plan, sig) {
+		api = binder.ProtocolCapabilitiesFromBinder(remote).APILevel
+		if err := binder.CheckBinderDefaultAPI(api); err != nil {
+			return empty, err
+		}
+	}
 	data := parcel.New()
+	data.SetTargetAPILevel(api)
 	defer
 	// Release the request without replacing the original transaction result.
 	//
@@ -234,22 +172,18 @@ func getPrimaryClipText(
 
 	data.WriteInterfaceToken(content.DescriptorIClipboard)
 
-	compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-
-	if sig == nil || binder.SignatureMatches(compiledDescs, sig) {
+	if plan == nil {
 		data.WriteString16(identity.PackageName)
 		data.WriteString16(identity.AttributionTag)
 		data.WriteInt32(identity.UserID)
 		data.WriteInt32(defaultDeviceID)
 	} else {
-		paramMap := binder.MatchParamsToSignature(compiledDescs, sig)
-		for _, pi := range paramMap {
+		for slot, pi := range plan {
 			switch pi {
+			case -1:
+				if err := binder.WriteDeviceOnlyDefault(ctx, data, sig[slot]); err != nil {
+					return empty, err
+				}
 			case 0:
 				data.WriteString16(identity.PackageName)
 			case 1:

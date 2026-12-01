@@ -226,12 +226,22 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -292,12 +302,22 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteBool(includeDisabled)
@@ -367,12 +387,22 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsUidPresentOnDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -431,6 +461,11 @@ func (p *DisplayManagerProxy) RegisterCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/display/IDisplayManagerCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -506,6 +541,11 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRegisterCallbackWithEventMask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -580,12 +620,22 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStartWifiDisplayScan, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -632,12 +682,22 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerStopWifiDisplayScan, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -685,12 +745,22 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerConnectWifiDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -740,12 +810,22 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisconnectWifiDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -794,12 +874,22 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRenameWifiDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -853,12 +943,22 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerForgetWifiDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteString16(address)
@@ -908,12 +1008,22 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerPauseWifiDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -960,12 +1070,22 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerResumeWifiDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1012,12 +1132,22 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetWifiDisplayStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1075,12 +1205,22 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserDisabledHdrTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		if userDisabledTypes == nil {
@@ -1145,12 +1285,22 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteBool(areUserDisabledHdrTypesAllowed)
@@ -1200,12 +1350,22 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1257,12 +1417,22 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserDisabledHdrTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1329,12 +1499,22 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerOverrideHdrTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -1403,12 +1583,22 @@ func (p *DisplayManagerProxy) RequestColorMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerRequestColorMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -1465,6 +1655,11 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/display/VirtualDisplayConfig;", "Landroid/hardware/display/IVirtualDisplayCallback;", "Landroid/media/projection/IMediaProjection;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerCreateVirtualDisplay, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1566,6 +1761,11 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerResizeVirtualDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1649,6 +1849,11 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplaySurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1731,6 +1936,11 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerReleaseVirtualDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1804,6 +2014,11 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/display/IVirtualDisplayCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetVirtualDisplayState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1879,12 +2094,22 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetStableDisplaySize, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -1941,6 +2166,13 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1948,6 +2180,9 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessEvents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -2007,12 +2242,22 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetAmbientBrightnessStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -2071,6 +2316,13 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2078,6 +2330,9 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2142,6 +2397,13 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2149,6 +2411,9 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightnessConfigurationForDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2214,6 +2479,13 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2221,6 +2493,9 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteString16(uniqueDisplayId)
@@ -2283,6 +2558,13 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2290,6 +2572,9 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessConfigurationForUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2349,12 +2634,22 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDefaultBrightnessConfiguration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -2412,12 +2707,22 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerIsMinimalPostProcessingRequested, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2474,12 +2779,22 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryBrightness, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2534,12 +2849,22 @@ func (p *DisplayManagerProxy) SetBrightness(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetBrightness, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2593,12 +2918,22 @@ func (p *DisplayManagerProxy) GetBrightness(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightness, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2654,12 +2989,22 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteFloat32(adjustment)
@@ -2709,12 +3054,22 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetMinimumBrightnessCurve, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -2772,12 +3127,22 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetBrightnessInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2837,12 +3202,22 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -2896,12 +3271,22 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetUserPreferredDisplayMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -2969,12 +3354,22 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetUserPreferredDisplayMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -3037,12 +3432,22 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSystemPreferredDisplayMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -3105,12 +3510,22 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetHdrConversionMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3166,12 +3581,22 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionModeSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -3228,12 +3653,22 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetHdrConversionMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -3290,12 +3725,22 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetSupportedHdrOutputTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -3361,12 +3806,22 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -3416,12 +3871,22 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -3474,12 +3939,22 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerSetRefreshRateSwitchingType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(newValue)
@@ -3529,12 +4004,22 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetRefreshRateSwitchingType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -3587,12 +4072,22 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetDisplayDecorationSupport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -3654,6 +4149,11 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerSetDisplayIdToMirror, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3729,12 +4229,22 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerGetOverlaySupport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 	} else {
@@ -3792,12 +4302,22 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerEnableConnectedDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -3848,12 +4368,22 @@ func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayManager+"."+MethodIDisplayManagerDisableConnectedDisplay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)

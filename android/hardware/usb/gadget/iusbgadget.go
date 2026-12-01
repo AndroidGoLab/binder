@@ -65,6 +65,11 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetSetCurrentUsbFunctions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetSetCurrentUsbFunctions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,6 +134,11 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetCurrentUsbFunctions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetCurrentUsbFunctions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,6 +197,11 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetUsbSpeed, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetUsbSpeed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -244,6 +259,11 @@ func (p *UsbGadgetProxy) Reset(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetReset, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetReset, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

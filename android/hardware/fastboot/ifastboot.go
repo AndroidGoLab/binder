@@ -71,12 +71,22 @@ func (p *FastbootProxy) DoOemCommand(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemCommand, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	if _paramMap == nil {
 		_data.WriteString16(oemCmd)
@@ -131,12 +141,22 @@ func (p *FastbootProxy) DoOemSpecificErase(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootDoOemSpecificErase, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	if _paramMap == nil {
 	} else {
@@ -183,12 +203,22 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetBatteryVoltageFlashingThreshold, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	if _paramMap == nil {
 	} else {
@@ -240,12 +270,22 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetOffModeChargeState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	if _paramMap == nil {
 	} else {
@@ -298,12 +338,22 @@ func (p *FastbootProxy) GetPartitionType(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetPartitionType, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	if _paramMap == nil {
 		_data.WriteString16(partitionName)
@@ -359,12 +409,22 @@ func (p *FastbootProxy) GetVariant(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetVariant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIFastboot+"."+MethodIFastbootGetVariant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFastboot+"."+MethodIFastbootGetVariant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 	if _paramMap == nil {
 	} else {

@@ -54,12 +54,22 @@ func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
 	if _paramMap == nil {
 	} else {
@@ -97,12 +107,22 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
 	if _paramMap == nil {
 		_data.WriteString16(errorType)

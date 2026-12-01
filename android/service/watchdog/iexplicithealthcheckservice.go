@@ -66,6 +66,11 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceSetCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,12 +134,22 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -174,12 +189,22 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceCancel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -219,6 +244,11 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetSupportedPackages, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -275,6 +305,11 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIExplicitHealthCheckService+"."+MethodIExplicitHealthCheckServiceGetRequestedPackages, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

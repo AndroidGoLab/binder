@@ -57,12 +57,22 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOptionsRequestCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -112,12 +122,22 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsRequestCallback+"."+MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOptionsRequestCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(code)

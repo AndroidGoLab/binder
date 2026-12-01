@@ -57,6 +57,11 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -132,6 +137,11 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

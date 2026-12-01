@@ -66,12 +66,22 @@ func (p *SecureElementSessionProxy) GetAtr(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 	if _paramMap == nil {
 	} else {
@@ -123,12 +133,22 @@ func (p *SecureElementSessionProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 	if _paramMap == nil {
 	} else {
@@ -175,12 +195,22 @@ func (p *SecureElementSessionProxy) CloseChannels(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 	if _paramMap == nil {
 	} else {
@@ -227,12 +257,22 @@ func (p *SecureElementSessionProxy) IsClosed(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 	if _paramMap == nil {
 	} else {
@@ -287,6 +327,11 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -384,6 +429,11 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

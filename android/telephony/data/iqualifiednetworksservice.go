@@ -63,6 +63,11 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -119,12 +124,22 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)
@@ -165,12 +180,22 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)
@@ -234,12 +259,22 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
 	if _paramMap == nil {
 		_data.WriteInt32(slotId)

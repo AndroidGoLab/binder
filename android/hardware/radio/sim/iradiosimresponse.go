@@ -158,12 +158,22 @@ func (p *RadioSimResponseProxy) AcknowledgeRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseAcknowledgeRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseAcknowledgeRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseAcknowledgeRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(serial)
@@ -204,12 +214,22 @@ func (p *RadioSimResponseProxy) AreUiccApplicationsEnabledResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseAreUiccApplicationsEnabledResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseAreUiccApplicationsEnabledResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseAreUiccApplicationsEnabledResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -259,12 +279,22 @@ func (p *RadioSimResponseProxy) ChangeIccPin2ForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseChangeIccPin2ForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseChangeIccPin2ForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseChangeIccPin2ForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -314,12 +344,22 @@ func (p *RadioSimResponseProxy) ChangeIccPinForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseChangeIccPinForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseChangeIccPinForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseChangeIccPinForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -368,12 +408,22 @@ func (p *RadioSimResponseProxy) EnableUiccApplicationsResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseEnableUiccApplicationsResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseEnableUiccApplicationsResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseEnableUiccApplicationsResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -421,12 +471,22 @@ func (p *RadioSimResponseProxy) GetAllowedCarriersResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetAllowedCarriersResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetAllowedCarriersResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetAllowedCarriersResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -489,12 +549,22 @@ func (p *RadioSimResponseProxy) GetCdmaSubscriptionResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetCdmaSubscriptionResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetCdmaSubscriptionResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetCdmaSubscriptionResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -556,12 +626,22 @@ func (p *RadioSimResponseProxy) GetCdmaSubscriptionSourceResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetCdmaSubscriptionSourceResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetCdmaSubscriptionSourceResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetCdmaSubscriptionSourceResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -611,12 +691,22 @@ func (p *RadioSimResponseProxy) GetFacilityLockForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetFacilityLockForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetFacilityLockForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetFacilityLockForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -666,12 +756,22 @@ func (p *RadioSimResponseProxy) GetIccCardStatusResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetIccCardStatusResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetIccCardStatusResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetIccCardStatusResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -727,12 +827,22 @@ func (p *RadioSimResponseProxy) GetImsiForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetImsiForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetImsiForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetImsiForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -782,12 +892,22 @@ func (p *RadioSimResponseProxy) GetSimPhonebookCapacityResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetSimPhonebookCapacityResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetSimPhonebookCapacityResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetSimPhonebookCapacityResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -842,12 +962,22 @@ func (p *RadioSimResponseProxy) GetSimPhonebookRecordsResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetSimPhonebookRecordsResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetSimPhonebookRecordsResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseGetSimPhonebookRecordsResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -893,12 +1023,22 @@ func (p *RadioSimResponseProxy) IccCloseLogicalChannelResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccCloseLogicalChannelResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccCloseLogicalChannelResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccCloseLogicalChannelResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -945,12 +1085,22 @@ func (p *RadioSimResponseProxy) IccIoForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccIoForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccIoForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccIoForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1007,12 +1157,22 @@ func (p *RadioSimResponseProxy) IccOpenLogicalChannelResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccOpenLogicalChannelResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccOpenLogicalChannelResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccOpenLogicalChannelResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1073,12 +1233,22 @@ func (p *RadioSimResponseProxy) IccTransmitApduBasicChannelResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccTransmitApduBasicChannelResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccTransmitApduBasicChannelResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccTransmitApduBasicChannelResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1134,12 +1304,22 @@ func (p *RadioSimResponseProxy) IccTransmitApduLogicalChannelResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccTransmitApduLogicalChannelResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccTransmitApduLogicalChannelResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccTransmitApduLogicalChannelResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1194,12 +1374,22 @@ func (p *RadioSimResponseProxy) ReportStkServiceIsRunningResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseReportStkServiceIsRunningResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseReportStkServiceIsRunningResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseReportStkServiceIsRunningResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1246,12 +1436,22 @@ func (p *RadioSimResponseProxy) RequestIccSimAuthenticationResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseRequestIccSimAuthenticationResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseRequestIccSimAuthenticationResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseRequestIccSimAuthenticationResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1307,12 +1507,22 @@ func (p *RadioSimResponseProxy) SendEnvelopeResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendEnvelopeResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendEnvelopeResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendEnvelopeResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1362,12 +1572,22 @@ func (p *RadioSimResponseProxy) SendEnvelopeWithStatusResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendEnvelopeWithStatusResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendEnvelopeWithStatusResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendEnvelopeWithStatusResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1422,12 +1642,22 @@ func (p *RadioSimResponseProxy) SendTerminalResponseToSimResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendTerminalResponseToSimResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendTerminalResponseToSimResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSendTerminalResponseToSimResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1473,12 +1703,22 @@ func (p *RadioSimResponseProxy) SetAllowedCarriersResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetAllowedCarriersResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetAllowedCarriersResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetAllowedCarriersResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1524,12 +1764,22 @@ func (p *RadioSimResponseProxy) SetCarrierInfoForImsiEncryptionResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetCarrierInfoForImsiEncryptionResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetCarrierInfoForImsiEncryptionResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetCarrierInfoForImsiEncryptionResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1575,12 +1825,22 @@ func (p *RadioSimResponseProxy) SetCdmaSubscriptionSourceResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetCdmaSubscriptionSourceResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetCdmaSubscriptionSourceResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetCdmaSubscriptionSourceResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1627,12 +1887,22 @@ func (p *RadioSimResponseProxy) SetFacilityLockForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetFacilityLockForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetFacilityLockForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetFacilityLockForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1681,12 +1951,22 @@ func (p *RadioSimResponseProxy) SetSimCardPowerResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetSimCardPowerResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetSimCardPowerResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetSimCardPowerResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1732,12 +2012,22 @@ func (p *RadioSimResponseProxy) SetUiccSubscriptionResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetUiccSubscriptionResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetUiccSubscriptionResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSetUiccSubscriptionResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1784,12 +2074,22 @@ func (p *RadioSimResponseProxy) SupplyIccPin2ForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPin2ForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPin2ForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPin2ForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1839,12 +2139,22 @@ func (p *RadioSimResponseProxy) SupplyIccPinForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPinForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPinForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPinForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1894,12 +2204,22 @@ func (p *RadioSimResponseProxy) SupplyIccPuk2ForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPuk2ForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPuk2ForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPuk2ForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1949,12 +2269,22 @@ func (p *RadioSimResponseProxy) SupplyIccPukForAppResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPukForAppResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPukForAppResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplyIccPukForAppResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2005,12 +2335,22 @@ func (p *RadioSimResponseProxy) SupplySimDepersonalizationResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplySimDepersonalizationResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplySimDepersonalizationResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseSupplySimDepersonalizationResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2063,12 +2403,22 @@ func (p *RadioSimResponseProxy) UpdateSimPhonebookRecordsResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseUpdateSimPhonebookRecordsResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseUpdateSimPhonebookRecordsResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseUpdateSimPhonebookRecordsResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2117,12 +2467,22 @@ func (p *RadioSimResponseProxy) IccCloseLogicalChannelWithSessionInfoResponse(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccCloseLogicalChannelWithSessionInfoResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccCloseLogicalChannelWithSessionInfoResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSimResponse+"."+MethodIRadioSimResponseIccCloseLogicalChannelWithSessionInfoResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRadioSimResponse)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

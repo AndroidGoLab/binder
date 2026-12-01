@@ -69,12 +69,22 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnCreateSearchSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnCreateSearchSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnCreateSearchSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchUiService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -131,6 +141,11 @@ func (p *SearchUiServiceProxy) OnQuery(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/Query;", "Landroid/app/search/ISearchCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnQuery, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnQuery, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -205,12 +220,22 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnNotifyEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnNotifyEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnNotifyEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchUiService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -276,6 +301,11 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnRegisterEmptyQueryResultUpdateCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -340,6 +370,11 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnUnregisterEmptyQueryResultUpdateCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -402,12 +437,22 @@ func (p *SearchUiServiceProxy) OnDestroy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnDestroy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISearchUiService+"."+MethodISearchUiServiceOnDestroy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiService+"."+MethodISearchUiServiceOnDestroy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISearchUiService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

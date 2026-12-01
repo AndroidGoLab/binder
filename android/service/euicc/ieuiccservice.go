@@ -106,6 +106,11 @@ func (p *EuiccServiceProxy) DownloadSubscription(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceDownloadSubscription, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceDownloadSubscription, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,6 +200,11 @@ func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetDownloadableSubscriptionMetadata, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetDownloadableSubscriptionMetadata, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -271,6 +281,11 @@ func (p *EuiccServiceProxy) GetEid(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetEid, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetEid, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -328,6 +343,11 @@ func (p *EuiccServiceProxy) GetOtaStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/service/euicc/IGetOtaStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetOtaStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetOtaStatus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -387,6 +407,11 @@ func (p *EuiccServiceProxy) StartOtaIfNecessary(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceStartOtaIfNecessary, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceStartOtaIfNecessary, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -444,6 +469,11 @@ func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/service/euicc/IGetEuiccProfileInfoListCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccProfileInfoList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccProfileInfoList, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -503,6 +533,11 @@ func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/service/euicc/IGetDefaultDownloadableSubscriptionListCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetDefaultDownloadableSubscriptionList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetDefaultDownloadableSubscriptionList, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -565,6 +600,11 @@ func (p *EuiccServiceProxy) GetEuiccInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetEuiccInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -623,6 +663,11 @@ func (p *EuiccServiceProxy) DeleteSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/service/euicc/IDeleteSubscriptionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceDeleteSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceDeleteSubscription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -688,6 +733,11 @@ func (p *EuiccServiceProxy) SwitchToSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Z", "Landroid/service/euicc/ISwitchToSubscriptionCallback;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceSwitchToSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceSwitchToSubscription, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -761,6 +811,11 @@ func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceUpdateSubscriptionNickname, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceUpdateSubscriptionNickname, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -825,6 +880,11 @@ func (p *EuiccServiceProxy) EraseSubscriptions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -883,6 +943,11 @@ func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/service/euicc/IEraseSubscriptionsCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptionsWithOptions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceEraseSubscriptionsWithOptions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -945,6 +1010,11 @@ func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceRetainSubscriptionsForFactoryReset, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceRetainSubscriptionsForFactoryReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1002,6 +1072,11 @@ func (p *EuiccServiceProxy) Dump(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceDump, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceDump, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1056,6 +1131,11 @@ func (p *EuiccServiceProxy) GetAvailableMemoryInBytes(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/service/euicc/IGetAvailableMemoryInBytesCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetAvailableMemoryInBytes, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccService+"."+MethodIEuiccServiceGetAvailableMemoryInBytes, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

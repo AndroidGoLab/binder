@@ -54,12 +54,22 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
 	if _paramMap == nil {
 	} else {
@@ -95,12 +105,22 @@ func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
 	if _paramMap == nil {
 	} else {

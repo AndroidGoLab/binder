@@ -66,6 +66,11 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,12 +136,22 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(channelHandle)
@@ -185,12 +200,22 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(channelHandle)
@@ -233,6 +258,11 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/companion/virtual/sensor/VirtualSensor;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

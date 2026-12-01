@@ -84,6 +84,11 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,12 +152,22 @@ func (p *TrustAgentServiceCallbackProxy) RevokeTrust(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRevokeTrust, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRevokeTrust, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRevokeTrust, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 	} else {
@@ -188,12 +203,22 @@ func (p *TrustAgentServiceCallbackProxy) LockUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackLockUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackLockUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackLockUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 	} else {
@@ -230,12 +255,22 @@ func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 		_data.WriteBool(managingTrust)
@@ -276,6 +311,11 @@ func (p *TrustAgentServiceCallbackProxy) OnConfigureCompleted(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -333,6 +373,13 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -340,6 +387,9 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 		_data.WriteByteArray(token)
@@ -382,6 +432,13 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -389,6 +446,9 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(handle)
@@ -431,6 +491,13 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -438,6 +505,9 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(handle)
@@ -481,6 +551,13 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -488,6 +565,9 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(handle)
@@ -533,6 +613,11 @@ func (p *TrustAgentServiceCallbackProxy) ShowKeyguardErrorMessage(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

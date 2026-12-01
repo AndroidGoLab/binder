@@ -84,12 +84,22 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceTransitionCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceTransitionCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceTransitionCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssGeofenceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -156,12 +166,22 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceStatusCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceStatusCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceStatusCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssGeofenceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(availability)
@@ -222,12 +242,22 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceAddCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceAddCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceAddCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssGeofenceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -282,12 +312,22 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceRemoveCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceRemoveCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceRemoveCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssGeofenceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -342,12 +382,22 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofencePauseCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofencePauseCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofencePauseCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssGeofenceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)
@@ -402,12 +452,22 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceResumeCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceResumeCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssGeofenceCallback+"."+MethodIGnssGeofenceCallbackGnssGeofenceResumeCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssGeofenceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(geofenceId)

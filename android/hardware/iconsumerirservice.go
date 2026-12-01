@@ -57,12 +57,22 @@ func (p *ConsumerIrServiceProxy) HasIrEmitter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceHasIrEmitter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceHasIrEmitter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceHasIrEmitter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIConsumerIrService)
 	if _paramMap == nil {
 	} else {
@@ -117,12 +127,22 @@ func (p *ConsumerIrServiceProxy) Transmit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceTransmit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceTransmit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceTransmit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIConsumerIrService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -192,12 +212,22 @@ func (p *ConsumerIrServiceProxy) GetCarrierFrequencies(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceGetCarrierFrequencies, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceGetCarrierFrequencies, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConsumerIrService+"."+MethodIConsumerIrServiceGetCarrierFrequencies, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIConsumerIrService)
 	if _paramMap == nil {
 	} else {

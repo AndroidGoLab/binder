@@ -87,6 +87,11 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplyTransaction, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplyTransaction, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -162,6 +167,11 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerTransaction;", "Landroid/window/IWindowContainerTransactionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplySyncTransaction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerApplySyncTransaction, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -250,6 +260,11 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/window/WindowContainerTransaction;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartNewTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartNewTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -344,6 +359,11 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartTransition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartTransition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -436,6 +456,11 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/RemoteAnimationAdapter;", "Landroid/window/IWindowContainerTransactionCallback;", "Landroid/window/WindowContainerTransaction;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartLegacyTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerStartLegacyTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -537,6 +562,11 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerFinishTransition, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerFinishTransition, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -626,6 +656,11 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -699,6 +734,11 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -771,6 +811,11 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -846,6 +891,11 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerRegisterTransitionPlayer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerRegisterTransitionPlayer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -917,6 +967,11 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -990,6 +1045,11 @@ func (p *WindowOrganizerControllerProxy) GetApplyToken(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetApplyToken, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowOrganizerController+"."+MethodIWindowOrganizerControllerGetApplyToken, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

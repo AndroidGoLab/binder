@@ -69,12 +69,22 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -115,12 +125,22 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -169,12 +189,22 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -215,12 +245,22 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -263,12 +303,22 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)
@@ -310,12 +360,22 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
 	if _paramMap == nil {
 		_data.WriteInt32(displayId)

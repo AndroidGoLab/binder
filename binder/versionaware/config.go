@@ -19,6 +19,7 @@ type config struct {
 	// CachePath is the file path where the resolved VersionTable
 	// is cached. Empty string disables caching.
 	CachePath                 string
+	AndroidMethodSources      bool
 	TransactionCodes          VersionTable
 	SurfaceComposerCapture    binder.SurfaceComposerCapture
 	SurfaceComposerDiagnostic string

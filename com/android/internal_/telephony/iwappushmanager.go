@@ -65,6 +65,11 @@ func (p *WapPushManagerProxy) ProcessMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerProcessMessage, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerProcessMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,12 +161,22 @@ func (p *WapPushManagerProxy) AddPackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerAddPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerAddPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerAddPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWapPushManager)
 	if _paramMap == nil {
 		_data.WriteString16(x_app_id)
@@ -241,12 +256,22 @@ func (p *WapPushManagerProxy) UpdatePackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerUpdatePackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerUpdatePackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerUpdatePackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWapPushManager)
 	if _paramMap == nil {
 		_data.WriteString16(x_app_id)
@@ -323,12 +348,22 @@ func (p *WapPushManagerProxy) DeletePackage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerDeletePackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWapPushManager+"."+MethodIWapPushManagerDeletePackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWapPushManager+"."+MethodIWapPushManagerDeletePackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWapPushManager)
 	if _paramMap == nil {
 		_data.WriteString16(x_app_id)

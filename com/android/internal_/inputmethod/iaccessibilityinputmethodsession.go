@@ -67,12 +67,22 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionUpdateSelection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionUpdateSelection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionUpdateSelection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInputMethodSession)
 	if _paramMap == nil {
 		_data.WriteInt32(oldSelStart)
@@ -126,12 +136,22 @@ func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishInput, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishInput, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishInput, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInputMethodSession)
 	if _paramMap == nil {
 	} else {
@@ -167,12 +187,22 @@ func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionFinishSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInputMethodSession)
 	if _paramMap == nil {
 	} else {
@@ -211,6 +241,11 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/inputmethod/EditorInfo;", "Lcom/android/internal/inputmethod/IRemoteAccessibilityInputConnection;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionInvalidateInput, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAccessibilityInputMethodSession+"."+MethodIAccessibilityInputMethodSessionInvalidateInput, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

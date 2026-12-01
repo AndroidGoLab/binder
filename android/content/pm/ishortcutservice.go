@@ -124,6 +124,13 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -131,6 +138,9 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -199,6 +209,13 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -206,6 +223,9 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -274,6 +294,13 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -281,6 +308,9 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -351,6 +381,13 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -358,6 +395,9 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -412,6 +452,13 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -419,6 +466,9 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -489,6 +539,11 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "Landroid/content/IntentSender;", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -592,6 +647,11 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -685,6 +745,11 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "Ljava/lang/CharSequence;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -782,6 +847,13 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -789,6 +861,9 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -859,6 +934,13 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -866,6 +948,9 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -924,6 +1009,13 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -931,6 +1023,9 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -989,6 +1084,13 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -996,6 +1098,9 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1054,6 +1159,13 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1061,6 +1173,9 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1120,6 +1235,13 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1127,6 +1249,9 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1182,12 +1307,22 @@ func (p *ShortcutServiceProxy) ResetThrottling(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 	} else {
@@ -1235,6 +1370,13 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1242,6 +1384,9 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1284,12 +1429,22 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteInt32(user)
@@ -1346,12 +1501,22 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteByteArray(payload)
@@ -1406,12 +1571,22 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteInt32(user)
@@ -1471,6 +1646,13 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1478,6 +1660,9 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1551,6 +1736,13 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1558,6 +1750,9 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1620,6 +1815,13 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1627,6 +1829,9 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1698,6 +1903,13 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1705,6 +1917,9 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1772,6 +1987,13 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1779,6 +2001,9 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

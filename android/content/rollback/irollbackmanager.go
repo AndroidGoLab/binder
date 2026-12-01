@@ -74,12 +74,22 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 	} else {
@@ -136,12 +146,22 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 	} else {
@@ -202,6 +222,11 @@ func (p *RollbackManagerProxy) CommitRollback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/pm/ParceledListSlice;", "Ljava/lang/String;", "Landroid/content/IntentSender;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -297,12 +322,22 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -381,12 +416,22 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 	} else {
@@ -434,12 +479,22 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -490,12 +545,22 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
@@ -551,12 +616,22 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	if _paramMap == nil {
 		_data.WriteInt64(millis)

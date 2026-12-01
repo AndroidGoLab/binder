@@ -58,12 +58,22 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutChangeCallback)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -137,12 +147,22 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIShortcutChangeCallback)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)

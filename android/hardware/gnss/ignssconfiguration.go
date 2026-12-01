@@ -80,12 +80,22 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		_data.WriteInt32(version)
@@ -136,12 +146,22 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -192,12 +212,22 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		_data.WriteInt32(lppProfile)
@@ -248,12 +278,22 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		_data.WriteInt32(protocol)
@@ -304,12 +344,22 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -360,12 +410,22 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		_data.WriteInt32(emergencyExtensionSeconds)
@@ -416,12 +476,22 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
 	if _paramMap == nil {
 		{

@@ -67,12 +67,22 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionGained, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -118,12 +128,22 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnAttentionLost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(interactionIntention)
@@ -163,12 +183,22 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	if _paramMap == nil {
 		_data.WriteString16(partialQuery)
@@ -208,12 +238,22 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnResultDetected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -258,12 +298,22 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryFinished, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	if _paramMap == nil {
 	} else {
@@ -299,12 +349,22 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryRejected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDetectorSessionVisualQueryDetectionCallback+"."+MethodIDetectorSessionVisualQueryDetectionCallbackOnQueryRejected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDetectorSessionVisualQueryDetectionCallback)
 	if _paramMap == nil {
 	} else {

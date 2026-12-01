@@ -63,12 +63,22 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -124,12 +134,22 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -184,12 +204,22 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -235,12 +265,22 @@ func (p *QosCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQosCallback+"."+MethodIQosCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(type_)

@@ -60,6 +60,11 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceRegisterCamera, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,6 +152,11 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceUnregisterCamera, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,6 +229,11 @@ func (p *VirtualCameraServiceProxy) GetCameraId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIVirtualCameraService+"."+MethodIVirtualCameraServiceGetCameraId, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

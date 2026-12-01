@@ -55,12 +55,22 @@ func (p *RecognitionSupportCallbackProxy) OnSupportResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionSupportCallback+"."+MethodIRecognitionSupportCallbackOnSupportResult, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionSupportCallback+"."+MethodIRecognitionSupportCallbackOnSupportResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionSupportCallback+"."+MethodIRecognitionSupportCallbackOnSupportResult, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionSupportCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -106,12 +116,22 @@ func (p *RecognitionSupportCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRecognitionSupportCallback+"."+MethodIRecognitionSupportCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRecognitionSupportCallback+"."+MethodIRecognitionSupportCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionSupportCallback+"."+MethodIRecognitionSupportCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRecognitionSupportCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(error_)

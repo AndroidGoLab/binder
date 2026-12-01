@@ -66,12 +66,22 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	if _err != nil {
 		return _result, _outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	if _paramMap == nil {
 	} else {
@@ -169,12 +179,22 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	if _paramMap == nil {
 		_data.WriteInt64(minTime)
@@ -229,12 +249,22 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	if _paramMap == nil {
 	} else {
@@ -289,12 +319,22 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	if _err != nil {
 		return _result, _outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	if _paramMap == nil {
 		_data.WriteInt64(highWaterMarkMs)
@@ -403,12 +443,22 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	if _err != nil {
 		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	if _paramMap == nil {
 		_data.WriteInt64(highWaterMarkMs)
@@ -538,12 +588,22 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 	if _paramMap == nil {
 	} else {

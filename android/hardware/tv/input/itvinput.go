@@ -77,12 +77,22 @@ func (p *TvInputProxy) CloseStream(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputCloseStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputCloseStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputCloseStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -136,12 +146,22 @@ func (p *TvInputProxy) GetStreamConfigurations(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetStreamConfigurations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -216,12 +236,22 @@ func (p *TvInputProxy) OpenStream(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputOpenStream, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputOpenStream, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -285,6 +315,11 @@ func (p *TvInputProxy) SetCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/input/ITvInputCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputSetCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputSetCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -361,12 +396,22 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputSetTvMessageEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
@@ -427,12 +472,22 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 	if _err != nil {
 		return _outQueue, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _outQueue, fmt.Errorf("%s: %w", DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInput+"."+MethodITvInputGetTvMessageQueueDesc, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	if _paramMap == nil {
 		_data.WriteInt32(deviceId)

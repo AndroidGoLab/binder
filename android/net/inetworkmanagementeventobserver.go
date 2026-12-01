@@ -83,12 +83,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -132,12 +142,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -180,12 +200,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -225,12 +255,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -274,12 +314,22 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -326,12 +376,22 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -375,12 +435,22 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(limitName)
@@ -426,12 +496,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(label)
@@ -482,12 +562,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -550,12 +640,22 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(0)
@@ -598,12 +698,22 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	if _paramMap == nil {
 		_data.WriteInt32(0)

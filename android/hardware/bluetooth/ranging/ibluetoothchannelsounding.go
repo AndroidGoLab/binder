@@ -60,12 +60,22 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 	if _paramMap == nil {
 	} else {
@@ -135,12 +145,22 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 	if _paramMap == nil {
 	} else {
@@ -206,12 +226,22 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 	if _paramMap == nil {
 	} else {
@@ -266,6 +296,11 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;", "Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

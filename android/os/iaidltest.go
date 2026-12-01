@@ -97,12 +97,22 @@ func (p *AidlTestProxy) IntMethod(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		_data.WriteInt32(a)
@@ -158,12 +168,22 @@ func (p *AidlTestProxy) ParcelableIn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -229,12 +249,22 @@ func (p *AidlTestProxy) ParcelableOut(
 	if _err != nil {
 		return _result, _outP_, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outP_, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 	} else {
@@ -324,12 +354,22 @@ func (p *AidlTestProxy) ParcelableInOut(
 	if _err != nil {
 		return _result, _outP_, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outP_, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -428,12 +468,22 @@ func (p *AidlTestProxy) ListParcelableLonger(
 	if _err != nil {
 		return _result, _outList, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outList, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if _outList == nil {
@@ -567,12 +617,22 @@ func (p *AidlTestProxy) ListParcelableShorter(
 	if _err != nil {
 		return _result, _outList, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outList, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if _outList == nil {
@@ -702,12 +762,22 @@ func (p *AidlTestProxy) BooleanArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -894,12 +964,22 @@ func (p *AidlTestProxy) CharArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestCharArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestCharArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestCharArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -1091,12 +1171,22 @@ func (p *AidlTestProxy) IntArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -1283,12 +1373,22 @@ func (p *AidlTestProxy) LongArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestLongArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestLongArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestLongArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -1475,12 +1575,22 @@ func (p *AidlTestProxy) FloatArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -1667,12 +1777,22 @@ func (p *AidlTestProxy) DoubleArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -1859,12 +1979,22 @@ func (p *AidlTestProxy) StringArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestStringArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestStringArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestStringArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -2051,12 +2181,22 @@ func (p *AidlTestProxy) ParcelableArray(
 	if _err != nil {
 		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 		if a0 == nil {
@@ -2264,12 +2404,22 @@ func (p *AidlTestProxy) VoidSecurityException(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 	} else {
@@ -2316,12 +2466,22 @@ func (p *AidlTestProxy) IntSecurityException(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 	if _paramMap == nil {
 	} else {

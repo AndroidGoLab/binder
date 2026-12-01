@@ -139,12 +139,22 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -200,12 +210,22 @@ func (p *KeyChainServiceProxy) GetCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -261,12 +281,22 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -322,12 +352,22 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -384,12 +424,22 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -444,12 +494,22 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(algorithm)
@@ -516,12 +576,22 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -583,12 +653,22 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteByteArray(caCertificate)
@@ -648,12 +728,22 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteByteArray(privateKey)
@@ -721,12 +811,22 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -782,12 +882,22 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -843,12 +953,22 @@ func (p *KeyChainServiceProxy) GetGrants(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -917,12 +1037,22 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -977,12 +1107,22 @@ func (p *KeyChainServiceProxy) Reset(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1034,12 +1174,22 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1096,12 +1246,22 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1159,12 +1319,22 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -1221,12 +1391,22 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)
@@ -1286,12 +1466,22 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(rootAlias)
@@ -1364,12 +1554,22 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1428,12 +1628,22 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1485,12 +1695,22 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1542,12 +1762,22 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1606,6 +1836,11 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1688,12 +1923,22 @@ func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 	} else {
@@ -1741,12 +1986,22 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -1804,12 +2059,22 @@ func (p *KeyChainServiceProxy) SetGrant(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1872,12 +2137,22 @@ func (p *KeyChainServiceProxy) HasGrant(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1936,12 +2211,22 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 	if _paramMap == nil {
 		_data.WriteString16(alias)

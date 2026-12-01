@@ -125,6 +125,11 @@ func (p *EuiccControllerProxy) ContinueOperation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerContinueOperation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerContinueOperation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -194,6 +199,11 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/euicc/DownloadableSubscription;", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetDownloadableSubscriptionMetadata, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetDownloadableSubscriptionMetadata, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -268,6 +278,11 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -330,6 +345,13 @@ func (p *EuiccControllerProxy) GetEid(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -337,6 +359,9 @@ func (p *EuiccControllerProxy) GetEid(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetEid, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteInt32(cardId)
@@ -395,12 +420,22 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetOtaStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteInt32(cardId)
@@ -460,6 +495,11 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/euicc/DownloadableSubscription;", "Z", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerDownloadSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerDownloadSubscription, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -544,12 +584,22 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetEuiccInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteInt32(cardId)
@@ -612,6 +662,11 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerDeleteSubscription, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerDeleteSubscription, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -681,6 +736,11 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscription, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscription, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -749,6 +809,11 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscriptionWithPort, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSwitchToSubscriptionWithPort, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -822,6 +887,11 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerUpdateSubscriptionNickname, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerUpdateSubscriptionNickname, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -892,6 +962,11 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptions, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -952,6 +1027,11 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/app/PendingIntent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptionsWithOptions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerEraseSubscriptionsWithOptions, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1016,6 +1096,11 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerRetainSubscriptionsForFactoryReset, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerRetainSubscriptionsForFactoryReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1075,12 +1160,22 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSetSupportedCountries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteBool(isSupported)
@@ -1148,12 +1243,22 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetSupportedCountries, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteBool(isSupported)
@@ -1222,12 +1327,22 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsSupportedCountry, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteString16(countryIso)
@@ -1284,6 +1399,13 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1291,6 +1413,9 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsSimPortAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteInt32(cardId)
@@ -1351,6 +1476,13 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1358,6 +1490,9 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1413,6 +1548,13 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1420,6 +1562,9 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsCompatChangeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1478,12 +1623,22 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerSetPsimConversionSupportedCarriers, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		if carrierIds == nil {
@@ -1548,12 +1703,22 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerIsPsimConversionSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteInt32(carrierId)
@@ -1609,6 +1774,13 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1616,6 +1788,9 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEuiccController+"."+MethodIEuiccControllerGetAvailableMemoryInBytes, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	if _paramMap == nil {
 		_data.WriteInt32(cardId)

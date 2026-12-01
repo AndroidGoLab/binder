@@ -66,6 +66,6 @@ func TestResolveMethodToCode_NotFound(t *testing.T) {
 }
 
 func TestGetActiveTable_NilConn(t *testing.T) {
-	_, err := getActiveTable(nil)
+	_, err := getActiveTable(t.Context(), nil)
 	assert.Error(t, err)
 }

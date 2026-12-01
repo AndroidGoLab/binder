@@ -46,7 +46,10 @@ func resolveMethodToCode(
 
 // getActiveTable extracts the active VersionTable from a Conn's transport.
 // Returns an error if the transport is not version-aware.
-func getActiveTable(c *Conn) (versionaware.VersionTable, error) {
+func getActiveTable(
+	ctx context.Context,
+	c *Conn,
+) (versionaware.VersionTable, error) {
 	if c == nil {
 		return nil, fmt.Errorf("connection is nil")
 	}
@@ -54,7 +57,7 @@ func getActiveTable(c *Conn) (versionaware.VersionTable, error) {
 	if !ok {
 		return nil, fmt.Errorf("transport is not version-aware")
 	}
-	return vat.ActiveTable(), nil
+	return vat.ActiveTable(ctx)
 }
 
 // lookupServiceStatic tries to resolve a service name to its descriptor

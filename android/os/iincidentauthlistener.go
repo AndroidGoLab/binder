@@ -54,12 +54,22 @@ func (p *IncidentAuthListenerProxy) OnReportApproved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportApproved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncidentAuthListener)
 	if _paramMap == nil {
 	} else {
@@ -95,12 +105,22 @@ func (p *IncidentAuthListenerProxy) OnReportDenied(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentAuthListener+"."+MethodIIncidentAuthListenerOnReportDenied, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIIncidentAuthListener)
 	if _paramMap == nil {
 	} else {

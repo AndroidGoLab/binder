@@ -59,6 +59,11 @@ func (p *PacProxyManagerProxy) AddListener(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,6 +136,11 @@ func (p *PacProxyManagerProxy) RemoveListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IPacProxyInstalledListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -207,6 +217,11 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/ProxyInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

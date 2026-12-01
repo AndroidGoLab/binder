@@ -67,6 +67,11 @@ func (p *MediaController2Proxy) NotifyConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyConnected, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -125,12 +130,22 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaController2)
 	if _paramMap == nil {
 		_data.WriteInt32(seq)
@@ -171,12 +186,22 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyPlaybackActiveChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2NotifyPlaybackActiveChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2NotifyPlaybackActiveChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaController2)
 	if _paramMap == nil {
 		_data.WriteInt32(seq)
@@ -225,6 +250,11 @@ func (p *MediaController2Proxy) SendSessionCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/Session2Command;", "Landroid/os/Bundle;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2SendSessionCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2SendSessionCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -296,12 +326,22 @@ func (p *MediaController2Proxy) CancelSessionCommand(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2CancelSessionCommand, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaController2+"."+MethodIMediaController2CancelSessionCommand, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaController2+"."+MethodIMediaController2CancelSessionCommand, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaController2)
 	if _paramMap == nil {
 		_data.WriteInt32(seq)

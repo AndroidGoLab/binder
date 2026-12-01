@@ -3,7 +3,6 @@ package proxy
 import (
 	"context"
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -79,10 +78,18 @@ func decodeServicePresence(reply []byte) (bool, error) {
 // queryServices exchanges one framed query; an empty name requests the list.
 //
 // Example: serialize name queries with feature and raw transaction requests.
-func queryServices[T any](ctx context.Context, rt *RemoteTransport, name servicemanager.ServiceName, decode func([]byte) (T, error)) (T, error) {
+func queryServices[T any](
+	ctx context.Context,
+	rt *RemoteTransport,
+	name servicemanager.ServiceName,
+	decode func([]byte) (T, error),
+) (T, error) {
 	var zero T
 	rt.mu.Lock()
 	defer rt.mu.Unlock()
+	if err := rt.retired; err != nil {
+		return zero, err
+	}
 	if err := ctx.Err(); err != nil {
 		return zero, err
 	}
@@ -101,33 +108,37 @@ func queryServices[T any](ctx context.Context, rt *RemoteTransport, name service
 		if err == nil {
 			err = io.ErrShortWrite
 		}
-		return zero, errors.Join(err, rt.conn.Close())
+		return zero, rt.retire(err)
 	}
 	status, body, err := ReadResponse(rt.conn)
 	if err != nil {
-		return zero, errors.Join(err, rt.conn.Close())
+		return zero, rt.retire(err)
 	}
 	if err := rt.conn.SetDeadline(time.Time{}); err != nil {
-		return zero, errors.Join(err, rt.conn.Close())
+		return zero, rt.retire(err)
 	}
 	switch status {
 	case 0:
 		result, err := decode(body)
 		if err != nil {
-			return zero, errors.Join(err, rt.conn.Close())
+			return zero, rt.retire(err)
 		}
 		return result, ctx.Err()
 	case 1:
 		return zero, fmt.Errorf("target service discovery failed: %s", body)
 	default:
-		return zero, errors.Join(fmt.Errorf("unknown service discovery status %d", status), rt.conn.Close())
+		return zero, rt.retire(fmt.Errorf("unknown service discovery status %d", status))
 	}
 }
 
 // answerServiceQuery delegates discovery to the daemon's ServiceManager.
 //
 // Example: lookup an Android 10 service without copying its native Binder reply.
-func (d *Daemon) answerServiceQuery(ctx context.Context, conn net.Conn, negotiated bool) error {
+func (d *Daemon) answerServiceQuery(
+	ctx context.Context,
+	conn net.Conn,
+	negotiated bool,
+) error {
 	if !negotiated {
 		return fmt.Errorf("service query before capability negotiation")
 	}

@@ -56,6 +56,11 @@ func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,6 +114,11 @@ func (p *NearbyMediaDevicesProviderProxy) UnregisterNearbyDevicesCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/INearbyMediaDevicesUpdateCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINearbyMediaDevicesProvider+"."+MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

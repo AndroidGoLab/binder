@@ -62,12 +62,22 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
@@ -111,12 +121,22 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	if _paramMap == nil {
 		if currentSai == nil {
@@ -176,12 +196,22 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	if _paramMap == nil {
 		_data.WriteString16(interfaceName)
@@ -223,12 +253,22 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnMiddlewareReady(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 	if _paramMap == nil {
 	} else {

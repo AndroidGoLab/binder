@@ -67,6 +67,11 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,6 +128,11 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/app/ondeviceintelligence/Content;", "Landroid/os/ICancellationSignal;", "Landroid/app/ondeviceintelligence/ITokenCountCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -207,6 +217,11 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/app/ondeviceintelligence/Content;", "I", "Landroid/os/ICancellationSignal;", "Landroid/app/ondeviceintelligence/IProcessingSignal;", "Landroid/app/ondeviceintelligence/IResponseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -302,6 +317,11 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,6 +411,11 @@ func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;", "Landroid/service/ondeviceintelligence/IProcessingUpdateStatusCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOnDeviceTrustedInferenceService+"."+MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -60,12 +60,22 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadPriority, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 	if _paramMap == nil {
 	} else {
@@ -117,12 +127,22 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 	if _paramMap == nil {
 	} else {
@@ -175,6 +195,11 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinderThreadPriorityService;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceCallBack, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -249,6 +274,11 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinderThreadPriorityService;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBinderThreadPriorityService+"."+MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

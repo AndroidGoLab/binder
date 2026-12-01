@@ -73,6 +73,11 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterOrganizer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterOrganizer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,6 +154,11 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterOrganizer, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterOrganizer, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -222,6 +232,11 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ITaskFragmentOrganizer;", "Landroid/view/RemoteAnimationDefinition;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -305,6 +320,11 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -377,6 +397,11 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerIsActivityEmbedded, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerIsActivityEmbedded, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -458,6 +483,11 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/window/WindowContainerTransaction;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerOnTransactionHandled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerOnTransactionHandled, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -549,6 +579,11 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerTransaction;", "I", "Z", "Landroid/window/RemoteTransition;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerApplyTransaction, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITaskFragmentOrganizerController+"."+MethodITaskFragmentOrganizerControllerApplyTransaction, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -54,6 +54,11 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUserRestrictionsListener+"."+MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUserRestrictionsListener+"."+MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {

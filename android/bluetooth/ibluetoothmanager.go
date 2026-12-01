@@ -128,6 +128,11 @@ func (p *BluetoothManagerProxy) RegisterAdapter(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerRegisterAdapter, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerRegisterAdapter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -207,6 +212,11 @@ func (p *BluetoothManagerProxy) UnregisterAdapter(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerUnregisterAdapter, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerUnregisterAdapter, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,12 +288,22 @@ func (p *BluetoothManagerProxy) GetState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 	} else {
@@ -336,6 +356,11 @@ func (p *BluetoothManagerProxy) GetAddress(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetAddress, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetAddress, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -417,6 +442,11 @@ func (p *BluetoothManagerProxy) GetName(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetName, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetName, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -495,12 +525,22 @@ func (p *BluetoothManagerProxy) IsHearingAidProfileSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsHearingAidProfileSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsHearingAidProfileSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsHearingAidProfileSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 	} else {
@@ -552,12 +592,22 @@ func (p *BluetoothManagerProxy) IsBleScanAvailable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsBleScanAvailable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsBleScanAvailable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsBleScanAvailable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 	} else {
@@ -610,6 +660,11 @@ func (p *BluetoothManagerProxy) Enable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerEnable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerEnable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -691,6 +746,11 @@ func (p *BluetoothManagerProxy) EnableBle(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerEnableBle, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerEnableBle, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -779,6 +839,11 @@ func (p *BluetoothManagerProxy) EnableNoAutoConnect(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerEnableNoAutoConnect, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerEnableNoAutoConnect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -859,6 +924,11 @@ func (p *BluetoothManagerProxy) Disable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerDisable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerDisable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -943,6 +1013,11 @@ func (p *BluetoothManagerProxy) DisableBle(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerDisableBle, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerDisableBle, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1031,6 +1106,11 @@ func (p *BluetoothManagerProxy) FactoryReset(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerFactoryReset, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerFactoryReset, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1110,12 +1190,22 @@ func (p *BluetoothManagerProxy) SetBtHciSnoopLogMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerSetBtHciSnoopLogMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerSetBtHciSnoopLogMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerSetBtHciSnoopLogMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 		_data.WriteInt32(mode)
@@ -1170,12 +1260,22 @@ func (p *BluetoothManagerProxy) GetBtHciSnoopLogMode(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetBtHciSnoopLogMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetBtHciSnoopLogMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetBtHciSnoopLogMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 	} else {
@@ -1227,12 +1327,22 @@ func (p *BluetoothManagerProxy) IsAutoOnSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsAutoOnSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsAutoOnSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsAutoOnSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 	} else {
@@ -1284,12 +1394,22 @@ func (p *BluetoothManagerProxy) IsAutoOnEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsAutoOnEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsAutoOnEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerIsAutoOnEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 	} else {
@@ -1342,12 +1462,22 @@ func (p *BluetoothManagerProxy) SetAutoOnEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerSetAutoOnEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerSetAutoOnEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothManager+"."+MethodIBluetoothManagerSetAutoOnEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothManager)
 	if _paramMap == nil {
 		_data.WriteBool(status)
@@ -1397,6 +1527,11 @@ func (p *BluetoothManagerProxy) GetServiceMessenger(
 	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetServiceMessenger, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothManager+"."+MethodIBluetoothManagerGetServiceMessenger, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

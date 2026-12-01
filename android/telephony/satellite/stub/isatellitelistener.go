@@ -73,12 +73,22 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteProvisionStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteProvisionStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteProvisionStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteBool(provisioned)
@@ -119,12 +129,22 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteDatagramReceived, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteDatagramReceived, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteDatagramReceived, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -172,12 +192,22 @@ func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnPendingDatagrams, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnPendingDatagrams, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnPendingDatagrams, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 	} else {
@@ -214,12 +244,22 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatellitePositionChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatellitePositionChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatellitePositionChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -265,12 +305,22 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteModemStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteModemStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteModemStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(state))
@@ -310,12 +360,22 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnNtnSignalStrengthChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnNtnSignalStrengthChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnNtnSignalStrengthChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -361,12 +421,22 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteCapabilitiesChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteCapabilitiesChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteCapabilitiesChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -412,12 +482,22 @@ func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteSupportedStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteSupportedStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISatelliteListener+"."+MethodISatelliteListenerOnSatelliteSupportedStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 	if _paramMap == nil {
 		_data.WriteBool(supported)

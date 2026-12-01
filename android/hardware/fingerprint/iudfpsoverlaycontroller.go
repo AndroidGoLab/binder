@@ -71,6 +71,11 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,12 +138,22 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -179,12 +194,22 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -228,12 +253,22 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -276,12 +311,22 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
@@ -322,12 +367,22 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
 	if _paramMap == nil {
 		_data.WriteInt32(sensorId)

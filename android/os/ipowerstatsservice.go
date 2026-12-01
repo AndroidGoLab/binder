@@ -64,6 +64,11 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,6 +125,11 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

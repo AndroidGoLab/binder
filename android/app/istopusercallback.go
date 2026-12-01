@@ -54,6 +54,13 @@ func (p *StopUserCallbackProxy) UserStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -61,6 +68,9 @@ func (p *StopUserCallbackProxy) UserStopped(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStopUserCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -110,6 +120,13 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -117,6 +134,9 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStopUserCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)

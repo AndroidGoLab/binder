@@ -97,12 +97,22 @@ func (p *WifiScannerImplProxy) GetScanResults(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {
@@ -162,12 +172,22 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {
@@ -227,12 +247,22 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {
@@ -285,6 +315,11 @@ func (p *WifiScannerImplProxy) Scan(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/SingleScanSettings;"}, _method.Signature, true)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -364,6 +399,11 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -442,6 +482,11 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -494,12 +539,22 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {
@@ -536,6 +591,11 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IPnoScanEvent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -589,12 +649,22 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {
@@ -631,6 +701,11 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/PnoSettings;"}, _method.Signature, true)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -708,12 +783,22 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {
@@ -765,12 +850,22 @@ func (p *WifiScannerImplProxy) AbortScan(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	if _paramMap == nil {
 	} else {

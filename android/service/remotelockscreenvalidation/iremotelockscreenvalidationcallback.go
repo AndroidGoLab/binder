@@ -56,12 +56,22 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -107,12 +117,22 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationCallback)
 	if _paramMap == nil {
 		_data.WriteString16(message)

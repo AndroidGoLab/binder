@@ -65,6 +65,11 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreateDescrambler, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,6 +147,11 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/cas/ICasListener;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceCreatePlugin, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -225,12 +235,22 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceEnumeratePlugins, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	if _paramMap == nil {
 	} else {
@@ -301,12 +321,22 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsDescramblerSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	if _paramMap == nil {
 		_data.WriteInt32(CA_system_id)
@@ -362,12 +392,22 @@ func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaCasService+"."+MethodIMediaCasServiceIsSystemIdSupported, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 	if _paramMap == nil {
 		_data.WriteInt32(CA_system_id)

@@ -65,12 +65,22 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
 	if _paramMap == nil {
 		_data.WriteBool(debug)
@@ -112,12 +122,22 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
 	if _paramMap == nil {
 	} else {
@@ -162,6 +182,11 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "I", "Landroid/content/ComponentName;", "Landroid/view/autofill/AutofillId;", "Landroid/view/autofill/AutofillValue;", "J", "Landroid/view/inputmethod/InlineSuggestionsRequest;", "Landroid/service/autofill/augmented/IFillCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -267,12 +292,22 @@ func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
 	if _paramMap == nil {
 	} else {

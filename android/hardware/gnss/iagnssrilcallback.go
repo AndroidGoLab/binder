@@ -55,12 +55,22 @@ func (p *AGnssRilCallbackProxy) RequestSetIdCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRilCallback+"."+MethodIAGnssRilCallbackRequestSetIdCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRilCallback+"."+MethodIAGnssRilCallbackRequestSetIdCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRilCallback+"."+MethodIAGnssRilCallbackRequestSetIdCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAGnssRilCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(setIdflag)
@@ -110,12 +120,22 @@ func (p *AGnssRilCallbackProxy) RequestRefLocCb(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAGnssRilCallback+"."+MethodIAGnssRilCallbackRequestRefLocCb, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAGnssRilCallback+"."+MethodIAGnssRilCallbackRequestRefLocCb, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRilCallback+"."+MethodIAGnssRilCallbackRequestRefLocCb, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAGnssRilCallback)
 	if _paramMap == nil {
 	} else {

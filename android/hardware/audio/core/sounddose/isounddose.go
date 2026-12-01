@@ -63,12 +63,22 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 		_data.WriteFloat32(rs2ValueDbA)
@@ -118,12 +128,22 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	if _paramMap == nil {
 	} else {
@@ -176,6 +196,11 @@ func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseRegisterSoundDoseCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseRegisterSoundDoseCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

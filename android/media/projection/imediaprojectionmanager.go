@@ -110,12 +110,22 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerHasProjectionPermission, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(processUid)
@@ -177,6 +187,11 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerCreateProjection, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -265,6 +280,11 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetProjection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -345,6 +365,11 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerIsCurrentProjection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -423,6 +448,11 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRequestConsentForInvalidProjection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -494,12 +524,22 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerGetActiveProjectionInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 	} else {
@@ -556,12 +596,22 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerStopActiveProjection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 	} else {
@@ -610,12 +660,22 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(width)
@@ -669,12 +729,22 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteBool(isVisible)
@@ -725,6 +795,11 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/projection/IMediaProjectionWatcherCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerAddCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -809,6 +884,11 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerRemoveCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -882,6 +962,11 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/ContentRecordingSession;", "Landroid/media/projection/IMediaProjection;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetContentRecordingSession, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -971,6 +1056,11 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1047,12 +1137,22 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(hostProcessUid)
@@ -1095,12 +1195,22 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(hostProcessUid)
@@ -1140,12 +1250,22 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(hostProcessUid)
@@ -1185,12 +1305,22 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(hostProcessUid)
@@ -1232,12 +1362,22 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjectionManager+"."+MethodIMediaProjectionManagerNotifyWindowingModeChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	if _paramMap == nil {
 		_data.WriteInt32(contentToRecord)

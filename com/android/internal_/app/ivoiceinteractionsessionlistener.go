@@ -61,12 +61,22 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionShown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionShown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionShown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionShown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionListener)
 	if _paramMap == nil {
 	} else {
@@ -102,12 +112,22 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionHidden(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionHidden, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionHidden, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionHidden, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionListener)
 	if _paramMap == nil {
 	} else {
@@ -144,12 +164,22 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionWindowVisibilityCha
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionListener)
 	if _paramMap == nil {
 		_data.WriteBool(visible)
@@ -189,6 +219,11 @@ func (p *VoiceInteractionSessionListenerProxy) OnSetUiHints(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnSetUiHints, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSessionListener+"."+MethodIVoiceInteractionSessionListenerOnSetUiHints, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

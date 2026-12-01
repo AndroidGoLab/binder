@@ -74,12 +74,22 @@ func (p *PresenceServiceProxy) GetVersion(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetVersion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetVersion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -143,6 +153,11 @@ func (p *PresenceServiceProxy) AddListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceAddListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -269,12 +284,22 @@ func (p *PresenceServiceProxy) RemoveListener(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceRemoveListener, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceRemoveListener, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceRemoveListener, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -345,12 +370,22 @@ func (p *PresenceServiceProxy) ReenableService(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceReenableService, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceReenableService, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceReenableService, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -416,12 +451,22 @@ func (p *PresenceServiceProxy) PublishMyCap(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServicePublishMyCap, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServicePublishMyCap, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServicePublishMyCap, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -496,12 +541,22 @@ func (p *PresenceServiceProxy) GetContactCap(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactCap, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactCap, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactCap, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -570,12 +625,22 @@ func (p *PresenceServiceProxy) GetContactListCap(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactListCap, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactListCap, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceGetContactListCap, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
@@ -659,12 +724,22 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceSetNewFeatureTag, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresenceService+"."+MethodIPresenceServiceSetNewFeatureTag, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresenceService+"."+MethodIPresenceServiceSetNewFeatureTag, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresenceService)
 	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)

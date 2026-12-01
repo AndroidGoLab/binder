@@ -70,6 +70,11 @@ func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceAttachAsOriginator, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceAttachAsOriginator, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -171,6 +176,11 @@ func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;", "Landroid/hardware/soundtrigger/SoundTrigger$ModuleProperties;", "Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceAttachAsMiddleman, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceAttachAsMiddleman, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -279,12 +289,22 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceListModuleProperties, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceListModuleProperties, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceListModuleProperties, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerService)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -365,6 +385,11 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceAttachInjection, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceAttachInjection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -437,12 +462,22 @@ func (p *SoundTriggerServiceProxy) SetInPhoneCallState(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceSetInPhoneCallState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceSetInPhoneCallState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerService+"."+MethodISoundTriggerServiceSetInPhoneCallState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISoundTriggerService)
 	if _paramMap == nil {
 		_data.WriteBool(isInPhoneCall)

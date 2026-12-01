@@ -166,12 +166,22 @@ func (p *DrmPluginProxy) CloseSession(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -233,12 +243,22 @@ func (p *DrmPluginProxy) Decrypt(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -338,12 +358,22 @@ func (p *DrmPluginProxy) Encrypt(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -439,12 +469,22 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -506,12 +546,22 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if scope == nil {
@@ -615,12 +665,22 @@ func (p *DrmPluginProxy) GetLogMessages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -690,12 +750,22 @@ func (p *DrmPluginProxy) GetMetrics(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -765,12 +835,22 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -827,12 +907,22 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -903,12 +993,22 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -971,12 +1071,22 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(propertyName)
@@ -1032,12 +1142,22 @@ func (p *DrmPluginProxy) GetPropertyString(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(propertyName)
@@ -1094,12 +1214,22 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(certificateType)
@@ -1163,12 +1293,22 @@ func (p *DrmPluginProxy) GetSecureStop(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1234,12 +1374,22 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -1309,12 +1459,22 @@ func (p *DrmPluginProxy) GetSecureStops(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -1385,12 +1545,22 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -1455,12 +1625,22 @@ func (p *DrmPluginProxy) OpenSession(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(int32(securityLevel))
@@ -1517,12 +1697,22 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if scope == nil {
@@ -1602,12 +1792,22 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if response == nil {
@@ -1676,12 +1876,22 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -1762,12 +1972,22 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -1815,12 +2035,22 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1877,12 +2107,22 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1938,12 +2178,22 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 	} else {
@@ -1991,12 +2241,22 @@ func (p *DrmPluginProxy) RemoveKeys(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2055,12 +2315,22 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2117,12 +2387,22 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -2180,12 +2460,22 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(mime)
@@ -2245,12 +2535,22 @@ func (p *DrmPluginProxy) RestoreKeys(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2319,12 +2619,22 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2386,6 +2696,11 @@ func (p *DrmPluginProxy) SetListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/IDrmPluginListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2460,12 +2775,22 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2528,12 +2853,22 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2596,12 +2931,22 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(propertyName)
@@ -2664,12 +3009,22 @@ func (p *DrmPluginProxy) SetPropertyString(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		_data.WriteString16(propertyName)
@@ -2725,12 +3080,22 @@ func (p *DrmPluginProxy) Sign(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2819,12 +3184,22 @@ func (p *DrmPluginProxy) SignRSA(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {
@@ -2916,12 +3291,22 @@ func (p *DrmPluginProxy) Verify(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	if _paramMap == nil {
 		if sessionId == nil {

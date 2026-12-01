@@ -127,12 +127,22 @@ func (p *KeyguardServiceProxy) SetOccluded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteBool(isOccluded)
@@ -175,6 +185,11 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardStateCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -229,6 +244,11 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardExitCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -285,6 +305,11 @@ func (p *KeyguardServiceProxy) Dismiss(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -340,12 +365,22 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -381,12 +416,22 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -423,12 +468,22 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteInt32(pmSleepReason)
@@ -469,12 +524,22 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteInt32(pmSleepReason)
@@ -518,12 +583,22 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteInt32(pmWakeReason)
@@ -565,12 +640,22 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -607,6 +692,11 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardDrawnCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -660,12 +750,22 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -701,12 +801,22 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -742,12 +852,22 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -784,12 +904,22 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -828,12 +958,22 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -870,6 +1010,11 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -926,12 +1071,22 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteBool(switching)
@@ -970,6 +1125,13 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -977,6 +1139,9 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -1015,12 +1180,22 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -1058,12 +1233,22 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteInt64(startTime)
@@ -1105,12 +1290,22 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {
@@ -1147,6 +1342,11 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1203,12 +1403,22 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 		_data.WriteInt32(keycode)
@@ -1247,12 +1457,22 @@ func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	if _paramMap == nil {
 	} else {

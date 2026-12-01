@@ -83,12 +83,22 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -135,12 +145,22 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -177,6 +197,11 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -232,12 +257,22 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -290,12 +325,22 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 		_data.WriteInt32(position)
@@ -355,12 +400,22 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -417,12 +472,22 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -475,12 +540,22 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 		_data.WriteInt32(position)
@@ -535,12 +610,22 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -592,12 +677,22 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {
@@ -649,12 +744,22 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	if _paramMap == nil {
 	} else {

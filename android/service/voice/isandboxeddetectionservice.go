@@ -89,6 +89,11 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromDspSource, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromDspSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -168,6 +173,11 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromMicrophoneSource, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectFromMicrophoneSource, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -246,6 +256,11 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectWithVisualSignals, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceDetectWithVisualSignals, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,6 +316,11 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/IRemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateState, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateState, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -374,6 +394,11 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateAudioFlinger, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateAudioFlinger, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -428,6 +453,11 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/contentcapture/IContentCaptureManager;", "Landroid/content/ContentCaptureOptions;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateContentCaptureManager, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateContentCaptureManager, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -492,6 +522,11 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -546,6 +581,11 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServicePing, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServicePing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -598,12 +638,22 @@ func (p *SandboxedDetectionServiceProxy) StopDetection(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceStopDetection, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	if _paramMap == nil {
 	} else {
@@ -640,6 +690,11 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/IDetectorSessionStorageService;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceRegisterRemoteStorageService, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISandboxedDetectionService+"."+MethodISandboxedDetectionServiceRegisterRemoteStorageService, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

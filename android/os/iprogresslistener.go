@@ -60,6 +60,11 @@ func (p *ProgressListenerProxy) OnStarted(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,6 +125,11 @@ func (p *ProgressListenerProxy) OnProgress(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -183,6 +193,11 @@ func (p *ProgressListenerProxy) OnFinished(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

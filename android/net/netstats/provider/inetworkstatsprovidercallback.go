@@ -73,12 +73,22 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyStatsUpdated, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyStatsUpdated, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyStatsUpdated, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(token)
@@ -123,12 +133,22 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyAlertReached, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyAlertReached, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyAlertReached, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 	if _paramMap == nil {
 	} else {
@@ -164,12 +184,22 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyWarningReached, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyWarningReached, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyWarningReached, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 	if _paramMap == nil {
 	} else {
@@ -205,12 +235,22 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyLimitReached, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyLimitReached, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackNotifyLimitReached, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 	if _paramMap == nil {
 	} else {
@@ -246,12 +286,22 @@ func (p *NetworkStatsProviderCallbackProxy) Unregister(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackUnregister, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackUnregister, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkStatsProviderCallback+"."+MethodINetworkStatsProviderCallbackUnregister, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 	if _paramMap == nil {
 	} else {

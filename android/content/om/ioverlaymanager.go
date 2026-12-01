@@ -93,6 +93,13 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -100,6 +107,9 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -185,6 +195,13 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -192,6 +209,9 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(targetPackageName)
@@ -268,6 +288,13 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -275,6 +302,9 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -338,6 +368,13 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -345,6 +382,9 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -415,6 +455,13 @@ func (p *OverlayManagerProxy) SetEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -422,6 +469,9 @@ func (p *OverlayManagerProxy) SetEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -484,6 +534,13 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -491,6 +548,9 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -552,6 +612,13 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -559,6 +626,9 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -618,6 +688,13 @@ func (p *OverlayManagerProxy) SetPriority(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -625,6 +702,9 @@ func (p *OverlayManagerProxy) SetPriority(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -686,6 +766,13 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -693,6 +780,9 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -751,6 +841,13 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -758,6 +855,9 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -815,12 +915,22 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 	} else {
@@ -886,6 +996,13 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -893,6 +1010,9 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -946,12 +1066,22 @@ func (p *OverlayManagerProxy) Commit(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -1007,12 +1137,22 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 	} else {
@@ -1064,12 +1204,22 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 	if _paramMap == nil {
 	} else {

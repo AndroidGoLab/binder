@@ -228,6 +228,11 @@ func (p *SubProxy) GetAllSubInfoList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetAllSubInfoList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetAllSubInfoList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -324,6 +329,11 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfo, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -409,6 +419,11 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForIccId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForIccId, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -496,6 +511,11 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForSimSlotIndex, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoForSimSlotIndex, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -581,6 +601,11 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubscriptionInfoList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -680,6 +705,13 @@ func (p *SubProxy) GetActiveSubInfoCount(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubInfoCount, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubInfoCount, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -687,6 +719,9 @@ func (p *SubProxy) GetActiveSubInfoCount(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubInfoCount, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -747,12 +782,22 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubInfoCountMax, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubInfoCountMax, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubInfoCountMax, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -804,6 +849,11 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetAvailableSubscriptionInfoList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetAvailableSubscriptionInfoList, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -900,6 +950,11 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetAccessibleSubscriptionInfoList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetAccessibleSubscriptionInfoList, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -992,12 +1047,22 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRequestEmbeddedSubscriptionInfoListRefresh, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRequestEmbeddedSubscriptionInfoListRefresh, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRequestEmbeddedSubscriptionInfoListRefresh, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(cardId)
@@ -1040,12 +1105,22 @@ func (p *SubProxy) AddSubInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubAddSubInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubAddSubInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubAddSubInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteString16(uniqueId)
@@ -1111,12 +1186,22 @@ func (p *SubProxy) RemoveSubInfo(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRemoveSubInfo, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRemoveSubInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRemoveSubInfo, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteString16(uniqueId)
@@ -1176,12 +1261,22 @@ func (p *SubProxy) SetIconTint(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetIconTint, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetIconTint, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetIconTint, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1242,12 +1337,22 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDisplayNameUsingSrc, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDisplayNameUsingSrc, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDisplayNameUsingSrc, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteString16(displayName)
@@ -1310,12 +1415,22 @@ func (p *SubProxy) SetDisplayNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDisplayNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDisplayNumber, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDisplayNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteString16(number)
@@ -1375,12 +1490,22 @@ func (p *SubProxy) SetDataRoaming(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDataRoaming, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDataRoaming, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDataRoaming, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(roaming)
@@ -1440,6 +1565,13 @@ func (p *SubProxy) SetOpportunistic(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetOpportunistic, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetOpportunistic, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1447,6 +1579,9 @@ func (p *SubProxy) SetOpportunistic(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetOpportunistic, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteBool(opportunistic)
@@ -1508,6 +1643,13 @@ func (p *SubProxy) CreateSubscriptionGroup(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubCreateSubscriptionGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubCreateSubscriptionGroup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1515,6 +1657,9 @@ func (p *SubProxy) CreateSubscriptionGroup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubCreateSubscriptionGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		if subIdList == nil {
@@ -1595,6 +1740,11 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetPreferredDataSubscriptionId, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetPreferredDataSubscriptionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1672,12 +1822,22 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPreferredDataSubscriptionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPreferredDataSubscriptionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -1729,6 +1889,11 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetOpportunisticSubscriptions, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetOpportunisticSubscriptions, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1826,6 +1991,13 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRemoveSubscriptionsFromGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRemoveSubscriptionsFromGroup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1833,6 +2005,9 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRemoveSubscriptionsFromGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		if subIdList == nil {
@@ -1910,6 +2085,13 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubAddSubscriptionsIntoGroup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubAddSubscriptionsIntoGroup, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1917,6 +2099,9 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubAddSubscriptionsIntoGroup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		if subIdList == nil {
@@ -1993,6 +2178,11 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionsInGroup, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionsInGroup, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2098,12 +2288,22 @@ func (p *SubProxy) GetSlotIndex(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSlotIndex, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSlotIndex, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSlotIndex, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2159,12 +2359,22 @@ func (p *SubProxy) GetSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(slotIndex)
@@ -2219,12 +2429,22 @@ func (p *SubProxy) GetDefaultSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -2276,6 +2496,13 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSubIdAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSubIdAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2283,6 +2510,9 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSubIdAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2338,12 +2568,22 @@ func (p *SubProxy) GetPhoneId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPhoneId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPhoneId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2398,12 +2638,22 @@ func (p *SubProxy) GetDefaultDataSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultDataSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultDataSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultDataSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -2456,12 +2706,22 @@ func (p *SubProxy) SetDefaultDataSubId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDefaultDataSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDefaultDataSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultDataSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2511,12 +2771,22 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultVoiceSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultVoiceSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultVoiceSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -2568,6 +2838,13 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultVoiceSubIdAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultVoiceSubIdAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2575,6 +2852,9 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultVoiceSubIdAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2630,12 +2910,22 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDefaultVoiceSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDefaultVoiceSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultVoiceSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2685,12 +2975,22 @@ func (p *SubProxy) GetDefaultSmsSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSmsSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSmsSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSmsSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -2742,6 +3042,13 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSmsSubIdAsUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetDefaultSmsSubIdAsUser, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2749,6 +3056,9 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetDefaultSmsSubIdAsUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
@@ -2804,12 +3114,22 @@ func (p *SubProxy) SetDefaultSmsSubId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDefaultSmsSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDefaultSmsSubId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDefaultSmsSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2860,12 +3180,22 @@ func (p *SubProxy) GetActiveSubIdList(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubIdList, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveSubIdList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveSubIdList, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteBool(visibleOnly)
@@ -2936,12 +3266,22 @@ func (p *SubProxy) SetSubscriptionProperty(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetSubscriptionProperty, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetSubscriptionProperty, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetSubscriptionProperty, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2999,6 +3339,13 @@ func (p *SubProxy) GetSubscriptionProperty(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionProperty, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionProperty, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3006,6 +3353,9 @@ func (p *SubProxy) GetSubscriptionProperty(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionProperty, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3070,12 +3420,22 @@ func (p *SubProxy) IsSubscriptionEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsSubscriptionEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsSubscriptionEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3131,12 +3491,22 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetEnabledSubscriptionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetEnabledSubscriptionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetEnabledSubscriptionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(slotIndex)
@@ -3192,6 +3562,13 @@ func (p *SubProxy) IsActiveSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsActiveSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsActiveSubId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3199,6 +3576,9 @@ func (p *SubProxy) IsActiveSubId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsActiveSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3259,12 +3639,22 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveDataSubscriptionId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetActiveDataSubscriptionId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetActiveDataSubscriptionId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -3316,12 +3706,22 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubCanDisablePhysicalSubscription, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubCanDisablePhysicalSubscription, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubCanDisablePhysicalSubscription, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 	} else {
@@ -3375,12 +3775,22 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetUiccApplicationsEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetUiccApplicationsEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetUiccApplicationsEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -3435,12 +3845,22 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharing, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharing, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(sharing)
@@ -3500,12 +3920,22 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharingContacts, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharingContacts, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetDeviceToDeviceStatusSharingContacts, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteString16(contacts)
@@ -3565,6 +3995,13 @@ func (p *SubProxy) GetPhoneNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPhoneNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPhoneNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3572,6 +4009,9 @@ func (p *SubProxy) GetPhoneNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3636,6 +4076,13 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPhoneNumberFromFirstAvailableSource, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetPhoneNumberFromFirstAvailableSource, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3643,6 +4090,9 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetPhoneNumberFromFirstAvailableSource, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3706,6 +4156,13 @@ func (p *SubProxy) SetPhoneNumber(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetPhoneNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetPhoneNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3713,6 +4170,9 @@ func (p *SubProxy) SetPhoneNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetPhoneNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3776,6 +4236,13 @@ func (p *SubProxy) SetUsageSetting(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetUsageSetting, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetUsageSetting, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3783,6 +4250,9 @@ func (p *SubProxy) SetUsageSetting(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetUsageSetting, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(usageSetting)
@@ -3845,12 +4315,22 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetSubscriptionUserHandle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetSubscriptionUserHandle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetSubscriptionUserHandle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -3915,12 +4395,22 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionUserHandle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionUserHandle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubGetSubscriptionUserHandle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -3981,12 +4471,22 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithCallingUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithCallingUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithCallingUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
@@ -4043,12 +4543,22 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithUser, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithUser, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubIsSubscriptionAssociatedWithUser, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
@@ -4113,6 +4623,11 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionInfoListAssociatedWithUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubGetSubscriptionInfoListAssociatedWithUser, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -4211,12 +4726,22 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRestoreAllSimSpecificSettingsFromBackup, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubRestoreAllSimSpecificSettingsFromBackup, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubRestoreAllSimSpecificSettingsFromBackup, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteByteArray(data)
@@ -4268,12 +4793,22 @@ func (p *SubProxy) SetTransferStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetTransferStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISub+"."+MethodISubSetTransferStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISub+"."+MethodISubSetTransferStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISub)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)

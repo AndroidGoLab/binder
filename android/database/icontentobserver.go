@@ -58,6 +58,11 @@ func (p *ContentObserverProxy) OnChange(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChange, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChange, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -122,6 +127,11 @@ func (p *ContentObserverProxy) OnChangeEtc(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "[Landroid/net/Uri;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()

@@ -161,6 +161,13 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -168,6 +175,9 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -222,6 +232,13 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -229,6 +246,9 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdWithFeature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -287,6 +307,13 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -294,6 +321,9 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetNaiForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -355,6 +385,13 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -362,6 +399,9 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceIdForPhone, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(phoneId)
@@ -423,6 +463,13 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -430,6 +477,9 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImeiForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -490,6 +540,13 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -497,6 +554,9 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -555,6 +615,13 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -562,6 +629,9 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetDeviceSvnUsingSubId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -622,6 +692,13 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -629,6 +706,9 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -684,6 +764,13 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -691,6 +778,9 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdWithFeature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -749,6 +839,13 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -756,6 +853,9 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSubscriberIdForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -817,6 +917,13 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -824,6 +931,9 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -884,6 +994,13 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -891,6 +1008,9 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -945,6 +1065,13 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -952,6 +1079,9 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberWithFeature, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1010,6 +1140,13 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1017,6 +1154,9 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1077,6 +1217,13 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1084,6 +1231,9 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1Number, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1142,6 +1292,13 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1149,6 +1306,9 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1NumberForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1209,6 +1369,13 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1216,6 +1383,9 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTag, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1274,6 +1444,13 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1281,6 +1458,9 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1341,6 +1521,13 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1348,6 +1535,9 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdn, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1406,6 +1596,13 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1413,6 +1610,9 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetMsisdnForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1473,6 +1673,13 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1480,6 +1687,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1538,6 +1748,13 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1545,6 +1762,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1607,6 +1827,13 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1614,6 +1841,9 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1681,6 +1911,13 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1688,6 +1925,9 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1750,6 +1990,13 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1757,6 +2004,9 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1809,6 +2059,13 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1816,6 +2073,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTag, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -1874,6 +2134,13 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1881,6 +2148,9 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -1942,12 +2212,22 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpi, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2003,6 +2283,13 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2010,6 +2297,9 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPrivateUserIdentity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2071,12 +2361,22 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimDomain, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2132,12 +2432,22 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimImpu, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2206,6 +2516,11 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -2305,12 +2620,22 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimIst, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2366,12 +2691,22 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIsimPcscf, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2443,6 +2778,13 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2450,6 +2792,9 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetIccSimChallengeResponse, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)
@@ -2521,6 +2866,11 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSmscIdentity, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2604,12 +2954,22 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPhoneSubInfo+"."+MethodIPhoneSubInfoGetSimServiceTable, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
 	if _paramMap == nil {
 		_data.WriteInt32(subId)

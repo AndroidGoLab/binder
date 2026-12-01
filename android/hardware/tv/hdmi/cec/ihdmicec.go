@@ -85,12 +85,22 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WritePaddedByte(byte(addr))
@@ -146,12 +156,22 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 	} else {
@@ -200,12 +220,22 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WriteInt32(portId)
@@ -258,12 +288,22 @@ func (p *HdmiCecProxy) GetCecVersion(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 	} else {
@@ -315,12 +355,22 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 	} else {
@@ -372,12 +422,22 @@ func (p *HdmiCecProxy) GetVendorId(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 	} else {
@@ -430,12 +490,22 @@ func (p *HdmiCecProxy) SendMessage(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -498,6 +568,11 @@ func (p *HdmiCecProxy) SetCallback(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/cec/IHdmiCecCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -571,12 +646,22 @@ func (p *HdmiCecProxy) SetLanguage(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WriteString16(language)
@@ -627,12 +712,22 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WriteBool(value)
@@ -683,12 +778,22 @@ func (p *HdmiCecProxy) EnableCec(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WriteBool(value)
@@ -739,12 +844,22 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	if _paramMap == nil {
 		_data.WriteBool(value)

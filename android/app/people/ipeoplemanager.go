@@ -88,6 +88,11 @@ func (p *PeopleManagerProxy) GetConversation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -172,12 +177,22 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 	} else {
@@ -236,6 +251,13 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -243,6 +265,9 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -298,12 +323,22 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 	} else {
@@ -352,6 +387,13 @@ func (p *PeopleManagerProxy) IsConversation(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -359,6 +401,9 @@ func (p *PeopleManagerProxy) IsConversation(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -421,6 +466,13 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -428,6 +480,9 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -491,6 +546,13 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -498,6 +560,9 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -565,6 +630,13 @@ func (p *PeopleManagerProxy) ClearStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -572,6 +644,9 @@ func (p *PeopleManagerProxy) ClearStatus(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -632,6 +707,13 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -639,6 +721,9 @@ func (p *PeopleManagerProxy) ClearStatuses(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -696,6 +781,13 @@ func (p *PeopleManagerProxy) GetStatuses(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -703,6 +795,9 @@ func (p *PeopleManagerProxy) GetStatuses(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 	if _paramMap == nil {
 		_data.WriteString16(packageName)
@@ -771,6 +866,11 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/app/people/IConversationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -854,6 +954,11 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/people/IConversationListener;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -60,6 +60,11 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationStatus, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationStatus, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,6 +153,11 @@ func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationFinished, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInstrumentationWatcher+"."+MethodIInstrumentationWatcherInstrumentationFinished, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

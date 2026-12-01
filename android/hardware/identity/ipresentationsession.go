@@ -63,12 +63,22 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
 	if _paramMap == nil {
 	} else {
@@ -120,12 +130,22 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
 	if _paramMap == nil {
 	} else {
@@ -178,12 +198,22 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
 	if _paramMap == nil {
 		if publicKey == nil {
@@ -242,12 +272,22 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
 	if _paramMap == nil {
 		if sessionTranscript == nil {
@@ -306,6 +346,11 @@ func (p *PresentationSessionProxy) GetCredential(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

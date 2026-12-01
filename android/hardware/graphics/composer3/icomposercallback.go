@@ -75,12 +75,22 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)
@@ -134,12 +144,22 @@ func (p *ComposerCallbackProxy) OnRefresh(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)
@@ -179,12 +199,22 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)
@@ -226,12 +256,22 @@ func (p *ComposerCallbackProxy) OnVsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)
@@ -278,12 +318,22 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)
@@ -332,12 +382,22 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)
@@ -377,12 +437,22 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -429,12 +499,22 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
 	if _paramMap == nil {
 		_data.WriteInt64(display)

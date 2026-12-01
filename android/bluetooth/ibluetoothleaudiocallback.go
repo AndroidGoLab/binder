@@ -68,12 +68,22 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -123,12 +133,22 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -178,12 +198,22 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -233,12 +263,22 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -282,12 +322,22 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)
@@ -330,12 +380,22 @@ func (p *BluetoothLeAudioCallbackProxy) OnBroadcastToUnicastFallbackGroupChanged
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothLeAudioCallback+"."+MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeAudioCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(groupId)

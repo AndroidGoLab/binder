@@ -58,12 +58,22 @@ func (p *ClearCredentialStateCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnSuccess, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIClearCredentialStateCallback)
 	if _paramMap == nil {
 	} else {
@@ -101,6 +111,11 @@ func (p *ClearCredentialStateCallbackProxy) OnFailure(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnFailure, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnFailure, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -154,6 +169,11 @@ func (p *ClearCredentialStateCallbackProxy) OnCancellable(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ICancellationSignal;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnCancellable, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIClearCredentialStateCallback+"."+MethodIClearCredentialStateCallbackOnCancellable, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

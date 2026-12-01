@@ -56,6 +56,11 @@ func (p *ConvertCredentialCallbackProxy) OnSuccess(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIConvertCredentialCallback+"."+MethodIConvertCredentialCallbackOnSuccess, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIConvertCredentialCallback+"."+MethodIConvertCredentialCallbackOnSuccess, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,6 +116,11 @@ func (p *ConvertCredentialCallbackProxy) OnFailure(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIConvertCredentialCallback+"."+MethodIConvertCredentialCallbackOnFailure, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIConvertCredentialCallback+"."+MethodIConvertCredentialCallbackOnFailure, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -60,6 +60,11 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,6 +146,11 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/window/TransitionRequestInfo;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

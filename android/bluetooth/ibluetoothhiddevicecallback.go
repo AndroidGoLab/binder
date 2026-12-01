@@ -71,12 +71,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnAppStatusChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -137,12 +147,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnConnectionStateChanged, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -205,12 +225,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnGetReport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -279,12 +309,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetReport, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -351,12 +391,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnSetProtocol, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -418,12 +468,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnInterruptData, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)
@@ -486,12 +546,22 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHidDeviceCallback+"."+MethodIBluetoothHidDeviceCallbackOnVirtualCableUnplug, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIBluetoothHidDeviceCallback)
 	if _paramMap == nil {
 		_data.WriteInt32(1)

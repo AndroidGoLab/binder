@@ -58,12 +58,22 @@ func (p *ConditionProviderProxy) OnConnected(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIConditionProvider+"."+MethodIConditionProviderOnConnected, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 	if _paramMap == nil {
 	} else {
@@ -100,6 +110,11 @@ func (p *ConditionProviderProxy) OnSubscribe(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIConditionProvider+"."+MethodIConditionProviderOnSubscribe, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -156,6 +171,11 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIConditionProvider+"."+MethodIConditionProviderOnUnsubscribe, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

@@ -57,6 +57,11 @@ func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAttestationVerificationService+"."+MethodIAttestationVerificationServiceOnVerifyAttestation, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAttestationVerificationService+"."+MethodIAttestationVerificationServiceOnVerifyAttestation, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {

@@ -189,6 +189,11 @@ func (p *WindowSessionProxy) AddToDisplay(
 	if _err != nil {
 		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -432,6 +437,11 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/view/WindowManager$LayoutParams;", "I", "I", "I", "I", "Landroid/view/InputChannel;", "Landroid/view/InsetsState;", "Landroid/view/InsetsSourceControl$Array;", "Landroid/graphics/Rect;", "[F"}, _method.Signature, false)
 	if _err != nil {
 		return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayAsUser, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -680,6 +690,11 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	if _err != nil {
 		return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -868,6 +883,11 @@ func (p *WindowSessionProxy) Remove(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRemove, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRemove, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -947,6 +967,11 @@ func (p *WindowSessionProxy) Relayout(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/view/WindowManager$LayoutParams;", "I", "I", "I", "I", "I", "I", "Landroid/window/ClientWindowFrames;", "Landroid/util/MergedConfiguration;", "Landroid/view/SurfaceControl;", "Landroid/view/InsetsState;", "Landroid/view/InsetsSourceControl$Array;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayout, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1211,6 +1236,11 @@ func (p *WindowSessionProxy) RelayoutAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayoutAsync, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionRelayoutAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1291,6 +1321,11 @@ func (p *WindowSessionProxy) OutOfMemory(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionOutOfMemory, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionOutOfMemory, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1373,6 +1408,11 @@ func (p *WindowSessionProxy) SetInsets(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "I", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;", "Landroid/graphics/Region;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetInsets, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetInsets, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1460,6 +1500,11 @@ func (p *WindowSessionProxy) FinishDrawing(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionFinishDrawing, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionFinishDrawing, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1527,12 +1572,22 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedback, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		_data.WriteInt32(effectId)
@@ -1596,12 +1651,22 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedbackAsync, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedbackAsync, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowSession+"."+MethodIWindowSessionPerformHapticFeedbackAsync, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIWindowSession)
 	if _paramMap == nil {
 		_data.WriteInt32(effectId)
@@ -1657,6 +1722,11 @@ func (p *WindowSessionProxy) PerformDrag(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "I", "Landroid/view/SurfaceControl;", "I", "I", "I", "F", "F", "F", "F", "Landroid/content/ClipData;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformDrag, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPerformDrag, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -1781,6 +1851,11 @@ func (p *WindowSessionProxy) DropForAccessibility(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDropForAccessibility, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDropForAccessibility, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1866,6 +1941,11 @@ func (p *WindowSessionProxy) ReportDropResult(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportDropResult, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportDropResult, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1924,6 +2004,11 @@ func (p *WindowSessionProxy) CancelDragAndDrop(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDragAndDrop, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDragAndDrop, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1981,6 +2066,11 @@ func (p *WindowSessionProxy) DragRecipientEntered(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientEntered, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientEntered, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2034,6 +2124,11 @@ func (p *WindowSessionProxy) DragRecipientExited(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientExited, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionDragRecipientExited, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2092,6 +2187,11 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "F", "F", "F", "F"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperPosition, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperPosition, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2160,6 +2260,11 @@ func (p *WindowSessionProxy) SetWallpaperZoomOut(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperZoomOut, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperZoomOut, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2218,6 +2323,11 @@ func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetShouldZoomOutWallpaper, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetShouldZoomOutWallpaper, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2275,6 +2385,11 @@ func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperOffsetsComplete, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperOffsetsComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2330,6 +2445,11 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperDisplayOffset, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetWallpaperDisplayOffset, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2396,6 +2516,11 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "I", "I", "Landroid/os/Bundle;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSendWallpaperCommand, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSendWallpaperCommand, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2476,6 +2601,11 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperCommandComplete, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionWallpaperCommandComplete, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2540,6 +2670,11 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionOnRectangleOnScreenRequested, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionOnRectangleOnScreenRequested, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2602,6 +2737,11 @@ func (p *WindowSessionProxy) GetWindowId(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGetWindowId, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2684,6 +2824,11 @@ func (p *WindowSessionProxy) PokeDrawLock(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPokeDrawLock, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionPokeDrawLock, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2758,6 +2903,11 @@ func (p *WindowSessionProxy) StartMovingTask(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "F", "F"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionStartMovingTask, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionStartMovingTask, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2843,6 +2993,11 @@ func (p *WindowSessionProxy) FinishMovingTask(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionFinishMovingTask, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionFinishMovingTask, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2896,6 +3051,11 @@ func (p *WindowSessionProxy) UpdatePointerIcon(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdatePointerIcon, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdatePointerIcon, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -2951,6 +3111,11 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/graphics/Region;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateTapExcludeRegion, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateTapExcludeRegion, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3016,6 +3181,11 @@ func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateRequestedVisibleTypes, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateRequestedVisibleTypes, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3073,6 +3243,11 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportSystemGestureExclusionChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportSystemGestureExclusionChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3152,6 +3327,11 @@ func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportDecorViewGestureInterceptionChanged, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportDecorViewGestureInterceptionChanged, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3210,6 +3390,11 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Ljava/util/List;", "Ljava/util/List;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportKeepClearAreasChanged, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionReportKeepClearAreasChanged, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3320,6 +3505,11 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/SurfaceControl;", "Landroid/os/IBinder;", "Landroid/window/InputTransferToken;", "I", "I", "I", "I", "Landroid/os/IBinder;", "Landroid/window/InputTransferToken;", "Ljava/lang/String;", "Landroid/view/InputChannel;"}, _method.Signature, false)
 	if _err != nil {
 		return _outOutInputChannel, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _outOutInputChannel, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantInputChannel, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3491,6 +3681,11 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateInputChannel, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionUpdateInputChannel, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3576,6 +3771,11 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "Landroid/window/InputTransferToken;", "Z"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantEmbeddedWindowFocus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGrantEmbeddedWindowFocus, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3665,6 +3865,11 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGenerateDisplayHash, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionGenerateDisplayHash, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3741,6 +3946,11 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetOnBackInvokedCallbackInfo, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionSetOnBackInvokedCallbackInfo, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3803,6 +4013,11 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionClearTouchableRegion, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionClearTouchableRegion, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3876,6 +4091,11 @@ func (p *WindowSessionProxy) CancelDraw(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDraw, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionCancelDraw, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -3955,6 +4175,11 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IWindow;", "I"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionMoveFocusToAdjacentWindow, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIWindowSession+"."+MethodIWindowSessionMoveFocusToAdjacentWindow, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

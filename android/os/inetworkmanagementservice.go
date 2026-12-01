@@ -171,6 +171,11 @@ func (p *NetworkManagementServiceProxy) RegisterObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRegisterObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRegisterObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -244,6 +249,11 @@ func (p *NetworkManagementServiceProxy) UnregisterObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUnregisterObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUnregisterObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -315,12 +325,22 @@ func (p *NetworkManagementServiceProxy) ListInterfaces(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListInterfaces, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListInterfaces, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListInterfaces, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -386,12 +406,22 @@ func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetInterfaceConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetInterfaceConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetInterfaceConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -453,12 +483,22 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceConfig, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceConfig, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceConfig, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -518,12 +558,22 @@ func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceClearInterfaceAddresses, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceClearInterfaceAddresses, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceClearInterfaceAddresses, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -574,12 +624,22 @@ func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceDown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceDown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceDown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -630,12 +690,22 @@ func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceUp, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceUp, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceUp, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -687,12 +757,22 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -746,12 +826,22 @@ func (p *NetworkManagementServiceProxy) DisableIpv6(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableIpv6, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableIpv6, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableIpv6, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -802,12 +892,22 @@ func (p *NetworkManagementServiceProxy) EnableIpv6(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableIpv6, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableIpv6, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableIpv6, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -859,12 +959,22 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIPv6AddrGenMode, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIPv6AddrGenMode, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIPv6AddrGenMode, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -917,12 +1027,22 @@ func (p *NetworkManagementServiceProxy) Shutdown(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceShutdown, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceShutdown, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceShutdown, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -969,12 +1089,22 @@ func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetIpForwardingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetIpForwardingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceGetIpForwardingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -1027,12 +1157,22 @@ func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIpForwardingEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIpForwardingEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetIpForwardingEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -1083,12 +1223,22 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStartTethering, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStartTethering, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStartTethering, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		if dhcpRanges == nil {
@@ -1152,12 +1302,22 @@ func (p *NetworkManagementServiceProxy) StopTethering(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStopTethering, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStopTethering, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceStopTethering, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -1204,12 +1364,22 @@ func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsTetheringStarted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsTetheringStarted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsTetheringStarted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -1262,12 +1432,22 @@ func (p *NetworkManagementServiceProxy) TetherInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceTetherInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceTetherInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceTetherInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -1318,12 +1498,22 @@ func (p *NetworkManagementServiceProxy) UntetherInterface(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUntetherInterface, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUntetherInterface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceUntetherInterface, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -1373,12 +1563,22 @@ func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListTetheredInterfaces, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListTetheredInterfaces, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceListTetheredInterfaces, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -1445,12 +1645,22 @@ func (p *NetworkManagementServiceProxy) EnableNat(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableNat, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableNat, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceEnableNat, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(internalInterface)
@@ -1505,12 +1715,22 @@ func (p *NetworkManagementServiceProxy) DisableNat(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableNat, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableNat, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDisableNat, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(internalInterface)
@@ -1565,12 +1785,22 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceQuota, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceQuota, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceQuota, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -1624,12 +1854,22 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceQuota, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceQuota, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceQuota, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -1681,12 +1921,22 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceAlert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceAlert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetInterfaceAlert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -1740,12 +1990,22 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceAlert, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceAlert, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceRemoveInterfaceAlert, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteString16(iface)
@@ -1797,12 +2057,22 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1857,12 +2127,22 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -1916,12 +2196,22 @@ func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetDataSaverModeEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetDataSaverModeEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetDataSaverModeEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteBool(enable)
@@ -1978,12 +2268,22 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2036,12 +2336,22 @@ func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsBandwidthControlEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsBandwidthControlEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsBandwidthControlEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -2094,12 +2404,22 @@ func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteBool(enabled)
@@ -2149,12 +2469,22 @@ func (p *NetworkManagementServiceProxy) IsFirewallEnabled(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsFirewallEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsFirewallEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsFirewallEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 	} else {
@@ -2209,12 +2539,22 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRule, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRule, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRule, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(chain)
@@ -2273,12 +2613,22 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRules, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRules, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallUidRules, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(chain)
@@ -2364,12 +2714,22 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallChainEnabled, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallChainEnabled, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceSetFirewallChainEnabled, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(chain)
@@ -2423,12 +2783,22 @@ func (p *NetworkManagementServiceProxy) AllowProtect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceAllowProtect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceAllowProtect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceAllowProtect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2479,12 +2849,22 @@ func (p *NetworkManagementServiceProxy) DenyProtect(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDenyProtect, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDenyProtect, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceDenyProtect, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)
@@ -2535,12 +2915,22 @@ func (p *NetworkManagementServiceProxy) IsNetworkRestricted(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsNetworkRestricted, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsNetworkRestricted, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINetworkManagementService+"."+MethodINetworkManagementServiceIsNetworkRestricted, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 	if _paramMap == nil {
 		_data.WriteInt32(uid)

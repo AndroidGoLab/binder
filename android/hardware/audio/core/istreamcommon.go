@@ -70,12 +70,22 @@ func (p *StreamCommonProxy) Close(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	if _paramMap == nil {
 	} else {
@@ -122,12 +132,22 @@ func (p *StreamCommonProxy) PrepareToClose(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	if _paramMap == nil {
 	} else {
@@ -175,12 +195,22 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	if _paramMap == nil {
 		_data.WriteInt32(hwAvSyncId)
@@ -231,12 +261,22 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	if _paramMap == nil {
 		{
@@ -321,12 +361,22 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	if _paramMap == nil {
 		{
@@ -396,6 +446,11 @@ func (p *StreamCommonProxy) AddEffect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/IEffect;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -469,6 +524,11 @@ func (p *StreamCommonProxy) RemoveEffect(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/IEffect;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

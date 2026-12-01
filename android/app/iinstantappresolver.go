@@ -60,6 +60,11 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppResolveInfoList, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppResolveInfoList, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -126,6 +131,11 @@ func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/InstantAppRequestInfo;", "Landroid/os/IRemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppIntentFilterList, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIInstantAppResolver+"."+MethodIInstantAppResolverGetInstantAppIntentFilterList, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {

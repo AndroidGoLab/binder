@@ -69,6 +69,11 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserver, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -164,6 +169,11 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerRegisterObserverWithCallback, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -247,6 +257,13 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -254,6 +271,9 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerUnregisterObserver, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
@@ -305,6 +325,11 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerQueryServiceStatus, _err)
+		}
 	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -401,6 +426,13 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, _err)
+		}
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -408,6 +440,9 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextManager+"."+MethodIAmbientContextManagerStartConsentActivity, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	if _paramMap == nil {
 		if eventTypes == nil {

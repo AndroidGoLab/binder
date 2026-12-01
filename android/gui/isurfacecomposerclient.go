@@ -89,6 +89,11 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,6 +192,11 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -259,6 +269,11 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
@@ -343,6 +358,11 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -426,6 +446,11 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -503,12 +528,22 @@ func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	if _err != nil {
 		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, _err)
 	}
+	var _adaptedAPI int
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		_adaptedAPI = binder.ProtocolCapabilitiesFromBinder(p.Remote).APILevel
+		if _err := binder.CheckBinderDefaultAPI(_adaptedAPI); _err != nil {
+			return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, "request", _cleanupErr)
 		}
 	}()
+	if _adaptedAPI != 0 {
+		_data.SetTargetAPILevel(_adaptedAPI)
+	}
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	if _paramMap == nil {
 	} else {

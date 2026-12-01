@@ -58,6 +58,11 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, _err)
 	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, _err)
+		}
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,6 +121,11 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
 	if _err != nil {
 		return fmt.Errorf("%s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, _err)
+	}
+	if binder.MethodParameterPlanUsesBinderDefault(_paramMap, _method.Signature) {
+		if _err := binder.CheckBinderDefaultAPI(_capabilities.APILevel); _err != nil {
+			return fmt.Errorf("%s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, _err)
+		}
 	}
 	_data := parcel.New()
 	defer func() {
