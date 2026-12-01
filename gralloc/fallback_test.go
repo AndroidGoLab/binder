@@ -296,3 +296,11 @@ func TestAndroid10QualcommRejectsWrongShapeAndClosesDescriptors(t *testing.T) {
 		require.ErrorIs(t, err, unix.EBADF)
 	}
 }
+
+// TestAndroid10AllocationRejectsUnknownProfile checks selection before I/O.
+//
+// Example: an unknown profile does not use the transport.
+func TestAndroid10AllocationRejectsUnknownProfile(t *testing.T) {
+	_, err := allocateAndroid10Buffers(context.Background(), nil, 1, 1, 1, 1, android10Profile(99))
+	require.ErrorContains(t, err, "unsupported")
+}

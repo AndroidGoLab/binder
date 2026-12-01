@@ -1,3 +1,5 @@
+//go:build amd64 || arm64 || loong64 || mips64 || mips64le || ppc64 || ppc64le || riscv64 || s390x || (android && arm && cgo && binder_ahb_ndk)
+
 package gralloc
 
 import (
@@ -32,17 +34,9 @@ func TestAllocateRGBARejectsInvalidAndroid10Input(t *testing.T) {
 // Example: the native Android allocator checks dimensions without a service manager.
 func TestAllocateRGBAPreservesPixelValidation(t *testing.T) {
 	_, err := AllocateRGBA(context.Background(), nil, 34, 0, 1, 1)
-	if runtime.GOOS == "android" && runtime.GOARCH == "arm64" {
+	if runtime.GOOS == "android" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "arm") {
 		require.ErrorContains(t, err, "dimensions")
 	} else {
 		require.ErrorContains(t, err, "invalid service manager or buffer count")
 	}
-}
-
-// TestAndroid10AllocationRejectsUnknownProfile checks selection before I/O.
-//
-// Example: an unknown profile does not use the transport.
-func TestAndroid10AllocationRejectsUnknownProfile(t *testing.T) {
-	_, err := allocateAndroid10Buffers(context.Background(), nil, 1, 1, 1, 1, android10Profile(99))
-	require.ErrorContains(t, err, "unsupported")
 }
