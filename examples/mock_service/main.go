@@ -12,6 +12,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"time"
@@ -78,19 +79,28 @@ func (s *mockService) OnTransaction(
 }
 
 func main() {
-	ctx := context.Background()
-
-	driver, err := kernelbinder.Open(ctx, binder.WithMapSize(128*1024))
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "open binder: %v\n", err)
+	if err := run(context.Background()); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	defer driver.Close(ctx)
+}
+
+// run keeps the mock service's Binder owner alive while exercising it.
+//
+// Example: close the mock registration before closing the Binder driver.
+func run(ctx context.Context) (resultErr error) {
+	driver, err := kernelbinder.Open(ctx, binder.WithMapSize(128*1024))
+	if err != nil {
+		return fmt.Errorf("open binder: %w", err)
+	}
+	defer // Close the driver after the local registration is released.
+	//
+	// Example: report shutdown failure before exiting the example.
+	func() { resultErr = errors.Join(resultErr, driver.Close(context.Background())) }()
 
 	transport, err := versionaware.NewTransport(ctx, driver, 0)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "version-aware transport: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("version-aware transport: %w", err)
 	}
 
 	sm := servicemanager.New(transport)
@@ -100,7 +110,12 @@ func main() {
 	fmt.Println()
 
 	// Try to register with ServiceManager.
-	err = sm.AddService(ctx, servicemanager.ServiceName(mockServiceName), svc, false, 0)
+	stub := binder.NewStubBinder(svc)
+	defer // Release the stub whether the service manager accepts it or not.
+	//
+	// Example: remove the receiver after the fallback finishes.
+	func() { resultErr = errors.Join(resultErr, stub.Release(context.Background())) }()
+	err = sm.AddService(ctx, servicemanager.ServiceName(mockServiceName), stub, false, 0)
 	if err != nil {
 		fmt.Printf("AddService denied (expected from shell): %v\n", err)
 		fmt.Println("Running in-process self-test instead.")
@@ -156,4 +171,5 @@ func main() {
 	}
 
 	fmt.Println("\nAll mock service tests passed.")
+	return nil
 }

@@ -484,6 +484,7 @@ import (
 ```go
 import (
     "context"
+    "log"
 
     "github.com/AndroidGoLab/binder/binder"
     "github.com/AndroidGoLab/binder/parcel"
@@ -508,8 +509,14 @@ func (s *myService) OnTransaction(
 ```
 
 ```go
-    // Register with ServiceManager
-    err := sm.AddService(ctx, servicemanager.ServiceName("my.service"), &myService{}, false, 0)
+    // Keep ownership of the local stub even if publication fails.
+    stub := binder.NewStubBinder(&myService{})
+    defer func() {
+        if err := stub.Release(context.Background()); err != nil {
+            log.Printf("release service: %v", err)
+        }
+    }()
+    err := sm.AddService(ctx, servicemanager.ServiceName("my.service"), stub, false, 0)
 ```
 
 <details>

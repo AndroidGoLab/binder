@@ -424,10 +424,14 @@ func (sm *ServiceManager) IsDeclared(
 
 // AddService publishes a Go service under the given name so that other
 // processes can discover it via GetService/CheckService.
+// The caller retains the service's lifetime, including releasing any local
+// StubBinder after publication ends or fails.
+//
+// Example: publish a caller-owned StubBinder and release it before closing its transport.
 func (sm *ServiceManager) AddService(
 	ctx context.Context,
 	name ServiceName,
-	service binder.TransactionReceiver,
+	service binder.IBinder,
 	allowIsolated bool,
 	dumpPriority int32,
 ) (_err error) {
@@ -438,9 +442,6 @@ func (sm *ServiceManager) AddService(
 	if err != nil {
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
-
-	stub := binder.NewStubBinder(service)
-	stub.RegisterWithTransport(ctx, transport)
 
 	code, err := sm.remote.ResolveCode(ctx, serviceManagerDescriptor, "addService")
 	if err != nil {
@@ -460,7 +461,7 @@ func (sm *ServiceManager) AddService(
 	}()
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
-	if err := binder.WriteBinderToParcel(ctx, data, stub, transport); err != nil {
+	if err := binder.WriteBinderToParcel(ctx, data, service, transport); err != nil {
 		return fmt.Errorf("servicemanager: AddService(%q): write Binder: %w", name, err)
 	}
 

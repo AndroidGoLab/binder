@@ -24,6 +24,7 @@ type mockTransport struct {
 	lastData         *parcel.Parcel
 	replyFunc        func() *parcel.Parcel
 	err              error
+	resolveErr       error
 	lastReceiver     binder.TransactionReceiver
 	nextCookie       uintptr
 	resolvedMethod   string
@@ -63,6 +64,14 @@ func (m *mockTransport) RegisterReceiver(_ context.Context, receiver binder.Tran
 	return m.nextCookie
 }
 
+func (m *mockTransport) UnregisterReceiver(_ context.Context, cookie uintptr) error {
+	if cookie != m.nextCookie || m.lastReceiver == nil {
+		return fmt.Errorf("unregister unknown receiver %d", cookie)
+	}
+	m.lastReceiver = nil
+	return nil
+}
+
 func (m *mockTransport) RequestDeathNotification(
 	_ context.Context,
 	_ uint32,
@@ -90,6 +99,9 @@ func (m *mockTransport) ResolveCode(
 	method string,
 ) (binder.TransactionCode, error) {
 	m.resolvedType, m.resolvedMethod = descriptor, method
+	if m.resolveErr != nil {
+		return 0, m.resolveErr
+	}
 	return binder.FirstCallTransaction, nil
 }
 
@@ -345,7 +357,8 @@ func TestAddService(t *testing.T) {
 
 	receiver := &mockReceiver{}
 	sm := New(mt)
-	err := sm.AddService(ctx, ServiceName("my.new.service"), receiver, true, 4)
+	stub := binder.NewStubBinder(receiver)
+	err := sm.AddService(ctx, ServiceName("my.new.service"), stub, true, 4)
 	require.NoError(t, err)
 
 	// Verify the receiver was registered.
@@ -385,6 +398,8 @@ func TestAddService(t *testing.T) {
 	dumpPriority, err := mt.lastData.ReadInt32()
 	require.NoError(t, err)
 	assert.Equal(t, int32(4), dumpPriority)
+	require.NoError(t, stub.Release(ctx))
+	require.Nil(t, mt.lastReceiver)
 }
 
 func TestAddService_NotIsolated(t *testing.T) {
@@ -395,7 +410,9 @@ func TestAddService_NotIsolated(t *testing.T) {
 	}
 
 	sm := New(mt)
-	err := sm.AddService(ctx, ServiceName("isolated.service"), &mockReceiver{}, false, 0)
+	stub := binder.NewStubBinder(&mockReceiver{})
+	t.Cleanup(func() { require.NoError(t, stub.Release(ctx)) })
+	err := sm.AddService(ctx, ServiceName("isolated.service"), stub, false, 0)
 	require.NoError(t, err)
 
 	// Verify allowIsolated is written as 0.
@@ -425,9 +442,14 @@ func TestAddService_StatusError(t *testing.T) {
 	}
 
 	sm := New(mt)
-	err := sm.AddService(ctx, ServiceName("blocked.service"), &mockReceiver{}, false, 0)
+	receiver := &mockReceiver{}
+	stub := binder.NewStubBinder(receiver)
+	err := sm.AddService(ctx, ServiceName("blocked.service"), stub, false, 0)
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "not allowed")
+	require.Same(t, receiver, mt.lastReceiver)
+	require.NoError(t, stub.Release(ctx))
+	require.Nil(t, mt.lastReceiver, "the owner must release the registration attempted by AddService")
 }
 
 func TestAddService_TransportError(t *testing.T) {
@@ -438,9 +460,22 @@ func TestAddService_TransportError(t *testing.T) {
 	}
 
 	sm := New(mt)
-	err := sm.AddService(ctx, ServiceName("fail.service"), &mockReceiver{}, false, 0)
+	stub := binder.NewStubBinder(&mockReceiver{})
+	t.Cleanup(func() { require.NoError(t, stub.Release(ctx)) })
+	err := sm.AddService(ctx, ServiceName("fail.service"), stub, false, 0)
 	require.Error(t, err)
 	assert.ErrorIs(t, err, assert.AnError)
+}
+
+func TestAddServiceDoesNotRegisterBeforeResolvingMethod(t *testing.T) {
+	t.Parallel()
+
+	mt := &mockTransport{resolveErr: assert.AnError}
+	stub := binder.NewStubBinder(&mockReceiver{})
+	err := New(mt).AddService(t.Context(), ServiceName("unsupported.service"), stub, false, 0)
+	require.ErrorIs(t, err, assert.AnError)
+	require.Nil(t, mt.lastReceiver)
+	require.Zero(t, mt.TransactionCount)
 }
 
 // android10Transport supplies the Android 10 API level to the mock.

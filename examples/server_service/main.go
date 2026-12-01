@@ -77,26 +77,40 @@ func (s *pingService) OnTransaction(
 }
 
 func main() {
-	ctx := context.Background()
-
-	driver, err := kernelbinder.Open(ctx, binder.WithMapSize(128*1024))
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "open binder: %v\n", err)
+	if err := run(context.Background()); err != nil {
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	defer driver.Close(ctx)
+}
+
+// run keeps the registration alive until the service example finishes.
+//
+// Example: release a rejected registration before closing its Binder driver.
+func run(ctx context.Context) (resultErr error) {
+	driver, err := kernelbinder.Open(ctx, binder.WithMapSize(128*1024))
+	if err != nil {
+		return fmt.Errorf("open binder: %w", err)
+	}
+	defer // Close the driver after the registration has been released.
+	//
+	// Example: report driver shutdown errors along with a failed test.
+	func() { resultErr = errors.Join(resultErr, driver.Close(context.Background())) }()
 
 	transport, err := versionaware.NewTransport(ctx, driver, 0)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "version-aware transport: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("version-aware transport: %w", err)
 	}
 
 	sm := servicemanager.New(transport)
 
 	// Register our ping service with the service manager.
 	svc := &pingService{}
-	err = sm.AddService(ctx, servicemanager.ServiceName(pingServiceName), svc, false, 0)
+	stub := binder.NewStubBinder(svc)
+	defer // Release the caller-owned registration even after a rejected publication.
+	//
+	// Example: do not leave a receiver installed after the fallback.
+	func() { resultErr = errors.Join(resultErr, stub.Release(context.Background())) }()
+	err = sm.AddService(ctx, servicemanager.ServiceName(pingServiceName), stub, false, 0)
 
 	switch err {
 	case nil:
@@ -116,10 +130,7 @@ func main() {
 		}
 		err = inProcessTest(ctx, svc)
 	}
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
+	return err
 }
 
 // remoteTest looks up the service via the ServiceManager and calls it
