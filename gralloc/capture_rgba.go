@@ -173,21 +173,26 @@ func handleUint64(
 //
 // Example: copy pixels after waiting for the screen capture fence.
 func CopyRGBA(b *Buffer) (pixels []byte, resultErr error) {
-	if b != nil && b.native != nil {
-		if b.Width == 0 || b.Height == 0 || uint64(b.Width)*uint64(b.Height) > uint64(math.MaxInt)/4 {
+	native, err := b.nativeForRGBA()
+	if err != nil {
+		return nil, err
+	}
+	if native != nil {
+		if b.Width == 0 || b.Height == 0 || uint64(b.Width)*uint64(b.Height) > uint64(math.MaxInt)/rgbaBytesPerPixel {
 			return nil, errors.New("invalid dimensions")
 		}
-		pixels = make([]byte, int(uint64(b.Width)*uint64(b.Height)*4))
-		if err := b.native.copyInto(pixels); err != nil {
+		pixels = make([]byte, int(uint64(b.Width)*uint64(b.Height)*rgbaBytesPerPixel))
+		if err := native.copyInto(pixels); err != nil {
 			return nil, err
 		}
 		return pixels, nil
 	}
-	if _, err := captureRGBALayout(b); err != nil {
+	layout, err := captureRGBALayout(b)
+	if err != nil {
 		return nil, err
 	}
 	pixels = make([]byte, int(b.Width)*int(b.Height)*rgbaBytesPerPixel)
-	if err := CopyRGBAInto(b, pixels); err != nil {
+	if err := copyLinearRGBAInto(b, layout, pixels); err != nil {
 		return nil, err
 	}
 	return pixels, nil
@@ -212,13 +217,24 @@ func captureRGBALayout(b *Buffer) (rgbaLayout, error) {
 //
 // Example: reuse one destination across a sequence of captured frames.
 func CopyRGBAInto(b *Buffer, pixels []byte) (resultErr error) {
-	if b != nil && b.native != nil {
-		return b.native.copyInto(pixels)
+	native, err := b.nativeForRGBA()
+	if err != nil {
+		return err
+	}
+	if native != nil {
+		return native.copyInto(pixels)
 	}
 	l, err := captureRGBALayout(b)
 	if err != nil {
 		return err
 	}
+	return copyLinearRGBAInto(b, l, pixels)
+}
+
+// copyLinearRGBAInto reads a validated vendor-specific layout.
+//
+// Example: copy packed rows while dropping stride padding.
+func copyLinearRGBAInto(b *Buffer, l rgbaLayout, pixels []byte) (resultErr error) {
 	if err := validateRGBADestination(b, pixels); err != nil {
 		return err
 	}
@@ -232,7 +248,7 @@ func CopyRGBAInto(b *Buffer, pixels []byte) (resultErr error) {
 	if stat.Size < int64(l.length) {
 		return fmt.Errorf("pixel fd too short: %d bytes, need %d", stat.Size, l.length)
 	}
-	if err = dmaBufBeginCPUAccess(l.fd); err != nil {
+	if err := dmaBufBeginCPUAccess(l.fd); err != nil {
 		return fmt.Errorf("start DMA-BUF read: %w", err)
 	}
 	defer // End CPU access even if mapping or copying fails.
@@ -300,8 +316,12 @@ type RGBAReader struct {
 //
 // Example: map a capture allocation once before reading successive frames.
 func NewRGBAReader(b *Buffer) (*RGBAReader, error) {
-	if b != nil && b.native != nil {
-		return &RGBAReader{native: b.native}, nil
+	native, err := b.nativeForRGBA()
+	if err != nil {
+		return nil, err
+	}
+	if native != nil {
+		return &RGBAReader{native: native}, nil
 	}
 	qcom := b != nil && len(b.Handle.Ints) == 22 && b.Handle.Ints[0] == qcomHandleMagic
 	return newRGBAReader(b, !qcom, qcom)

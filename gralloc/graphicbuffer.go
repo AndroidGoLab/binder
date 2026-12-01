@@ -37,12 +37,12 @@ func ReadOwnedGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 	return readGraphicBuffer(p, graphicBufferOwnDescriptors)
 }
 
-// ReadOwnedNativeGraphicBuffer imports a received GraphicBuffer through Android
-// so its pixels can be read without interpreting a vendor's native handle.
+// ReadOwnedNativeGraphicBuffer owns a structured capture's transported descriptors.
+// Android's mapper import is deferred until a consumer asks for CPU pixels.
 //
-// Example: decode a modern SurfaceFlinger capture after its producer transfers the buffer.
+// Example: retain a GPU-only frame without opening a native mapper.
 func ReadOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, graphicBufferImport)
+	return readGraphicBuffer(p, graphicBufferNativeReadback)
 }
 
 // graphicBufferMode specifies how to acquire and interpret received descriptors.
@@ -59,10 +59,10 @@ const (
 	//
 	// Example: retain a buffer after recycling its source parcel.
 	graphicBufferOwnDescriptors
-	// graphicBufferImport obtains owned descriptors and imports the native buffer.
+	// graphicBufferNativeReadback owns descriptors and defers the mapper import.
 	//
 	// Example: let Android's mapper interpret a captured handle.
-	graphicBufferImport
+	graphicBufferNativeReadback
 )
 
 // readGraphicBuffer decodes a native buffer with the requested FD ownership.
@@ -95,12 +95,6 @@ func readGraphicBuffer(
 		return nil, fmt.Errorf("bad GraphicBuffer magic: 0x%08x (expected 0x%08x)", magic, graphicBufferMagic)
 	}
 
-	width := binary.LittleEndian.Uint32(raw[4:8])
-	height := binary.LittleEndian.Uint32(raw[8:12])
-	stride := int32(binary.LittleEndian.Uint32(raw[12:16]))
-	format := int32(binary.LittleEndian.Uint32(raw[16:20]))
-	usageLow := binary.LittleEndian.Uint32(raw[24:28])
-	usageHigh := binary.LittleEndian.Uint32(raw[48:52])
 	numFds := int32(binary.LittleEndian.Uint32(raw[40:44]))
 	numInts := int32(binary.LittleEndian.Uint32(raw[44:48]))
 
@@ -146,17 +140,23 @@ func readGraphicBuffer(
 	} else {
 		b = newBuffer(handle, acquired)
 	}
-	b.Stride = stride
-	b.Width = width
-	b.Height = height
-	b.Format = format
-	b.Usage = uint64(usageHigh)<<32 | uint64(usageLow)
-	if mode == graphicBufferImport {
-		if err := importNativeGraphicBuffer(b, raw); err != nil {
-			return nil, errors.Join(err, b.Close())
-		}
+	readGraphicBufferMetadata(b, raw)
+	if mode == graphicBufferNativeReadback {
+		b.owner.captureRaw = append([]byte(nil), raw...)
+		b.owner.captureView = fds
 	}
 	return b, nil
+}
+
+// readGraphicBufferMetadata populates the public buffer description from a validated header.
+//
+// Example: rebuild the import description instead of using caller-mutable metadata.
+func readGraphicBufferMetadata(b *Buffer, raw []byte) {
+	b.Width = binary.LittleEndian.Uint32(raw[4:8])
+	b.Height = binary.LittleEndian.Uint32(raw[8:12])
+	b.Stride = int32(binary.LittleEndian.Uint32(raw[12:16]))
+	b.Format = int32(binary.LittleEndian.Uint32(raw[16:20]))
+	b.Usage = uint64(binary.LittleEndian.Uint32(raw[48:52]))<<32 | uint64(binary.LittleEndian.Uint32(raw[24:28]))
 }
 
 // closeGraphicBufferFDs releases descriptors acquired during a failed decode.
