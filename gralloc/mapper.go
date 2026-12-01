@@ -1,26 +1,16 @@
 package gralloc
 
-import (
-	"context"
-	"sync"
-)
+import "context"
 
 // Mapper provides CPU access to gralloc buffers via the HIDL IMapper HAL.
+//
+// Example: fetch emulator output through the device's HIDL mapper.
 type Mapper interface {
-	LockBuffer(ctx context.Context, b *Buffer) ([]byte, error)
+	// LockBuffer reads the buffer through the mapper.
+	//
+	// Example: fetch emulator GPU pixels into shared memory.
+	LockBuffer(
+		ctx context.Context,
+		b *Buffer,
+	) ([]byte, error)
 }
-
-// GetMapper returns a Mapper for the current device. The result is cached.
-// Returns an error when no mapper is available.
-func GetMapper(ctx context.Context) (Mapper, error) {
-	globalMapperOnce.Do(func() {
-		globalMapper, globalMapperErr = newHIDLMapper(ctx)
-	})
-	return globalMapper, globalMapperErr
-}
-
-var (
-	globalMapper     Mapper
-	globalMapperOnce sync.Once
-	globalMapperErr  error
-)

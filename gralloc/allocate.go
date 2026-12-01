@@ -7,10 +7,7 @@ import (
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/android/hardware/graphics/allocator"
 	gfxCommon "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
-	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/gralloc/dmaheap"
-	"github.com/AndroidGoLab/binder/gralloc/hidlalloc"
-	"github.com/AndroidGoLab/binder/kernelbinder"
 	"github.com/AndroidGoLab/binder/logger"
 	"github.com/AndroidGoLab/binder/servicemanager"
 
@@ -36,15 +33,15 @@ func Allocate(
 	if err == nil {
 		return buf, nil
 	}
-	logger.Debugf(ctx, "AIDL allocator unavailable: %v; trying HIDL gralloc 3.0", err)
+	logger.Debugf(ctx, "AIDL allocator unavailable: %v", err)
 
-	// Try HIDL gralloc 3.0 via hwbinder.
-	buf, err = allocateHIDL(ctx, width, height, format, usage)
-	if err == nil {
-		return buf, nil
+	if hidlAvailable {
+		buf, err = allocateHIDL(ctx, width, height, format, usage)
+		if err == nil {
+			return buf, nil
+		}
+		logger.Debugf(ctx, "HIDL gralloc 3.0 unavailable: %v; trying dma-buf heap", err)
 	}
-	logger.Debugf(ctx, "HIDL gralloc 3.0 unavailable: %v; trying dma-buf heap", err)
-
 	// Try dma-buf heap.
 	buf, err = allocateDmaBufHeap(width, height, format, usage)
 	if err == nil {
@@ -95,65 +92,6 @@ func allocateAIDL(
 
 	return ownBuffer(&Buffer{
 		Handle: result.Buffers[0],
-		Stride: result.Stride,
-		Width:  uint32(width),
-		Height: uint32(height),
-		Format: int32(format),
-		Usage:  uint64(usage),
-	}), nil
-}
-
-// allocateHIDL attempts allocation via the HIDL gralloc 3.0 IAllocator.
-func allocateHIDL(
-	ctx context.Context,
-	width int32,
-	height int32,
-	format gfxCommon.PixelFormat,
-	usage gfxCommon.BufferUsage,
-) (*Buffer, error) {
-	// Open a separate hwbinder connection.
-	hwDriver, err := kernelbinder.Open(ctx,
-		binder.WithDevicePath("/dev/hwbinder"),
-		binder.WithMapSize(256*1024),
-	)
-	if err != nil {
-		return nil, fmt.Errorf("open hwbinder: %w", err)
-	}
-	defer func() {
-		if closeErr := hwDriver.Close(ctx); closeErr != nil {
-			logger.Warnf(ctx, "close hwbinder: %v", closeErr)
-		}
-	}()
-
-	allocHandle, err := hidlalloc.GetAllocatorService(ctx, hwDriver)
-	if err != nil {
-		return nil, fmt.Errorf("get HIDL allocator: %w", err)
-	}
-
-	result, err := hidlalloc.Allocate(
-		ctx,
-		hwDriver,
-		allocHandle,
-		uint32(width),
-		uint32(height),
-		1, // layerCount
-		uint32(format),
-		uint64(usage),
-		1, // count
-	)
-	if err != nil {
-		return nil, fmt.Errorf("HIDL allocate: %w", err)
-	}
-
-	if result.Error != 0 {
-		return nil, fmt.Errorf("HIDL allocate returned error: %d", result.Error)
-	}
-
-	return ownBuffer(&Buffer{
-		Handle: common.NativeHandle{
-			Fds:  result.Fds,
-			Ints: result.Ints,
-		},
 		Stride: result.Stride,
 		Width:  uint32(width),
 		Height: uint32(height),

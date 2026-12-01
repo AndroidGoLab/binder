@@ -1,8 +1,11 @@
+//go:build amd64 || arm64 || loong64 || mips64 || mips64le || ppc64 || ppc64le || riscv64 || s390x
+
 package gralloc
 
 import (
 	"context"
 	"fmt"
+	"sync"
 
 	gfxCommon "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/binder"
@@ -20,6 +23,8 @@ import (
 // space memory. After lock()+unlock(), the pixel data is readable from
 // the mmap'd region (fast path) or via pread at the goldfish offset
 // (fallback when mmap fails with EPERM).
+//
+// Example: read a captured emulator frame via the HIDL mapper.
 type hidlMapper struct {
 	transport binder.Transport
 	mapper    *hidlmapper.Mapper
@@ -27,6 +32,37 @@ type hidlMapper struct {
 
 var _ Mapper = (*hidlMapper)(nil)
 
+// GetMapper returns the cached HIDL mapper for the current device.
+//
+// Example: lock a gralloc buffer through an emulator's mapper service.
+func GetMapper(ctx context.Context) (Mapper, error) {
+	globalMapperOnce.Do(
+		// Cache mapper service discovery across frame requests.
+		//
+		// Example: reuse one mapper connection across captured frames.
+		func() { globalMapper, globalMapperErr = newHIDLMapper(ctx) },
+	)
+	return globalMapper, globalMapperErr
+}
+
+var (
+	// globalMapper owns the process-wide HIDL mapper connection.
+	//
+	// Example: reuse the connection in subsequent reads.
+	globalMapper Mapper
+	// globalMapperOnce serializes process-wide mapper discovery.
+	//
+	// Example: concurrent capture requests share one discovery.
+	globalMapperOnce sync.Once
+	// globalMapperErr records an unavailable HIDL mapper service.
+	//
+	// Example: return the initialization error to later callers.
+	globalMapperErr error
+)
+
+// newHIDLMapper opens the device mapper and owns its transport on success.
+//
+// Example: initialize the shared mapper on first use.
 func newHIDLMapper(ctx context.Context) (*hidlMapper, error) {
 	hwDriver, err := kernelbinder.Open(ctx,
 		binder.WithDevicePath("/dev/hwbinder"),
