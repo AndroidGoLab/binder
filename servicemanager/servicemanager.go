@@ -412,10 +412,17 @@ func (sm *ServiceManager) IsDeclared(
 	return val, nil
 }
 
+// ErrPublicationUnknown means an AddService request may have been accepted;
+// no valid success or rejection reply was available.
+//
+// Example: keep the stub registered while checking whether publication succeeded.
+var ErrPublicationUnknown = errors.New("servicemanager: service publication outcome unknown")
+
 // AddService publishes a Go service under the given name so that other
 // processes can discover it via GetService/CheckService.
-// The caller retains the service's lifetime, including releasing any local
-// StubBinder after publication ends or fails.
+// The caller retains the service's lifetime. In particular, if the error matches
+// ErrPublicationUnknown, the service may already be visible to other processes.
+// The caller decides when to release the registration.
 //
 // Example: publish a caller-owned StubBinder and release it before closing its transport.
 func (sm *ServiceManager) AddService(
@@ -473,13 +480,17 @@ func (sm *ServiceManager) AddService(
 		}()
 	}
 	if err != nil {
-		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
+		return fmt.Errorf("servicemanager: AddService(%q): %w: %w", name, ErrPublicationUnknown, err)
 	}
 	if reply == nil || reply == data {
-		return fmt.Errorf("servicemanager: AddService(%q): missing or aliased reply", name)
+		return fmt.Errorf("servicemanager: AddService(%q): %w: missing or aliased reply", name, ErrPublicationUnknown)
 	}
 
 	if err := binder.ReadStatus(reply); err != nil {
+		var status *aidlerrors.StatusError
+		if !errors.As(err, &status) {
+			return fmt.Errorf("servicemanager: AddService(%q): %w: %w", name, ErrPublicationUnknown, err)
+		}
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
 

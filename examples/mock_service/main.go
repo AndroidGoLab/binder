@@ -116,6 +116,9 @@ func run(ctx context.Context) (resultErr error) {
 	// Example: remove the receiver after the fallback finishes.
 	func() { resultErr = errors.Join(resultErr, stub.Release(context.Background())) }()
 	err = sm.AddService(ctx, servicemanager.ServiceName(mockServiceName), stub, false, 0)
+	if errors.Is(err, servicemanager.ErrPublicationUnknown) {
+		return fmt.Errorf("cannot confirm service publication: %w", err)
+	}
 	if err != nil {
 		fmt.Printf("AddService denied (expected from shell): %v\n", err)
 		fmt.Println("Running in-process self-test instead.")

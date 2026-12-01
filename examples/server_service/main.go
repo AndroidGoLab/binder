@@ -118,6 +118,9 @@ func run(ctx context.Context) (resultErr error) {
 		err = remoteTest(ctx, sm)
 
 	default:
+		if errors.Is(err, servicemanager.ErrPublicationUnknown) {
+			return fmt.Errorf("cannot confirm service publication: %w", err)
+		}
 		// AddService typically fails from the shell SELinux context.
 		// Show the error and fall back to an in-process self-test.
 		var se *aidlerrors.StatusError

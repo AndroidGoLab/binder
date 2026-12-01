@@ -80,6 +80,9 @@ func run(ctx context.Context) (resultErr error) {
 		fmt.Printf("Registered service %q\n", serviceName)
 		return remoteTest(ctx, sm)
 	default:
+		if errors.Is(err, servicemanager.ErrPublicationUnknown) {
+			return fmt.Errorf("cannot confirm service publication: %w", err)
+		}
 		var se *aidlerrors.StatusError
 		if errors.As(err, &se) && se.Exception == aidlerrors.ExceptionSecurity {
 			fmt.Println("AddService denied by SELinux (expected from shell).")

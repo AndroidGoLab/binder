@@ -445,8 +445,10 @@ func TestAddService_StatusError(t *testing.T) {
 	receiver := &mockReceiver{}
 	stub := binder.NewStubBinder(receiver)
 	err := sm.AddService(ctx, ServiceName("blocked.service"), stub, false, 0)
-	require.Error(t, err)
-	assert.Contains(t, err.Error(), "not allowed")
+	var status *aidlerrors.StatusError
+	require.ErrorAs(t, err, &status)
+	assert.Equal(t, aidlerrors.ExceptionSecurity, status.Exception)
+	assert.NotErrorIs(t, err, ErrPublicationUnknown)
 	require.Same(t, receiver, mt.lastReceiver)
 	require.NoError(t, stub.Release(ctx))
 	require.Nil(t, mt.lastReceiver, "the owner must release the registration attempted by AddService")
@@ -465,6 +467,27 @@ func TestAddService_TransportError(t *testing.T) {
 	err := sm.AddService(ctx, ServiceName("fail.service"), stub, false, 0)
 	require.Error(t, err)
 	assert.ErrorIs(t, err, assert.AnError)
+	assert.ErrorIs(t, err, ErrPublicationUnknown)
+	require.NotNil(t, mt.lastReceiver, "the owner must decide when to release a possibly published service")
+}
+
+func TestAddServiceTruncatedStatusDoesNotReportRejection(t *testing.T) {
+	t.Parallel()
+
+	mt := &mockTransport{replyFunc: func() *parcel.Parcel {
+		p := parcel.New()
+		p.WriteInt32(int32(aidlerrors.ExceptionSecurity))
+		p.SetPosition(0)
+		return p
+	}}
+	stub := binder.NewStubBinder(&mockReceiver{})
+	t.Cleanup(func() { require.NoError(t, stub.Release(t.Context())) })
+
+	err := New(mt).AddService(t.Context(), ServiceName("truncated.service"), stub, false, 0)
+	require.ErrorIs(t, err, ErrPublicationUnknown)
+	var status *aidlerrors.StatusError
+	require.False(t, errors.As(err, &status))
+	require.NotNil(t, mt.lastReceiver)
 }
 
 func TestAddServiceDoesNotRegisterBeforeResolvingMethod(t *testing.T) {
@@ -474,6 +497,7 @@ func TestAddServiceDoesNotRegisterBeforeResolvingMethod(t *testing.T) {
 	stub := binder.NewStubBinder(&mockReceiver{})
 	err := New(mt).AddService(t.Context(), ServiceName("unsupported.service"), stub, false, 0)
 	require.ErrorIs(t, err, assert.AnError)
+	require.NotErrorIs(t, err, ErrPublicationUnknown)
 	require.Nil(t, mt.lastReceiver)
 	require.Zero(t, mt.TransactionCount)
 }
