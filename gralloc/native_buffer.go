@@ -15,12 +15,21 @@ import (
 //
 // Example: serialize a buffer without exposing native pointers.
 type nativeBuffer interface {
+	// copyInto copies visible RGBA pixels into packed destination rows.
+	//
+	// Example: read a captured frame without copying stride padding.
 	copyInto([]byte) error
+	// finish waits for outstanding CPU access before reuse.
+	//
+	// Example: retry an unlock before returning a frame lease.
 	finish() error
 	// close reports whether release is terminal independently of cleanup errors.
 	//
 	// Example: retain descriptors for retry when release has not occurred.
 	close() (released bool, err error)
+	// flattened returns the serialized GraphicBuffer metadata.
+	//
+	// Example: preserve the original wire description when forwarding a frame.
 	flattened() []byte
 }
 
@@ -118,6 +127,23 @@ func (b *Buffer) FinishCPUAccess() error {
 //
 // Example: take and close a capture in a non-RGBA format without touching a mapper.
 func (b *Buffer) nativeForRGBA() (nativeBuffer, error) {
+	return b.captureNativeForRGBA(importNativeGraphicBuffer)
+}
+
+// captureNativeImporter acquires a native owner without changing caller-owned state.
+// On success the returned owner takes responsibility for the supplied descriptor slots.
+//
+// Example: clone an Android capture while retaining the original frame on error.
+type captureNativeImporter func(
+	raw []byte,
+	fds []int32,
+	view []int32,
+) (nativeBuffer, error)
+
+// captureNativeForRGBA commits a native owner only after acquisition succeeds.
+//
+// Example: a failed import leaves the original capture available for Close or retry.
+func (b *Buffer) captureNativeForRGBA(importCapture captureNativeImporter) (nativeBuffer, error) {
 	if b == nil {
 		return nil, nil
 	}
@@ -137,16 +163,17 @@ func (b *Buffer) nativeForRGBA() (nativeBuffer, error) {
 		return o.captureNative, nil
 	}
 	layers := binary.LittleEndian.Uint32(o.captureRaw[20:24])
-	view := *b
-	view.Handle.Fds = o.captureView
+	var view Buffer
 	readGraphicBufferMetadata(&view, o.captureRaw)
 	if err := validateNativeRGBAReadback(&view, layers); err != nil {
 		return nil, err
 	}
-	if err := importNativeGraphicBuffer(&view, o.captureRaw); err != nil {
+	native, err := importCapture(o.captureRaw, o.fds, o.captureView)
+	if err != nil {
 		return nil, fmt.Errorf("import capture for RGBA readback: %w", err)
 	}
-	o.captureNative = view.native
+	o.captureNative = native
+	o.fds = nil
 	o.captureRaw = nil
 	o.captureView = nil
 	return o.captureNative, nil
@@ -155,7 +182,10 @@ func (b *Buffer) nativeForRGBA() (nativeBuffer, error) {
 // validateNativeRGBAReadback rejects layouts and usage that cannot be read as RGBA pixels.
 //
 // Example: a GPU-only capture is a valid owned buffer but cannot be copied to the CPU.
-func validateNativeRGBAReadback(b *Buffer, layers uint32) error {
+func validateNativeRGBAReadback(
+	b *Buffer,
+	layers uint32,
+) error {
 	usage := b.Usage & uint64(gfxCommon.BufferUsageCpuReadMask)
 	if b.Width == 0 || b.Height == 0 || b.Stride < 0 || uint32(b.Stride) < b.Width ||
 		layers != 1 || gfxCommon.PixelFormat(b.Format) != gfxCommon.PixelFormatRgba8888 ||

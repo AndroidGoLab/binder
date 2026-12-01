@@ -28,8 +28,8 @@ func allocateNativeRGBA(
 //
 // Example: report unsupported readback when using a Linux build.
 func importNativeGraphicBuffer(
-	_ *Buffer,
 	_ []byte,
-) error {
-	return errNativeAHBUnavailable
+	_, _ []int32,
+) (nativeBuffer, error) {
+	return nil, errNativeAHBUnavailable
 }

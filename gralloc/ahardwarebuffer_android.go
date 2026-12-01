@@ -52,29 +52,27 @@ type ahbOwner struct {
 	closed bool
 }
 
-// importNativeGraphicBuffer attaches an Android mapper import to owned metadata and descriptors.
+// importNativeGraphicBuffer acquires a native owner without changing the caller's state.
 //
 // Example: lazily import a structured capture to copy its pixels.
 func importNativeGraphicBuffer(
-	b *Buffer,
 	raw []byte,
-) error {
-	fds := b.owner.fds
+	fds []int32,
+	view []int32,
+) (nativeBuffer, error) {
 	if len(fds) == 0 {
-		return errors.New("AHardwareBuffer import has no owned descriptors")
+		return nil, errors.New("AHardwareBuffer import has no owned descriptors")
 	}
 	d, err := decodeAHBMetadata(raw, len(fds))
 	if err != nil {
-		return err
+		return nil, err
 	}
 
 	handle, err := importAHB(d, raw, fds)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	b.native = &ahbOwner{handle: handle, desc: d, raw: raw, fds: fds, view: b.Handle.Fds}
-	b.owner.fds = nil
-	return nil
+	return &ahbOwner{handle: handle, desc: d, raw: raw, fds: fds, view: view}, nil
 }
 
 // flattened copies the original serialized GraphicBuffer metadata.
