@@ -8,7 +8,9 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"net"
 	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"unicode/utf16"
@@ -42,9 +44,9 @@ func recycleToolParcel(
 	binder.ReportParcelRecycleError(ctx, primary, operation, role, p.Recycle())
 }
 
-// runRemoteMode creates a gadb proxy Session to the device, builds a
-// remote-aware ServiceManager, and serves the same MCP tools as device
-// mode over stdio.
+// runRemoteMode serves MCP through a managed or explicitly attached daemon.
+//
+// Example: serve the same tools with an operator-owned ADB forward.
 func runRemoteMode(
 	cmd *cobra.Command,
 	_ []string,
@@ -53,34 +55,16 @@ func runRemoteMode(
 	logger.Tracef(ctx, "runRemoteMode")
 	defer func() { logger.Tracef(ctx, "/runRemoteMode: %v", _err) }()
 
-	serial, err := cmd.Flags().GetString("serial")
+	transport, closeTransport, err := connectRemote(ctx, cmd)
 	if err != nil {
-		return fmt.Errorf("reading --serial: %w", err)
+		return err
 	}
+	// Preserve the server error when closing its connection or managed session.
+	//
+	// Example: report both a stdio failure and a failed shutdown.
+	defer func() { _err = errors.Join(_err, closeTransport(ctx)) }()
 
-	// Auto-discover device serial when not specified.
-	if serial == "" {
-		serial, err = discoverDeviceSerial()
-		if err != nil {
-			return fmt.Errorf("auto-discovering device: %w", err)
-		}
-		logger.Debugf(ctx, "auto-discovered device serial: %s", serial)
-	}
-
-	// Create the proxy session: cross-compile daemon, push, start, forward, connect.
-	logger.Debugf(ctx, "creating proxy session to device %s", serial)
-	session, err := proxy.NewSession(ctx, serial)
-	if err != nil {
-		return fmt.Errorf("creating proxy session: %w", err)
-	}
-	defer func() {
-		logger.Debugf(ctx, "closing proxy session")
-		if closeErr := session.Close(ctx); closeErr != nil {
-			logger.Warnf(ctx, "closing proxy session: %v", closeErr)
-		}
-	}()
-
-	sm := newRemoteServiceManager(session.Transport())
+	sm := newRemoteServiceManager(transport)
 
 	tools := &ToolSet{sm: sm}
 
@@ -99,6 +83,59 @@ func runRemoteMode(
 	errLogger := log.New(os.Stderr, "binder-mcp: ", log.LstdFlags)
 
 	return server.ServeStdio(mcpServer, server.WithErrorLogger(errLogger))
+}
+
+// remoteClose closes the resources owned by the selected remote connection.
+//
+// Example: an explicit attachment closes the TCP socket, never the daemon.
+type remoteClose func(context.Context) error
+
+// connectRemote selects explicit attachment before considering any managed startup.
+//
+// Example: a failed handshake to a trusted existing proxy never starts a replacement.
+func connectRemote(
+	ctx context.Context,
+	cmd *cobra.Command,
+) (*proxy.RemoteTransport, remoteClose, error) {
+	flags := cmd.Flags()
+	if flags.Changed("proxy") {
+		if flags.Changed("serial") {
+			return nil, nil, fmt.Errorf("cannot combine --proxy and --serial")
+		}
+		address, err := flags.GetString("proxy")
+		if err != nil {
+			return nil, nil, fmt.Errorf("reading --proxy: %w", err)
+		}
+		host, port, err := net.SplitHostPort(address)
+		number, portErr := strconv.ParseUint(port, 10, 16)
+		if err != nil || portErr != nil || number == 0 || host == "" || strings.ContainsAny(host, " \t\r\n") {
+			return nil, nil, fmt.Errorf("invalid --proxy address %q: expected HOST:PORT", address)
+		}
+		transport, err := proxy.NewRemoteTransport(address)
+		if err != nil {
+			return nil, nil, fmt.Errorf("attaching to daemon at %s: %w", address, err)
+		}
+		// Close the connection without touching the externally owned daemon or forward.
+		//
+		// Example: normal MCP EOF leaves the existing proxy running.
+		return transport, func(context.Context) error { return transport.Close() }, nil
+	}
+	serial, err := flags.GetString("serial")
+	if err != nil {
+		return nil, nil, fmt.Errorf("reading --serial: %w", err)
+	}
+	if serial == "" {
+		serial, err = discoverDeviceSerial()
+		if err != nil {
+			return nil, nil, fmt.Errorf("auto-discovering device: %w", err)
+		}
+		logger.Debugf(ctx, "auto-discovered device serial: %s", serial)
+	}
+	session, err := proxy.NewSession(ctx, serial)
+	if err != nil {
+		return nil, nil, fmt.Errorf("creating proxy session: %w", err)
+	}
+	return session.Transport(), session.Close, nil
 }
 
 // discoverDeviceSerial connects to the ADB server and returns the serial
@@ -401,6 +438,17 @@ func (b *remoteIBinder) ResolveCode(
 ) (binder.TransactionCode, error) {
 	metadata, err := b.rsm.rt.ResolveMethod(ctx, binder.Descriptor(descriptor), binder.MethodName(method))
 	return metadata.Code, err
+}
+
+// ResolveMethod uses metadata from the daemon target without a local transport.
+//
+// Example: select a target-specific generated request layout on the MCP host.
+func (b *remoteIBinder) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	return b.rsm.rt.ResolveMethod(ctx, descriptor, method)
 }
 
 func (b *remoteIBinder) Handle() uint32 {

@@ -48,6 +48,9 @@ binder transactions to a device through adb port-forwarding.`,
 			return nil
 		},
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if mode != ModeRemote && cmd.Flags().Changed("proxy") {
+				return fmt.Errorf("--proxy requires --mode remote")
+			}
 			switch mode {
 			case ModeDevice:
 				return runDevice(cmd, args)
@@ -75,6 +78,7 @@ binder transactions to a device through adb port-forwarding.`,
 		"",
 		"device serial for remote mode (empty = auto-discover first device)",
 	)
+	cmd.Flags().String("proxy", "", "attach to a trusted existing daemon at HOST:PORT (remote mode; mutually exclusive with --serial; closes only the connection)")
 	cmd.Flags().String(
 		"binder-device",
 		defaultBinderDevice,
