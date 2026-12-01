@@ -103,6 +103,16 @@ type localIdentityReceiver struct{}
 
 func (localIdentityReceiver) Descriptor() string { return "test.ILocalRegistry" }
 
+func (localIdentityReceiver) ResolveMethod(_ context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	if descriptor != "test.ILocalRegistry" {
+		return binder.MethodMetadata{}, binder.ErrUnknownDescriptor
+	}
+	if method != "addTransactionCode" {
+		return binder.MethodMetadata{}, binder.ErrUnknownMethod
+	}
+	return binder.MethodMetadata{Code: 10, Signature: []string{"I"}}, nil
+}
+
 func (localIdentityReceiver) OnTransaction(_ context.Context, code binder.TransactionCode, p *parcel.Parcel) (*parcel.Parcel, error) {
 	n, err := p.ReadInt32()
 	if err != nil {
@@ -113,6 +123,74 @@ func (localIdentityReceiver) OnTransaction(_ context.Context, code binder.Transa
 	return reply, nil
 }
 
+type localReferenceTransport struct {
+	*Driver
+}
+
+func (*localReferenceTransport) APILevel() int { return 34 }
+
+func (*localReferenceTransport) ResolveCode(context.Context, string, string) (binder.TransactionCode, error) {
+	return 0, binder.ErrUnknownDescriptor
+}
+
+func (*localReferenceTransport) ResolveMethodSignature(context.Context, string, string) []string {
+	return nil
+}
+
+func (*localReferenceTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{}, binder.ErrUnknownDescriptor
+}
+
+func TestLocalReferenceRoundTripRetainsNamespaceAndStability(t *testing.T) {
+	t.Parallel()
+
+	d := &localReferenceTransport{Driver: &Driver{receivers: make(map[uintptr]binder.LocalBinderRegistration)}}
+	d.readLoopOnce.Do(func() {})
+	other := &localReferenceTransport{Driver: &Driver{receivers: make(map[uintptr]binder.LocalBinderRegistration)}}
+	other.readLoopOnce.Do(func() {})
+	ctx := t.Context()
+	stub := binder.NewStubBinder(localIdentityReceiver{})
+
+	in, out := parcel.New(), parcel.New()
+	in.SetTargetAPILevel(d.APILevel())
+	out.SetTargetAPILevel(d.APILevel())
+	in.SetBinderSerializationContext(binder.NewBinderSerializationContext(d))
+	require.NoError(t, in.WriteBinderReference(ctx, parcel.BinderReference{
+		Kind: parcel.BinderReferenceLocal, LocalOwner: stub, Stability: parcel.StabilityVintf,
+	}))
+	in.SetPosition(0)
+	wire, err := in.ReadBinderReference()
+	require.NoError(t, err)
+	in.SetPosition(0)
+	endpoint, err := binder.ReadBinderFromParcel(in, nil, binder.DefaultCallerIdentity())
+	require.NoError(t, err)
+	require.Error(t, binder.WriteBinderToParcel(ctx, out, endpoint, other))
+	require.NoError(t, out.Recycle())
+	out = parcel.New()
+	out.SetTargetAPILevel(d.APILevel())
+	require.NoError(t, binder.WriteBinderToParcel(ctx, out, endpoint, d))
+	out.SetPosition(0)
+	roundTrip, err := out.ReadBinderReference()
+	require.NoError(t, err)
+	wire.LocalOwner = nil
+	require.Equal(t, wire, roundTrip)
+
+	metadata, err := endpoint.(binder.MethodResolver).ResolveMethod(ctx, "test.ILocalRegistry", "addTransactionCode")
+	require.NoError(t, err)
+	require.Equal(t, []string{"I"}, metadata.Signature)
+	p := parcel.New()
+	p.WriteInt32(29)
+	reply, err := endpoint.Transact(ctx, metadata.Code, 0, p)
+	require.NoError(t, err)
+	got, err := reply.ReadInt32()
+	require.NoError(t, err)
+	require.EqualValues(t, 39, got)
+	require.NoError(t, reply.Recycle())
+	require.NoError(t, p.Recycle())
+	require.NoError(t, in.Recycle())
+	require.NoError(t, out.Recycle())
+	require.NoError(t, stub.Release(ctx))
+}
 func TestLocalBinderIdentityAndDispatch(t *testing.T) {
 	ctx := context.Background()
 	d := &Driver{receivers: make(map[uintptr]binder.LocalBinderRegistration)}
@@ -138,4 +216,44 @@ func TestLocalBinderIdentityAndDispatch(t *testing.T) {
 	require.Nil(t, d.LookupLocalBinder(id).Stub)
 	_, err = stub.Transact(ctx, 10, 0, p)
 	require.Error(t, err)
+}
+
+type localReleasingReceiver struct {
+	stub       *binder.StubBinder
+	releaseErr error
+	calls      int
+}
+
+func (*localReleasingReceiver) Descriptor() string { return "test.IReleasingReceiver" }
+
+func (r *localReleasingReceiver) OnTransaction(ctx context.Context, _ binder.TransactionCode, _ *parcel.Parcel) (*parcel.Parcel, error) {
+	r.calls++
+	r.releaseErr = r.stub.Release(ctx)
+	reply := parcel.New()
+	reply.WriteInt32(42)
+	return reply, nil
+}
+
+func TestLocalBinderOnewaySelfReleaseCanBeRetried(t *testing.T) {
+	t.Parallel()
+
+	d := &Driver{receivers: make(map[uintptr]binder.LocalBinderRegistration)}
+	d.readLoopOnce.Do(func() {})
+	receiver := &localReleasingReceiver{}
+	stub := binder.NewStubBinder(receiver)
+	receiver.stub = stub
+	ctx := t.Context()
+	cookie := stub.RegisterWithTransport(ctx, d)
+
+	p := parcel.New()
+	t.Cleanup(func() { require.NoError(t, p.Recycle()) })
+	reply, err := stub.Transact(ctx, binder.FirstCallTransaction, binder.FlagOneway, p)
+	require.NoError(t, err)
+	require.Nil(t, reply)
+	require.Equal(t, 1, receiver.calls)
+	require.ErrorIs(t, receiver.releaseErr, binder.ErrReleaseDuringDispatch)
+	id := parcel.LocalBinderIdentity{Pointer: stub.BinderPtr(), Cookie: cookie}
+	require.Same(t, stub, d.LookupLocalBinder(id).Stub)
+	require.NoError(t, stub.Release(ctx))
+	require.Nil(t, d.LookupLocalBinder(id).Stub)
 }

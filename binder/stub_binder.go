@@ -37,11 +37,44 @@ type StubBinder struct {
 	nodeID uintptr
 }
 
+// ErrReleaseDuringDispatch means the local call still pins the registration.
+//
+// Example: retry Release from the owner after the callback returns.
+var ErrReleaseDuringDispatch = errors.New("binder: release during local dispatch")
+
+// localDispatchKey identifies a local call chain without setting caller credentials.
+//
+// Example: detect a receiver releasing its own registration.
+type localDispatchKey struct{}
+
+// localDispatch describes an active local call and its enclosing call, if any.
+//
+// Example: detect A -> B -> Release(A) as well as direct self-release.
+type localDispatch struct {
+	stub   *StubBinder
+	parent *localDispatch
+	active atomic.Bool
+}
+
+// localDispatchFromContext finds the current local call, if any.
+//
+// Example: preserve active pins across a nested Binder call.
+func localDispatchFromContext(ctx context.Context) *localDispatch {
+	dispatch, _ := ctx.Value(localDispatchKey{}).(*localDispatch)
+	return dispatch
+}
+
 // Release prevents new leases and waits for existing leases before unregistering.
 // Cancellation leaves the registration closed to new leases and permits retry.
 //
 // Example: release a callback after its request finishes.
 func (s *StubBinder) Release(ctx context.Context) error {
+	for dispatch := localDispatchFromContext(ctx); dispatch != nil; dispatch = dispatch.parent {
+		if dispatch.stub == s && dispatch.active.Load() {
+			return ErrReleaseDuringDispatch
+		}
+	}
+
 	for {
 		s.mu.Lock()
 		s.released = true
@@ -215,7 +248,8 @@ func NewStubBinder(
 	}
 }
 
-// Transact dispatches a synchronous call to this node in its owning process.
+// Transact calls the registered receiver directly, including for one-way calls.
+// One-way calls discard the reply rather than scheduling an asynchronous RPC.
 //
 // Example: call a service retrieved from ServiceManager by its publisher.
 func (s *StubBinder) Transact(
@@ -224,40 +258,118 @@ func (s *StubBinder) Transact(
 	flags TransactionFlags,
 	data *parcel.Parcel,
 ) (*parcel.Parcel, error) {
-	if flags&FlagOneway != 0 {
-		return nil, fmt.Errorf("binder: local one-way dispatch is unsupported")
-	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	s.mu.Lock()
-	registry, ok := s.transport.(LocalBinderRegistry)
-	if !ok || s.released || s.cookie == 0 {
-		s.mu.Unlock()
-		return nil, fmt.Errorf("binder: local stub is not available")
+	receiver, lease, err := s.acquireLocalDispatch()
+	if err != nil {
+		return nil, err
 	}
-	reg := registry.LookupLocalBinder(parcel.LocalBinderIdentity{Pointer: s.nodeID, Cookie: s.cookie})
-	if reg.Stub != s || reg.Receiver == nil {
-		s.mu.Unlock()
-		return nil, fmt.Errorf("binder: local stub is not registered")
+	defer lease.Release()
+
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	dispatch := &localDispatch{stub: s, parent: localDispatchFromContext(ctx)}
+	dispatch.active.Store(true)
+	defer dispatch.active.Store(false)
+	data.SetPosition(0)
+	reply, err := receiver.OnTransaction(context.WithValue(ctx, localDispatchKey{}, dispatch), code, data)
+	if flags&FlagOneway != 0 {
+		if reply != nil && reply != data {
+			ReportParcelRecycleError(ctx, &err, "local Transact", "one-way reply", reply.Recycle())
+		}
+		return nil, err
+	}
+	if reply != nil && reply != data {
+		reply.SetPosition(0)
+	}
+	return reply, err
+}
+
+// acquireLocalDispatch pins a live registration and returns its profiled receiver.
+//
+// Example: release the registry lock before invoking a callback.
+func (s *StubBinder) acquireLocalDispatch() (TransactionReceiver, *serializationLease, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	receiver := s.registeredReceiverLocked()
+	if receiver == nil {
+		return nil, nil, fmt.Errorf("binder: local stub is not available")
 	}
 	if s.leases == 0 {
 		s.drained = make(chan struct{})
 	}
 	s.leases++
-	s.mu.Unlock()
-	lease := serializationLease{stub: s}
-	defer lease.Release()
-	return reg.Receiver.OnTransaction(ctx, code, data)
+	return receiver, &serializationLease{stub: s}, nil
 }
 
-// ResolveCode is not supported on local stubs.
+// registeredReceiverLocked resolves the scoped identity with the stub lock held.
+//
+// Example: a released local stub cannot be revived by lookup.
+func (s *StubBinder) registeredReceiverLocked() TransactionReceiver {
+	registry, ok := s.transport.(LocalBinderRegistry)
+	if !ok || s.released || s.cookie == 0 {
+		return nil
+	}
+	reg := registry.LookupLocalBinder(parcel.LocalBinderIdentity{Pointer: s.nodeID, Cookie: s.cookie})
+	if reg.Stub != s {
+		return nil
+	}
+	return reg.Receiver
+}
+
+// ownsRegistration reports whether the node is still open in this namespace.
+//
+// Example: reject a reference read while its owner is releasing it.
+func (s *StubBinder) ownsRegistration(transport Transport) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return !s.released && s.cookie != 0 && sameBinderTransport(s.transport, transport)
+}
+
+// ResolveMethod selects the compiled declaration of the registered receiver.
+//
+// Example: call a generated interface from its publishing process.
+func (s *StubBinder) ResolveMethod(
+	ctx context.Context,
+	descriptor Descriptor,
+	method MethodName,
+) (MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return MethodMetadata{}, MethodResolutionError{Err: err}
+	}
+	receiver := s.registeredReceiver()
+	if receiver == nil {
+		return MethodMetadata{}, MethodResolutionError{Err: fmt.Errorf("binder: local stub is not available")}
+	}
+	if resolver, ok := receiver.(MethodResolver); ok {
+		return resolver.ResolveMethod(ctx, descriptor, method)
+	}
+	// Missing compiled metadata is not authoritative descriptor absence:
+	// a numeric-only receiver cannot establish that fallback is safe.
+	return MethodMetadata{}, MethodResolutionError{Err: fmt.Errorf("binder: local receiver %q has no compiled method metadata", receiver.Descriptor())}
+}
+
+// registeredReceiver snapshots the currently registered receiver.
+//
+// Example: run metadata resolution without holding the stub or registry lock.
+func (s *StubBinder) registeredReceiver() TransactionReceiver {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.registeredReceiverLocked()
+}
+
+// ResolveCode returns the code from the receiver's compiled declaration.
+//
+// Example: invoke older typed proxy call sites on a local endpoint.
 func (s *StubBinder) ResolveCode(
-	_ context.Context,
-	_ string,
-	_ string,
+	ctx context.Context,
+	descriptor string,
+	method string,
 ) (TransactionCode, error) {
-	return 0, fmt.Errorf("StubBinder: ResolveCode is not supported on local stubs")
+	metadata, err := s.ResolveMethod(ctx, Descriptor(descriptor), MethodName(method))
+	return metadata.Code, err
 }
 
 // LinkToDeath is a no-op for local stubs (they cannot die remotely).

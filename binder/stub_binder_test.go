@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
+	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/AndroidGoLab/binder/parcel"
 )
 
 type testReceiver struct {
@@ -69,4 +69,23 @@ func TestWriteBinderToParcel_ProxyBinder(t *testing.T) {
 
 	// The parcel should contain a flat_binder_object (24 bytes) + stability int32 (4 bytes).
 	assert.Equal(t, 28, p.Len())
+}
+
+func TestRemoteBinderReserializationRetainsStability(t *testing.T) {
+	t.Parallel()
+
+	in, out := parcel.New(), parcel.New()
+	t.Cleanup(func() { require.NoError(t, in.Recycle()); require.NoError(t, out.Recycle()) })
+	in.SetTargetAPILevel(34)
+	out.SetTargetAPILevel(34)
+	want := parcel.BinderReference{Kind: parcel.BinderReferenceRemote, Handle: 71, Stability: parcel.StabilityVintf}
+	require.NoError(t, in.WriteBinderReference(t.Context(), want))
+	in.SetPosition(0)
+	endpoint, err := ReadBinderFromParcel(in, nil, DefaultCallerIdentity())
+	require.NoError(t, err)
+	require.NoError(t, WriteBinderToParcel(t.Context(), out, endpoint, nil))
+	out.SetPosition(0)
+	got, err := out.ReadBinderReference()
+	require.NoError(t, err)
+	require.Equal(t, want, got)
 }

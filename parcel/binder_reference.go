@@ -48,7 +48,7 @@ func (r BinderReference) validate(api int) error {
 	default:
 		return fmt.Errorf("parcel: unknown Binder reference kind %d", r.Kind)
 	}
-	if r.Kind != BinderReferenceNull && r.Stability != 0 && r.Stability != 3 && r.Stability != 12 && r.Stability != 63 {
+	if r.Kind != BinderReferenceNull && r.Stability != StabilityUndeclared && !r.Stability.validNonNull() {
 		return fmt.Errorf("parcel: invalid Binder stability %d", r.Stability)
 	}
 	return nil
@@ -103,9 +103,16 @@ func (p *Parcel) WriteBinderReference(ctx context.Context, r BinderReference) er
 		case BinderReferenceLocal:
 			p.WriteLocalBinder(r.Pointer, r.Cookie)
 		}
-		if r.Stability != 0 {
-			binary.LittleEndian.PutUint32(p.data[len(p.data)-4:], uint32(r.Stability))
+		level := r.Stability
+		if level == StabilityUndeclared && r.Kind != BinderReferenceNull {
+			level = StabilitySystem
 		}
+		word := uint32(level)
+		switch api {
+		case 31, 32:
+			word = word<<stabilityWireLevelShift | stabilityWireVersion
+		}
+		binary.LittleEndian.PutUint32(p.data[len(p.data)-4:], word)
 	}
 	return nil
 }
@@ -131,10 +138,10 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 		case 31, 32:
 			// Android 12 and 12L pack the level above the wire version.
 			word := uint32(level)
-			if word&0xff == 0 {
+			if word&((1<<stabilityWireLevelShift)-1) != stabilityWireVersion {
 				return BinderReference{}, fmt.Errorf("parcel: invalid Binder stability version in %#x", word)
 			}
-			r.Stability = StabilityLevel(word >> 24)
+			r.Stability = StabilityLevel(word >> stabilityWireLevelShift)
 		default:
 			r.Stability = StabilityLevel(level)
 		}
@@ -172,7 +179,7 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 	if !found {
 		return BinderReference{}, fmt.Errorf("parcel: Binder object at offset %d missing from objects", offset)
 	}
-	if api != 29 && r.Stability != 3 && r.Stability != 12 && r.Stability != 63 {
+	if api != 29 && !r.Stability.validNonNull() {
 		return BinderReference{}, fmt.Errorf("parcel: invalid Binder stability %d", r.Stability)
 	}
 	return r, nil

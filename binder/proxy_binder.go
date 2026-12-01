@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/facebookincubator/go-belt/tool/logger"
 
 	aidlerrors "github.com/AndroidGoLab/binder/errors"
 )
@@ -17,6 +17,7 @@ type ProxyBinder struct {
 	transport VersionAwareTransport
 	identity  CallerIdentity
 	handle    uint32
+	stability parcel.StabilityLevel
 }
 
 // NewProxyBinder creates a new ProxyBinder for the given transport, identity, and handle.

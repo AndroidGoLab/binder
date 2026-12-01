@@ -27,6 +27,15 @@ func InterfaceBinder(value BinderInterface) IBinder {
 	return value.AsBinder()
 }
 
+// localBinderReference keeps non-default wire stability on a reference without
+// changing the registration or the owner's default serialization.
+//
+// Example: reserialize a VINTF-stable reference to a locally published node.
+type localBinderReference struct {
+	*StubBinder
+	stability parcel.StabilityLevel
+}
+
 // WriteBinderToParcel serializes a Binder using the destination parcel profile.
 //
 // Example: pass a local callback while retaining its registration lease.
@@ -36,18 +45,35 @@ func WriteBinderToParcel(
 	b IBinder,
 	transport Transport,
 ) error {
+	if bound, ok := p.BinderSerializationContext().(binderSerializationContext); ok {
+		if transport != nil && !sameBinderTransport(bound.transport, transport) {
+			return fmt.Errorf("binder: destination transport does not own the parcel's Binder namespace")
+		}
+		transport = bound.transport
+	}
 	if p.BinderSerializationContext() == nil && transport != nil {
 		p.SetBinderSerializationContext(NewBinderSerializationContext(transport))
 	}
 	ref := parcel.BinderReference{}
-	if b != nil {
-		if stub, ok := b.(*StubBinder); ok {
-			ref.Kind = parcel.BinderReferenceLocal
-			ref.LocalOwner = stub
-		} else {
-			ref.Kind = parcel.BinderReferenceRemote
-			ref.Handle = b.Handle()
+	switch endpoint := b.(type) {
+	case nil:
+	case *StubBinder:
+		ref.Kind = parcel.BinderReferenceLocal
+		ref.LocalOwner = endpoint
+	case *localBinderReference:
+		ref.Kind = parcel.BinderReferenceLocal
+		ref.LocalOwner = endpoint.StubBinder
+		ref.Stability = endpoint.stability
+	case *ProxyBinder:
+		if transport != nil && endpoint.transport != nil && !sameBinderTransport(transport, endpoint.transport) {
+			return fmt.Errorf("binder: remote handle belongs to another transport")
 		}
+		ref.Kind = parcel.BinderReferenceRemote
+		ref.Handle = endpoint.Handle()
+		ref.Stability = endpoint.stability
+	default:
+		ref.Kind = parcel.BinderReferenceRemote
+		ref.Handle = endpoint.Handle()
 	}
 	return p.WriteBinderReference(ctx, ref)
 }
@@ -60,6 +86,14 @@ func ReadBinderFromParcel(
 	transport VersionAwareTransport,
 	identity CallerIdentity,
 ) (IBinder, error) {
+	if bound, ok := p.BinderSerializationContext().(binderSerializationContext); ok {
+		if transport != nil && !sameBinderTransport(bound.transport, transport) {
+			return nil, fmt.Errorf("binder: source transport does not own the parcel's Binder namespace")
+		}
+		if transport == nil {
+			transport, _ = bound.transport.(VersionAwareTransport)
+		}
+	}
 	ref, err := p.ReadBinderReference()
 	if err != nil {
 		return nil, err
@@ -68,11 +102,16 @@ func ReadBinderFromParcel(
 	case parcel.BinderReferenceNull:
 		return nil, nil
 	case parcel.BinderReferenceRemote:
-		return NewProxyBinder(transport, identity, ref.Handle), nil
+		proxy := NewProxyBinder(transport, identity, ref.Handle)
+		proxy.stability = ref.Stability
+		return proxy, nil
 	case parcel.BinderReferenceLocal:
 		if registry, ok := transport.(LocalBinderRegistry); ok {
 			reg := registry.LookupLocalBinder(parcel.LocalBinderIdentity{Pointer: ref.Pointer, Cookie: ref.Cookie})
-			if reg.Stub != nil {
+			if reg.Receiver != nil && reg.Stub != nil && reg.Stub.ownsRegistration(transport) {
+				if ref.Stability != parcel.StabilityUndeclared && ref.Stability != parcel.StabilitySystem {
+					return &localBinderReference{StubBinder: reg.Stub, stability: ref.Stability}, nil
+				}
 				return reg.Stub, nil
 			}
 		}

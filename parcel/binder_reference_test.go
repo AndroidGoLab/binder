@@ -39,7 +39,7 @@ func TestBinderReferenceVersionedStability(t *testing.T) {
 			p := New()
 			p.SetTargetAPILevel(api)
 			require.NoError(t, p.WriteBinderReference(context.Background(), tc.ref))
-			binary.LittleEndian.PutUint32(p.Data()[24:], tc.word)
+			require.Equal(t, tc.word, binary.LittleEndian.Uint32(p.Data()[24:]))
 			p.WriteInt32(42)
 			p.SetPosition(0)
 			got, err := p.ReadBinderReference()

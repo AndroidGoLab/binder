@@ -2,6 +2,7 @@ package versionaware
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -15,6 +16,20 @@ type profiledReceiver struct {
 
 // Descriptor forwards the callback's interface descriptor.
 func (r *profiledReceiver) Descriptor() string { return r.receiver.Descriptor() }
+
+// ResolveMethod forwards the receiver's compiled declaration, not target DEX.
+//
+// Example: named calls to an AIDL stub use the codes its dispatch switch accepts.
+func (r *profiledReceiver) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if resolver, ok := r.receiver.(binder.MethodResolver); ok {
+		return resolver.ResolveMethod(ctx, descriptor, method)
+	}
+	return binder.MethodMetadata{}, binder.MethodResolutionError{Err: fmt.Errorf("binder: local receiver %q has no compiled method metadata", r.Descriptor())}
+}
 
 // OnTransaction attaches the target profile to the request and reply.
 func (r *profiledReceiver) OnTransaction(
