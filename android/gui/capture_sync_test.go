@@ -49,15 +49,9 @@ func (t *captureSyncTransport) UnregisterReceiver(
 // Example: permit a listener registration.
 func (*captureSyncTransport) CanUnregisterReceiver() bool { return true }
 
-// UsesSurfaceComposerAndroid14R35 reports the simulated capture protocol.
-//
-// Example: allow the synchronous helper to submit a capture.
-func (*captureSyncTransport) UsesSurfaceComposerAndroid14R35() bool { return true }
-
-// CheckSurfaceComposerAndroid14R35 accepts the simulated capture protocol.
-//
-// Example: submit a request on a verified test transport.
-func (*captureSyncTransport) CheckSurfaceComposerAndroid14R35() error { return nil }
+func (*captureSyncTransport) ProtocolCapabilities() binder.ProtocolCapabilities {
+	return binder.ProtocolCapabilities{APILevel: 34, SurfaceComposerCapture: binder.SurfaceComposerCaptureAndroid14R35}
+}
 
 // ResolveCode supplies the test transaction code.
 //
@@ -177,10 +171,11 @@ func TestCaptureDisplayByIdSyncLateResultDoesNotCompleteNextRequest(t *testing.T
 // Example: a caller supplied an override but the capture wire format is unknown.
 type unsupportedCaptureTransport struct{ *captureSyncTransport }
 
-// CheckSurfaceComposerAndroid14R35 rejects the unknown capture contract.
-//
-// Example: report device-specific recognition evidence.
-func (*unsupportedCaptureTransport) CheckSurfaceComposerAndroid14R35() error {
+func (*unsupportedCaptureTransport) ProtocolCapabilities() binder.ProtocolCapabilities {
+	return binder.ProtocolCapabilities{APILevel: 34}
+}
+
+func (*unsupportedCaptureTransport) CheckSurfaceComposerCapture() error {
 	return errors.New("unrecognized test device")
 }
 

@@ -5,6 +5,8 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+
+	"github.com/AndroidGoLab/binder/binder"
 )
 
 const (
@@ -44,6 +46,26 @@ const (
 	//
 	// Example: reject a different build with matching exported signatures.
 	surfaceComposerVerifiedBuildID = "e1a469cf6fa0276c7bb104f53fc1f463"
+	// surfaceComposerHuskyAPI36BuildID identifies the verified Pixel 8 Pro API 36 client.
+	//
+	// Example: recognize the structured CaptureArgs and transaction 27 contract.
+	surfaceComposerHuskyAPI36BuildID = "4d1777485510b1764842f448de6f46d7"
+	// surfaceComposerAkitaAPI36BuildID identifies the verified Pixel 8a API 36 client.
+	//
+	// Example: use the structured capture contract on this Android 16 image.
+	surfaceComposerAkitaAPI36BuildID = "09aa9226485a68e05c66b2e931a125da"
+	// surfaceComposerAkitaAPI37BuildID identifies the verified Pixel 8a API 37 client.
+	//
+	// Example: distinguish Google's capture result from a vendor's extra blur field.
+	surfaceComposerAkitaAPI37BuildID = "15dd923fbe7a48c17c1c3daaff89f7b2"
+	// surfaceComposerB8sAPI37BuildID identifies the Samsung API 37 client.
+	//
+	// Example: decode its capturedBlurLayers flag before the dataspace.
+	surfaceComposerB8sAPI37BuildID = "c6a4da195dc606ceff37f9ec4aa8ce32"
+	// surfaceComposerDescriptor names the native Binder service's interface.
+	//
+	// Example: override known capture methods without modifying other interfaces.
+	surfaceComposerDescriptor = "android.gui.ISurfaceComposer"
 	// surfaceComposerCaptureSymbol identifies the capture method signature.
 	//
 	// Example: require the CaptureArgs parameter in the native client.
@@ -69,13 +91,39 @@ type surfaceComposerLibrary struct {
 	Symbols map[string]bool
 }
 
-// supported reports whether all evidence matches the verified library.
+// captureProfile identifies the verified contract of a particular libgui build.
 //
 // Example: reject a different build even when it exports the same signatures.
-func (l surfaceComposerLibrary) supported() bool {
-	return l.API == surfaceComposerVerifiedAPI && l.Class == elf.ELFCLASS64 && l.Machine == elf.EM_AARCH64 &&
-		l.BuildID == surfaceComposerVerifiedBuildID && l.Symbols[surfaceComposerCaptureSymbol] &&
-		l.Symbols[surfaceComposerIDsSymbol] && l.Symbols[surfaceComposerSerializerSymbol]
+func (l surfaceComposerLibrary) captureProfile() binder.SurfaceComposerCapture {
+	if l.Class != elf.ELFCLASS64 || l.Machine != elf.EM_AARCH64 ||
+		!l.Symbols[surfaceComposerCaptureSymbol] || !l.Symbols[surfaceComposerIDsSymbol] ||
+		!l.Symbols[surfaceComposerSerializerSymbol] {
+		return binder.SurfaceComposerCaptureUnknown
+	}
+	switch {
+	case l.API == surfaceComposerVerifiedAPI && l.BuildID == surfaceComposerVerifiedBuildID:
+		return binder.SurfaceComposerCaptureAndroid14R35
+	case l.API == 36 && l.BuildID == surfaceComposerHuskyAPI36BuildID,
+		l.API == 36 && l.BuildID == surfaceComposerAkitaAPI36BuildID,
+		l.API == 37 && l.BuildID == surfaceComposerAkitaAPI37BuildID:
+		return binder.SurfaceComposerCaptureStructured
+	case l.API == 37 && l.BuildID == surfaceComposerB8sAPI37BuildID:
+		return binder.SurfaceComposerCaptureStructuredWithBlur
+	default:
+		return binder.SurfaceComposerCaptureUnknown
+	}
+}
+
+// selectSurfaceComposerCapture installs the transaction overrides of a verified profile.
+//
+// Example: use the native capture transaction code instead of an unrelated Java declaration.
+func (c *config) selectSurfaceComposerCapture(profile binder.SurfaceComposerCapture) {
+	c.SurfaceComposerCapture = profile
+	codes := map[string]binder.TransactionCode{"getPhysicalDisplayIds": 6}
+	if profile == binder.SurfaceComposerCaptureAndroid14R35 {
+		codes["captureDisplayById"] = profile.CaptureDisplayByIDCode()
+	}
+	c.TransactionCodes = VersionTable{surfaceComposerDescriptor: codes}
 }
 
 // readSurfaceComposerLibrary extracts the metadata used to identify libgui.

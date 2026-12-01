@@ -56,7 +56,7 @@ func writeCapabilitiesResponse(
 	w io.Writer,
 	caps binder.ProtocolCapabilities,
 ) error {
-	if caps.APILevel < 0 || uint64(caps.APILevel) > math.MaxInt32 || caps.DisplayInfoWireProfile > parcel.DisplayInfoWireProfileAndroid14Vsync || caps.SurfaceComposerCapture > binder.SurfaceComposerCaptureAndroid14R35 {
+	if caps.APILevel < 0 || uint64(caps.APILevel) > math.MaxInt32 || caps.DisplayInfoWireProfile > parcel.DisplayInfoWireProfileAndroid14Vsync || caps.SurfaceComposerCapture > binder.SurfaceComposerCaptureStructuredWithBlur {
 		return fmt.Errorf("invalid target capabilities: %+v", caps)
 	}
 	var data [capabilitiesResponseLen]byte
@@ -91,12 +91,12 @@ func readCapabilitiesResponse(r io.Reader) (binder.ProtocolCapabilities, error) 
 	api := binary.BigEndian.Uint32(frame[16:20])
 	profile := binary.BigEndian.Uint32(frame[20:24])
 	capture := binary.BigEndian.Uint32(frame[24:28])
-	if api > math.MaxInt32 || profile > uint32(parcel.DisplayInfoWireProfileAndroid14Vsync) || capture > uint32(binder.SurfaceComposerCaptureAndroid14R35) {
+	if api > math.MaxInt32 || profile > uint32(parcel.DisplayInfoWireProfileAndroid14Vsync) || capture > uint32(binder.SurfaceComposerCaptureStructuredWithBlur) {
 		return binder.ProtocolCapabilities{}, fmt.Errorf("invalid capability values: api=%d display=%d capture=%d", api, profile, capture)
 	}
 	return binder.ProtocolCapabilities{
-		APILevel:                int(api),
-		DisplayInfoWireProfile:  parcel.DisplayInfoWireProfile(profile),
+		APILevel:               int(api),
+		DisplayInfoWireProfile: parcel.DisplayInfoWireProfile(profile),
 		SurfaceComposerCapture: binder.SurfaceComposerCapture(capture),
 	}, nil
 }

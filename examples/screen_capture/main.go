@@ -1,16 +1,17 @@
 // The screen_capture example captures one scaled RGBA8888 display frame.
 //
-// Build and run on a Pixel 6a using the tested Android 14 r35 protocol,
-// with capture permission:
+// Build for an Android arm64 device with a supported SurfaceFlinger build
+// and run as a caller with capture permission:
 //
-//	GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o capture ./examples/screen_capture
+//	GOOS=android GOARCH=arm64 CGO_ENABLED=0 go build -o capture ./examples/screen_capture
 //	adb push capture /data/local/tmp/capture
-//	adb shell su 0 /data/local/tmp/capture -output /data/local/tmp/frame.rgba
-//	adb exec-out su 0 cat /data/local/tmp/frame.rgba > frame.rgba
+//	adb shell /data/local/tmp/capture -output /data/local/tmp/frame.rgba
+//	adb pull /data/local/tmp/frame.rgba
 //
 // The default scale of one third produces a 360 by 800 frame on a
 // 1080 by 2400 display. The output is tightly packed RGBA8888. The library
 // detects the supported native wire protocol and reports unsupported devices.
+// If the device rejects reduced-size capture, try -scale 1.
 package main
 
 import (
@@ -52,6 +53,9 @@ func run(
 	transport, err := versionaware.NewTransport(ctx, driver, 0, versionaware.OptionCachePath(""))
 	if err != nil {
 		return fmt.Errorf("configure binder: %w", err)
+	}
+	if err := transport.CheckSurfaceComposerCapture(); err != nil {
+		return err
 	}
 	remote, err := servicemanager.New(transport).GetService(ctx, "SurfaceFlingerAIDL")
 	if err != nil {

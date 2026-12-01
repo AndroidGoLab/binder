@@ -3,6 +3,7 @@
 package gralloc
 
 import (
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"math"
@@ -14,6 +15,33 @@ import (
 	"github.com/go-webgpu/goffi/ffi"
 	"github.com/go-webgpu/goffi/types"
 	"golang.org/x/sys/unix"
+)
+
+const (
+	// ahbRGBA8888 identifies one supported CPU readback pixel per four bytes.
+	//
+	// Example: validate a buffer before reading packed RGBA rows.
+	ahbRGBA8888 uint32 = 1
+	// ahbCPUReadMask isolates the CPU read usage class.
+	//
+	// Example: retain the usage class the producer selected when locking pixels.
+	ahbCPUReadMask uint64 = 0xf
+	// ahbCPUReadRarely requests infrequent CPU read access.
+	//
+	// Example: lock a snapshot allocated for occasional CPU readback.
+	ahbCPUReadRarely uint64 = 2
+	// ahbCPUReadOften requests frequent CPU read access.
+	//
+	// Example: lock reusable frame buffers for streaming.
+	ahbCPUReadOften uint64 = 3
+	// ahbCloneHandle selects AHardwareBuffer_createFromHandle's clone method.
+	//
+	// Example: the imported buffer must not take ownership of the supplied FDs.
+	ahbCloneHandle int32 = 3
+	// nativeHandleHeaderBytes is native_handle_t's version field, the header size.
+	//
+	// Example: submit a header followed by descriptor and integer words.
+	nativeHandleHeaderBytes int32 = 12
 )
 
 // ahbDesc mirrors the Android AHardwareBuffer_Desc ABI.
@@ -37,7 +65,10 @@ type ahbFunction struct {
 // ahbLibrary holds native buffer entry points.
 //
 // Example: share one loaded library across allocations.
-type ahbLibrary struct{ allocate, describe, release, lock, unlock, send ahbFunction }
+type ahbLibrary struct {
+	handle                                          unsafe.Pointer
+	allocate, describe, release, lock, unlock, send ahbFunction
+}
 
 // ahbOnce serializes process-wide library loading.
 var ahbOnce sync.Once
@@ -61,7 +92,7 @@ func loadAHB() (*ahbLibrary, error) {
 				ahbErr = err
 				return
 			}
-			l := new(ahbLibrary)
+			l := &ahbLibrary{handle: lib}
 			p, i, u := types.PointerTypeDescriptor, types.SInt32TypeDescriptor, types.UInt64TypeDescriptor
 			defs := []struct {
 				dst    *ahbFunction
@@ -77,10 +108,7 @@ func loadAHB() (*ahbLibrary, error) {
 				{&l.send, "AHardwareBuffer_sendHandleToUnixSocket", i, []*types.TypeDescriptor{p, i}},
 			}
 			for _, d := range defs {
-				d.dst.symbol, err = ffi.GetSymbol(lib, d.name)
-				if err == nil {
-					err = ffi.PrepareCallInterface(&d.dst.cif, types.DefaultCall, d.result, d.args)
-				}
+				*d.dst, err = prepareAHBFunction(lib, d.name, d.result, d.args...)
 				if err != nil {
 					ahbErr = fmt.Errorf("%s: %w", d.name, err)
 					return
@@ -89,6 +117,97 @@ func loadAHB() (*ahbLibrary, error) {
 			ahbLib = l
 		})
 	return ahbLib, ahbErr
+}
+
+// prepareAHBFunction loads an Android symbol and prepares its FFI signature.
+//
+// Example: resolve the native allocate function once for multiple buffers.
+func prepareAHBFunction(
+	lib unsafe.Pointer,
+	name string,
+	result *types.TypeDescriptor,
+	args ...*types.TypeDescriptor,
+) (ahbFunction, error) {
+	symbol, err := ffi.GetSymbol(lib, name)
+	if err != nil {
+		return ahbFunction{}, err
+	}
+	f := ahbFunction{symbol: symbol}
+	if err := ffi.PrepareCallInterface(&f.cif, types.DefaultCall, result, args); err != nil {
+		return ahbFunction{}, err
+	}
+	return f, nil
+}
+
+// ahbCloneFunction caches the optional system API separately from allocation.
+//
+// Example: allocation remains available on an image that does not export clone.
+var ahbCloneFunction = sync.OnceValues(
+	// Load the clone entry point only when importing a received buffer.
+	//
+	// Example: the first screen capture pays lookup, not every frame.
+	func() (ahbFunction, error) {
+		lib, err := loadAHB()
+		if err != nil {
+			return ahbFunction{}, err
+		}
+		p, i := types.PointerTypeDescriptor, types.SInt32TypeDescriptor
+		f, err := prepareAHBFunction(lib.handle, "AHardwareBuffer_createFromHandle", i, p, p, i, p)
+		if err != nil {
+			return ahbFunction{}, fmt.Errorf("AHardwareBuffer_createFromHandle: %w", err)
+		}
+		return f, nil
+	},
+)
+
+// importNativeGraphicBuffer attaches an Android mapper import to a freshly
+// decoded buffer that already owns its transported descriptors.
+//
+// Example: read a modern capture without decoding the allocator's private words.
+func importNativeGraphicBuffer(
+	b *Buffer,
+	raw []byte,
+) error {
+	layers := binary.LittleEndian.Uint32(raw[20:24])
+	usage := b.Usage & ahbCPUReadMask
+	if b.Width == 0 || b.Height == 0 || b.Stride < 0 || uint32(b.Stride) < b.Width ||
+		layers != 1 || uint32(b.Format) != ahbRGBA8888 ||
+		(usage != ahbCPUReadRarely && usage != ahbCPUReadOften) || len(b.Handle.Fds) == 0 {
+		return fmt.Errorf("GraphicBuffer cannot be imported for RGBA readback: %dx%d stride=%d layers=%d format=%d usage=%#x",
+			b.Width, b.Height, b.Stride, layers, b.Format, b.Usage)
+	}
+	clone, err := ahbCloneFunction()
+	if err != nil {
+		return err
+	}
+	desc := ahbDesc{
+		Width: b.Width, Height: b.Height, Layers: layers, Format: uint32(b.Format),
+		Usage: b.Usage, Stride: uint32(b.Stride),
+	}
+	handle := make([]int32, 0, 3+len(b.Handle.Fds)+len(b.Handle.Ints))
+	handle = append(handle, nativeHandleHeaderBytes, int32(len(b.Handle.Fds)), int32(len(b.Handle.Ints)))
+	handle = append(handle, b.Handle.Fds...)
+	handle = append(handle, b.Handle.Ints...)
+
+	var ptr unsafe.Pointer
+	var status int32
+	d, h, out := unsafe.Pointer(&desc), unsafe.Pointer(&handle[0]), unsafe.Pointer(&ptr)
+	method := ahbCloneHandle
+	err = clone.call(unsafe.Pointer(&status), unsafe.Pointer(&d), unsafe.Pointer(&h), unsafe.Pointer(&method), unsafe.Pointer(&out))
+	runtime.KeepAlive(handle)
+	runtime.KeepAlive(&desc)
+	if err != nil {
+		return err
+	}
+	if status != 0 || ptr == nil {
+		return fmt.Errorf("AHardwareBuffer_createFromHandle: %d", status)
+	}
+	b.native = &ahbOwner{
+		lib: ahbLib, ptr: ptr, desc: desc, raw: append([]byte(nil), raw...),
+		fds: b.owner.fds, view: b.Handle.Fds,
+	}
+	b.owner.fds = nil
+	return nil
 }
 
 // call invokes a prepared function and returns FFI errors.
@@ -196,7 +315,7 @@ func (o *ahbOwner) copyInto(dst []byte) (result error) {
 	if o.desc.Stride < o.desc.Width || uint64(o.desc.Stride)*uint64(o.desc.Height) > uint64(math.MaxInt)/4 {
 		return errors.New("invalid buffer stride")
 	}
-	usage := uint64(3)
+	usage := o.desc.Usage & ahbCPUReadMask
 	fence := int32(-1)
 	var null, pixels unsafe.Pointer
 	out := unsafe.Pointer(&pixels)

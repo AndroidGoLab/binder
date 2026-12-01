@@ -2,7 +2,7 @@ package binder
 
 import "github.com/AndroidGoLab/binder/parcel"
 
-// SurfaceComposerCapture identifies a selected native capture contract.
+// SurfaceComposerCapture identifies a selected native by-ID capture contract.
 //
 // Example: distinguish the Android 14 r35 contract from an unknown contract.
 type SurfaceComposerCapture uint8
@@ -12,7 +12,30 @@ const (
 	SurfaceComposerCaptureUnknown SurfaceComposerCapture = iota
 	// SurfaceComposerCaptureAndroid14R35 is the selected Android 14 r35 contract.
 	SurfaceComposerCaptureAndroid14R35
+	// SurfaceComposerCaptureStructured uses sized CaptureArgs and a gain-map trailer.
+	//
+	// Example: encode a capture request on a verified Android 16 build.
+	SurfaceComposerCaptureStructured
+	// SurfaceComposerCaptureStructuredWithBlur also reports captured blur layers.
+	//
+	// Example: decode the additional boolean before the captured dataspace.
+	SurfaceComposerCaptureStructuredWithBlur
 )
+
+// CaptureDisplayByIDCode returns the verified native transaction or zero if unknown.
+// The caller must marshal the selected profile, not a compiled legacy binding.
+//
+// Example: send the transaction from the profile-aware synchronous capture API.
+func (p SurfaceComposerCapture) CaptureDisplayByIDCode() TransactionCode {
+	switch p {
+	case SurfaceComposerCaptureAndroid14R35:
+		return 26
+	case SurfaceComposerCaptureStructured, SurfaceComposerCaptureStructuredWithBlur:
+		return 27
+	default:
+		return 0
+	}
+}
 
 // ProtocolCapabilities describes target-side protocol facts for a connection.
 // Unknown facts have their zero values. It does not describe the kernel ioctl ABI.

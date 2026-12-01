@@ -1,5 +1,7 @@
 package versionaware
 
+import "github.com/AndroidGoLab/binder/binder"
+
 // Option configures a version-aware Transport.
 type Option interface {
 	apply(*config)
@@ -40,13 +42,7 @@ type optionSurfaceComposerAndroid14R35 struct{}
 //
 // Example: apply the option during transport construction.
 func (optionSurfaceComposerAndroid14R35) apply(c *config) {
-	c.SurfaceComposerAndroid14R35 = true
-	c.TransactionCodes = VersionTable{
-		"android.gui.ISurfaceComposer": {
-			"getPhysicalDisplayIds": 6,
-			"captureDisplayById":    26,
-		},
-	}
+	c.selectSurfaceComposerCapture(binder.SurfaceComposerCaptureAndroid14R35)
 }
 
 // OptionSurfaceComposerAndroid14R35 selects the native SurfaceComposer wire

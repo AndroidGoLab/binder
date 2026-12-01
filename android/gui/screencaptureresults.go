@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/gralloc"
 	"github.com/AndroidGoLab/binder/parcel"
 	"golang.org/x/sys/unix"
@@ -23,6 +24,7 @@ type ScreenCaptureResults struct {
 	FenceStatus          int32
 	CapturedSecureLayers bool
 	CapturedHdrLayers    bool
+	CapturedBlurLayers   bool
 	CapturedDataspace    uint32
 	HdrSdrRatio          float32
 	owner                *screenCaptureOwner
@@ -91,6 +93,16 @@ func (s *ScreenCaptureResults) Close() error {
 // Example: decode a received callback parcel before inspecting its buffer.
 func (s *ScreenCaptureResults) UnmarshalParcel(
 	p *parcel.Parcel,
+) error {
+	return s.unmarshalCaptureByID(p, binder.SurfaceComposerCaptureUnknown)
+}
+
+// unmarshalCaptureByID reads a result using the profile of its capture request.
+//
+// Example: read Samsung's extra boolean without changing layer-capture decoding.
+func (s *ScreenCaptureResults) unmarshalCaptureByID(
+	p *parcel.Parcel,
+	profile binder.SurfaceComposerCapture,
 ) (_err error) {
 	if err := s.Close(); err != nil {
 		return fmt.Errorf("closing previous result: %w", err)
@@ -110,7 +122,11 @@ func (s *ScreenCaptureResults) UnmarshalParcel(
 		return fmt.Errorf("reading hasBuffer: %w", err)
 	}
 	if hasBuffer {
-		s.Buffer, err = gralloc.ReadOwnedGraphicBuffer(p)
+		if structuredCaptureArgs(profile) {
+			s.Buffer, err = gralloc.ReadOwnedNativeGraphicBuffer(p)
+		} else {
+			s.Buffer, err = gralloc.ReadOwnedGraphicBuffer(p)
+		}
 		if err != nil {
 			return fmt.Errorf("reading GraphicBuffer: %w", err)
 		}
@@ -153,11 +169,17 @@ func (s *ScreenCaptureResults) UnmarshalParcel(
 	if err != nil {
 		return fmt.Errorf("reading capturedHdrLayers: %w", err)
 	}
+	if profile == binder.SurfaceComposerCaptureStructuredWithBlur {
+		s.CapturedBlurLayers, err = p.ReadBool()
+		if err != nil {
+			return fmt.Errorf("reading capturedBlurLayers: %w", err)
+		}
+	}
 	s.CapturedDataspace, err = p.ReadUint32()
 	if err != nil {
 		return fmt.Errorf("reading capturedDataspace: %w", err)
 	}
-	if p.Position() >= p.Len() {
+	if p.Position() >= p.Len() && !structuredCaptureArgs(profile) {
 		return nil
 	}
 	hasGainMap, err := p.ReadBool()

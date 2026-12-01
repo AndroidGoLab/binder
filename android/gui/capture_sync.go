@@ -27,16 +27,17 @@ type captureListener struct {
 	abandoned bool
 	completed bool
 	result    chan captureReply
+	profile   binder.SurfaceComposerCapture
 }
 
-// captureContract reports support for the known capture wire format.
+// captureContractDiagnostic explains why a transport has no verified capture profile.
 //
-// Example: reject capture when the device contract is unknown.
-type captureContract interface {
-	// CheckSurfaceComposerAndroid14R35 verifies the supported capture contract.
+// Example: report the unrecognized library build ID instead of only its API.
+type captureContractDiagnostic interface {
+	// CheckSurfaceComposerCapture returns a diagnostic for an unrecognized profile.
 	//
-	// Example: reject capture on an unrecognized device.
-	CheckSurfaceComposerAndroid14R35() error
+	// Example: surface a loader or Build ID error before registering a listener.
+	CheckSurfaceComposerCapture() error
 }
 
 // Descriptor identifies the callback interface.
@@ -52,7 +53,7 @@ func (c *captureListener) OnTransaction(
 	code binder.TransactionCode,
 	p *parcel.Parcel,
 ) (*parcel.Parcel, error) {
-	result, err := decodeCaptureReply(code, p)
+	result, err := decodeCaptureReply(code, p, c.profile)
 	reply := captureReply{result: result, err: err}
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -86,6 +87,7 @@ func closeLateCapture(
 func decodeCaptureReply(
 	code binder.TransactionCode,
 	p *parcel.Parcel,
+	profile binder.SurfaceComposerCapture,
 ) (*ScreenCaptureResults, error) {
 	if code != TransactionIScreenCaptureListenerOnScreenCaptureCompleted {
 		return nil, fmt.Errorf("unexpected capture callback code %d", code)
@@ -105,7 +107,7 @@ func decodeCaptureReply(
 		return nil, errors.New("capture result missing")
 	}
 	result := new(ScreenCaptureResults)
-	if err := result.UnmarshalParcel(p); err != nil {
+	if err := result.unmarshalCaptureByID(p, profile); err != nil {
 		return nil, err
 	}
 	if result.FenceStatus != 0 {
@@ -152,21 +154,24 @@ func (p *SurfaceComposerProxy) CaptureDisplayByIdSync(
 		return nil, errors.New("capture requires a transport")
 	}
 	t := p.Remote.Transport()
-	protocol, ok := t.(captureContract)
-	if !ok {
+	caps := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	code := caps.SurfaceComposerCapture.CaptureDisplayByIDCode()
+	if code == 0 {
+		if diagnostic, ok := t.(captureContractDiagnostic); ok {
+			if err := diagnostic.CheckSurfaceComposerCapture(); err != nil {
+				return nil, err
+			}
+		}
 		return nil, errors.New("unsupported SurfaceComposer capture protocol")
-	}
-	if err := protocol.CheckSurfaceComposerAndroid14R35(); err != nil {
-		return nil, fmt.Errorf("unsupported SurfaceComposer capture protocol: %w", err)
 	}
 	unregister, ok := t.(binder.ReceiverUnregisterCapability)
 	if !ok || !unregister.CanUnregisterReceiver() {
 		return nil, errors.New("transport cannot unregister capture listener")
 	}
-	listener := &captureListener{result: make(chan captureReply, 1)}
+	listener := &captureListener{result: make(chan captureReply, 1), profile: caps.SurfaceComposerCapture}
 	stub := binder.NewStubBinder(listener)
 	stub.RegisterWithTransport(context.Background(), t)
-	if err := p.CaptureDisplayById(ctx, id, args, NewScreenCaptureListenerProxy(stub)); err != nil {
+	if err := p.submitCaptureByID(ctx, code, id, args, stub, caps); err != nil {
 		return nil, errors.Join(err, listener.abandon(), stub.Release(context.Background()))
 	}
 	select {
@@ -181,4 +186,37 @@ func (p *SurfaceComposerProxy) CaptureDisplayByIdSync(
 	case <-ctx.Done():
 		return nil, errors.Join(ctx.Err(), listener.abandon(), stub.Release(context.Background()))
 	}
+}
+
+// submitCaptureByID sends the verified request independent of compiled layer
+// capture bindings and of any other profile on the callback transport.
+//
+// Example: submit structured CaptureArgs and a local listener for Android 16.
+func (p *SurfaceComposerProxy) submitCaptureByID(
+	ctx context.Context,
+	code binder.TransactionCode,
+	id int64,
+	args CaptureArgs,
+	listener *binder.StubBinder,
+	caps binder.ProtocolCapabilities,
+) (resultErr error) {
+	data := parcel.New()
+	defer func() { resultErr = errors.Join(resultErr, data.Recycle()) }()
+	data.SetTargetAPILevel(caps.APILevel)
+	transport := p.Remote.Transport()
+	data.SetBinderSerializationContext(binder.NewBinderSerializationContext(transport))
+	data.WriteInterfaceToken(DescriptorISurfaceComposer)
+	data.WriteInt64(id)
+	data.WriteInt32(1)
+	if err := args.marshalCaptureByID(ctx, data, caps.SurfaceComposerCapture); err != nil {
+		return err
+	}
+	if err := binder.WriteBinderToParcel(ctx, data, listener, transport); err != nil {
+		return err
+	}
+	reply, err := p.Remote.Transact(ctx, code, binder.FlagOneway, data)
+	if reply != nil && reply != data {
+		err = errors.Join(err, reply.Recycle())
+	}
+	return err
 }

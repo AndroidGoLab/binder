@@ -45,14 +45,14 @@ const apexMountPrefix = "/apex/"
 // eagerly in NewTransport. If the device version cannot be
 // determined or is unsupported, NewTransport returns an error.
 type Transport struct {
-	inner                       binder.Transport
-	apiLevel                    int
-	table                       VersionTable
-	overrides                   VersionTable
-	surfaceComposerAndroid14R35 bool
-	surfaceComposerDiagnostic   string
-	version                     string
-	cachePath                   string
+	inner                     binder.Transport
+	apiLevel                  int
+	table                     VersionTable
+	overrides                 VersionTable
+	surfaceComposerCapture    binder.SurfaceComposerCapture
+	surfaceComposerDiagnostic string
+	version                   string
+	cachePath                 string
 	// Revision is the detected AOSP firmware revision (e.g. "36.r4").
 	// Set during NewTransport when libbinder.so symbol inspection
 	// narrows the candidates to exactly one. Empty if ambiguous.
@@ -83,14 +83,24 @@ type Transport struct {
 //
 // Example: a capture client can reject an unknown native wire contract.
 func (t *Transport) UsesSurfaceComposerAndroid14R35() bool {
-	return t.surfaceComposerAndroid14R35
+	return t.surfaceComposerCapture == binder.SurfaceComposerCaptureAndroid14R35
 }
 
 // CheckSurfaceComposerAndroid14R35 validates the selected native capture contract.
 //
 // Example: check the device contract before registering a capture listener.
 func (t *Transport) CheckSurfaceComposerAndroid14R35() error {
-	if t.surfaceComposerAndroid14R35 {
+	if t.UsesSurfaceComposerAndroid14R35() {
+		return nil
+	}
+	return fmt.Errorf("versionaware: unsupported SurfaceComposer capture contract on API %d: %s: %s", t.apiLevel, surfaceComposerLibraryPath, t.surfaceComposerDiagnostic)
+}
+
+// CheckSurfaceComposerCapture accepts any verified native capture contract.
+//
+// Example: report the inspected library when the requested capture is unsupported.
+func (t *Transport) CheckSurfaceComposerCapture() error {
+	if t.surfaceComposerCapture != binder.SurfaceComposerCaptureUnknown {
 		return nil
 	}
 	return fmt.Errorf("versionaware: unsupported SurfaceComposer capture contract on API %d: %s: %s", t.apiLevel, surfaceComposerLibraryPath, t.surfaceComposerDiagnostic)
@@ -130,21 +140,22 @@ func NewTransport(
 	if targetAPI <= 0 {
 		return nil, fmt.Errorf("versionaware: unable to detect Android API level; pass --target-api explicitly or ensure /etc/build_flags.json is readable; supported API levels: %v", supportedAPILevels())
 	}
-	if cfg.SurfaceComposerAndroid14R35 && targetAPI != 34 {
-		return nil, fmt.Errorf("versionaware: Android 14 r35 SurfaceComposer contract requires API 34, got %d", targetAPI)
+	if cfg.SurfaceComposerCapture == binder.SurfaceComposerCaptureAndroid14R35 && targetAPI != surfaceComposerVerifiedAPI {
+		return nil, fmt.Errorf("versionaware: Android 14 r35 SurfaceComposer contract requires API %d, got %d", surfaceComposerVerifiedAPI, targetAPI)
 	}
-	if !cfg.SurfaceComposerAndroid14R35 && targetAPI == 34 {
-		library, err := readSurfaceComposerLibrary(surfaceComposerLibraryPath, targetAPI)
-		if err == nil && library.supported() {
-			optionSurfaceComposerAndroid14R35{}.apply(&cfg)
-			logger.Debugf(ctx, "versionaware: recognized SurfaceComposer native contract from %s", surfaceComposerLibraryPath)
-		} else {
-			cfg.SurfaceComposerDiagnostic = fmt.Sprintf("no verified matching contract (ELF class %v, machine %v, build ID %q, inspection error %v)", library.Class, library.Machine, library.BuildID, err)
-			logger.Debugf(ctx, "versionaware: SurfaceComposer native contract unrecognized (build ID %q, inspection error %v)", library.BuildID, err)
-		}
-	}
-	if !cfg.SurfaceComposerAndroid14R35 && cfg.SurfaceComposerDiagnostic == "" {
+	if cfg.SurfaceComposerCapture == binder.SurfaceComposerCaptureUnknown {
 		cfg.SurfaceComposerDiagnostic = "no verified contract for this API"
+		switch targetAPI {
+		case surfaceComposerVerifiedAPI, 36, 37:
+			library, err := readSurfaceComposerLibrary(surfaceComposerLibraryPath, targetAPI)
+			if profile := library.captureProfile(); err == nil && profile != binder.SurfaceComposerCaptureUnknown {
+				cfg.selectSurfaceComposerCapture(profile)
+				logger.Debugf(ctx, "versionaware: recognized SurfaceComposer native contract from %s", surfaceComposerLibraryPath)
+			} else {
+				cfg.SurfaceComposerDiagnostic = fmt.Sprintf("no verified matching contract (ELF class %v, machine %v, build ID %q, inspection error %v)", library.Class, library.Machine, library.BuildID, err)
+				logger.Debugf(ctx, "versionaware: SurfaceComposer native contract unrecognized (build ID %q, inspection error %v)", library.BuildID, err)
+			}
+		}
 	}
 
 	// Detect revision from libbinder.so symbols (cheap: single file
@@ -179,17 +190,17 @@ func NewTransport(
 				scannedJARs[jar] = true
 			}
 			return &Transport{
-				inner:                       inner,
-				apiLevel:                    targetAPI,
-				table:                       cached.ResolvedTable,
-				overrides:                   cfg.TransactionCodes,
-				surfaceComposerAndroid14R35: cfg.SurfaceComposerAndroid14R35,
-				surfaceComposerDiagnostic:   cfg.SurfaceComposerDiagnostic,
-				version:                     fmt.Sprintf("%d.cached", targetAPI),
-				cachePath:                   cfg.CachePath,
-				Revision:                    revision,
-				signatures:                  map[string]dex.MethodSignatures{},
-				ScannedJARs:                 scannedJARs,
+				inner:                     inner,
+				apiLevel:                  targetAPI,
+				table:                     cached.ResolvedTable,
+				overrides:                 cfg.TransactionCodes,
+				surfaceComposerCapture:    cfg.SurfaceComposerCapture,
+				surfaceComposerDiagnostic: cfg.SurfaceComposerDiagnostic,
+				version:                   fmt.Sprintf("%d.cached", targetAPI),
+				cachePath:                 cfg.CachePath,
+				Revision:                  revision,
+				signatures:                map[string]dex.MethodSignatures{},
+				ScannedJARs:               scannedJARs,
 			}, nil
 		}
 	}
@@ -202,17 +213,17 @@ func NewTransport(
 		version := fmt.Sprintf("%d.device", targetAPI)
 		logger.Debugf(ctx, "versionaware: framework JARs available; interfaces will be extracted on demand")
 		return &Transport{
-			inner:                       inner,
-			apiLevel:                    targetAPI,
-			table:                       VersionTable{},
-			overrides:                   cfg.TransactionCodes,
-			surfaceComposerAndroid14R35: cfg.SurfaceComposerAndroid14R35,
-			surfaceComposerDiagnostic:   cfg.SurfaceComposerDiagnostic,
-			version:                     version,
-			cachePath:                   cfg.CachePath,
-			Revision:                    revision,
-			signatures:                  map[string]dex.MethodSignatures{},
-			ScannedJARs:                 map[string]bool{},
+			inner:                     inner,
+			apiLevel:                  targetAPI,
+			table:                     VersionTable{},
+			overrides:                 cfg.TransactionCodes,
+			surfaceComposerCapture:    cfg.SurfaceComposerCapture,
+			surfaceComposerDiagnostic: cfg.SurfaceComposerDiagnostic,
+			version:                   version,
+			cachePath:                 cfg.CachePath,
+			Revision:                  revision,
+			signatures:                map[string]dex.MethodSignatures{},
+			ScannedJARs:               map[string]bool{},
 		}, nil
 	}
 
@@ -234,17 +245,17 @@ func NewTransport(
 	}
 
 	return &Transport{
-		inner:                       inner,
-		apiLevel:                    targetAPI,
-		table:                       table,
-		overrides:                   cfg.TransactionCodes,
-		surfaceComposerAndroid14R35: cfg.SurfaceComposerAndroid14R35,
-		surfaceComposerDiagnostic:   cfg.SurfaceComposerDiagnostic,
-		version:                     version,
-		cachePath:                   cfg.CachePath,
-		Revision:                    revision,
-		signatures:                  map[string]dex.MethodSignatures{},
-		ScannedJARs:                 map[string]bool{},
+		inner:                     inner,
+		apiLevel:                  targetAPI,
+		table:                     table,
+		overrides:                 cfg.TransactionCodes,
+		surfaceComposerCapture:    cfg.SurfaceComposerCapture,
+		surfaceComposerDiagnostic: cfg.SurfaceComposerDiagnostic,
+		version:                   version,
+		cachePath:                 cfg.CachePath,
+		Revision:                  revision,
+		signatures:                map[string]dex.MethodSignatures{},
+		ScannedJARs:               map[string]bool{},
 	}, nil
 }
 
@@ -337,6 +348,11 @@ func (t *Transport) ResolveCode(
 	descriptor string,
 	method string,
 ) (binder.TransactionCode, error) {
+	if descriptor == surfaceComposerDescriptor && method == "captureDisplayById" &&
+		t.surfaceComposerCapture != binder.SurfaceComposerCaptureUnknown &&
+		t.surfaceComposerCapture != binder.SurfaceComposerCaptureAndroid14R35 {
+		return 0, fmt.Errorf("versionaware: %s.%s requires profile-aware CaptureDisplayByIdSync", descriptor, method)
+	}
 	if code := t.overrides.Resolve(descriptor, method); code != 0 {
 		return code, nil
 	}
@@ -382,7 +398,7 @@ func (t *Transport) ResolveMethodSignature(
 	descriptor string,
 	method string,
 ) []string {
-	if t.surfaceComposerAndroid14R35 && descriptor == "android.gui.ISurfaceComposer" {
+	if t.surfaceComposerCapture != binder.SurfaceComposerCaptureUnknown && descriptor == surfaceComposerDescriptor {
 		switch method {
 		case "captureDisplayById":
 			return []string{"J", "Landroid/gui/CaptureArgs;", "Landroid/gui/IScreenCaptureListener;"}
@@ -1294,11 +1310,10 @@ func (t *Transport) APILevel() int {
 //
 // Example: choose a capture request format without inferring it from the API.
 func (t *Transport) ProtocolCapabilities() binder.ProtocolCapabilities {
-	caps := binder.ProtocolCapabilities{APILevel: t.apiLevel, WireFeatures: DeviceWireFeatures{APILevel: t.apiLevel}}
-	if t.surfaceComposerAndroid14R35 {
-		caps.SurfaceComposerCapture = binder.SurfaceComposerCaptureAndroid14R35
+	return binder.ProtocolCapabilities{
+		APILevel: t.apiLevel, WireFeatures: DeviceWireFeatures{APILevel: t.apiLevel},
+		SurfaceComposerCapture: t.surfaceComposerCapture,
 	}
-	return caps
 }
 
 // ActiveTable returns the current version table.

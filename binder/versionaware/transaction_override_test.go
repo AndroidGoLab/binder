@@ -15,7 +15,7 @@ import (
 // Example: resolving native SurfaceComposer methods absent from framework JARs.
 func TestSurfaceComposerAndroid14R35(t *testing.T) {
 	cfg := Options{OptionSurfaceComposerAndroid14R35()}.config()
-	tr := &Transport{table: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 2, "other": 3}}, overrides: cfg.TransactionCodes, surfaceComposerAndroid14R35: cfg.SurfaceComposerAndroid14R35}
+	tr := &Transport{table: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 2, "other": 3}}, overrides: cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture}
 	for method, want := range map[string]binder.TransactionCode{"getPhysicalDisplayIds": 6, "captureDisplayById": 26, "other": 3} {
 		code, err := tr.ResolveCode(context.Background(), "android.gui.ISurfaceComposer", method)
 		require.NoError(t, err)
@@ -29,12 +29,29 @@ func TestSurfaceComposerAndroid14R35(t *testing.T) {
 //
 // Example: an unrelated extracted signature cannot change capture serialization.
 func TestSurfaceComposerR35SignatureOverridesExtracted(t *testing.T) {
-	tr := &Transport{surfaceComposerAndroid14R35: true, signaturesLoaded: true, signatures: map[string]dex.MethodSignatures{
+	tr := &Transport{surfaceComposerCapture: binder.SurfaceComposerCaptureAndroid14R35, signaturesLoaded: true, signatures: map[string]dex.MethodSignatures{
 		"android.gui.ISurfaceComposer": {"captureDisplayById": {"J", "Landroid/gui/IScreenCaptureListener;"}, "getPhysicalDisplayIds": {"I"}, "other": {"I"}},
 	}}
 	require.Equal(t, []string{"J", "Landroid/gui/CaptureArgs;", "Landroid/gui/IScreenCaptureListener;"}, tr.ResolveMethodSignature(context.Background(), "android.gui.ISurfaceComposer", "captureDisplayById"))
 	require.Empty(t, tr.ResolveMethodSignature(context.Background(), "android.gui.ISurfaceComposer", "getPhysicalDisplayIds"))
 	require.Equal(t, []string{"I"}, tr.ResolveMethodSignature(context.Background(), "android.gui.ISurfaceComposer", "other"))
+}
+
+func TestStructuredSurfaceComposerDoesNotResolveLegacyCapture(t *testing.T) {
+	t.Parallel()
+
+	cfg := config{}
+	cfg.selectSurfaceComposerCapture(binder.SurfaceComposerCaptureStructured)
+	tr := &Transport{
+		table:     VersionTable{"android.gui.ISurfaceComposer": {"captureDisplayById": 27, "getPhysicalDisplayIds": 13}},
+		overrides: cfg.TransactionCodes, surfaceComposerCapture: cfg.SurfaceComposerCapture,
+	}
+	code, err := tr.ResolveCode(t.Context(), "android.gui.ISurfaceComposer", "getPhysicalDisplayIds")
+	require.NoError(t, err)
+	require.EqualValues(t, 6, code)
+	code, err = tr.ResolveCode(t.Context(), "android.gui.ISurfaceComposer", "captureDisplayById")
+	require.ErrorContains(t, err, "CaptureDisplayByIdSync")
+	require.Zero(t, code)
 }
 
 // TestRecognizeSurfaceComposer verifies the verified device contract boundary.
@@ -46,26 +63,26 @@ func TestRecognizeSurfaceComposer(t *testing.T) {
 		"_ZN7android3gui17BpSurfaceComposer21getPhysicalDisplayIdsEPNSt3__16vectorIlNS2_9allocatorIlEEEE":                      true,
 		"_ZNK7android3gui11CaptureArgs13writeToParcelEPNS_6ParcelE":                                                            true,
 	}}
-	require.True(t, verified.supported())
+	require.Equal(t, binder.SurfaceComposerCaptureAndroid14R35, verified.captureProfile())
 	wrongAPI := verified
 	wrongAPI.API = 35
-	require.False(t, wrongAPI.supported())
+	require.Equal(t, binder.SurfaceComposerCaptureUnknown, wrongAPI.captureProfile())
 	wrongArch := verified
 	wrongArch.Machine = elf.EM_X86_64
-	require.False(t, wrongArch.supported())
+	require.Equal(t, binder.SurfaceComposerCaptureUnknown, wrongArch.captureProfile())
 	wrongClass := verified
 	wrongClass.Class = elf.ELFCLASS32
-	require.False(t, wrongClass.supported())
+	require.Equal(t, binder.SurfaceComposerCaptureUnknown, wrongClass.captureProfile())
 	wrongBuild := verified
 	wrongBuild.BuildID = "unknown"
-	require.False(t, wrongBuild.supported())
+	require.Equal(t, binder.SurfaceComposerCaptureUnknown, wrongBuild.captureProfile())
 	for symbol := range verified.Symbols {
 		missingSymbol := verified
 		missingSymbol.Symbols = make(map[string]bool, len(verified.Symbols))
 		for present := range verified.Symbols {
 			missingSymbol.Symbols[present] = present != symbol
 		}
-		require.False(t, missingSymbol.supported(), "missing %s", symbol)
+		require.Equal(t, binder.SurfaceComposerCaptureUnknown, missingSymbol.captureProfile(), "missing %s", symbol)
 	}
 }
 
@@ -99,7 +116,7 @@ func TestCheckSurfaceComposerContract(t *testing.T) {
 	require.ErrorContains(t, err, "API 34")
 	require.ErrorContains(t, err, "/system/lib64/libgui.so")
 	require.ErrorContains(t, err, "unrecognized build")
-	require.NoError(t, (&Transport{surfaceComposerAndroid14R35: true}).CheckSurfaceComposerAndroid14R35())
+	require.NoError(t, (&Transport{surfaceComposerCapture: binder.SurfaceComposerCaptureAndroid14R35}).CheckSurfaceComposerAndroid14R35())
 }
 
 // TestSurfaceComposerDefinedSymbols excludes imported functions from evidence.
@@ -124,10 +141,10 @@ func TestSurfaceComposerAndroid14R35RejectsOtherAPI(t *testing.T) {
 // Example: a capture client can reject unknown native wire contracts.
 func TestSurfaceComposerAndroid14R35Capability(t *testing.T) {
 	cfg := Options{OptionSurfaceComposerAndroid14R35()}.config()
-	require.True(t, (&Transport{surfaceComposerAndroid14R35: cfg.SurfaceComposerAndroid14R35}).UsesSurfaceComposerAndroid14R35())
+	require.True(t, (&Transport{surfaceComposerCapture: cfg.SurfaceComposerCapture}).UsesSurfaceComposerAndroid14R35())
 	require.False(t, (&Transport{}).UsesSurfaceComposerAndroid14R35())
 	require.False(t, (&Transport{overrides: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 6, "captureDisplayById": 26}}}).UsesSurfaceComposerAndroid14R35())
-	selected := (&Transport{apiLevel: 34, surfaceComposerAndroid14R35: true}).ProtocolCapabilities()
+	selected := (&Transport{apiLevel: 34, surfaceComposerCapture: binder.SurfaceComposerCaptureAndroid14R35}).ProtocolCapabilities()
 	require.Equal(t, binder.SurfaceComposerCaptureAndroid14R35, selected.SurfaceComposerCapture)
 	unknown := (&Transport{apiLevel: 34}).ProtocolCapabilities()
 	require.Equal(t, binder.SurfaceComposerCaptureUnknown, unknown.SurfaceComposerCapture)

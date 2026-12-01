@@ -3,6 +3,8 @@ package versionaware
 import (
 	"os"
 	"path/filepath"
+
+	"github.com/AndroidGoLab/binder/binder"
 )
 
 // defaultCachePath returns the default location for caching resolved
@@ -16,8 +18,8 @@ func defaultCachePath() string {
 type config struct {
 	// CachePath is the file path where the resolved VersionTable
 	// is cached. Empty string disables caching.
-	CachePath                   string
-	TransactionCodes            VersionTable
-	SurfaceComposerAndroid14R35 bool
-	SurfaceComposerDiagnostic   string
+	CachePath                 string
+	TransactionCodes          VersionTable
+	SurfaceComposerCapture    binder.SurfaceComposerCapture
+	SurfaceComposerDiagnostic string
 }

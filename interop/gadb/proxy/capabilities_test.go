@@ -35,7 +35,10 @@ func TestCapabilitiesFraming(t *testing.T) {
 			t.Fatalf("accepted truncated request of length %d", n)
 		}
 	}
-	want := binder.ProtocolCapabilities{APILevel: 34, DisplayInfoWireProfile: parcel.DisplayInfoWireProfileAndroid14Initial, SurfaceComposerCapture: binder.SurfaceComposerCaptureAndroid14R35}
+	want := binder.ProtocolCapabilities{
+		APILevel: 37, DisplayInfoWireProfile: parcel.DisplayInfoWireProfileAndroid14Initial,
+		SurfaceComposerCapture: binder.SurfaceComposerCaptureStructuredWithBlur,
+	}
 	var unknown bytes.Buffer
 	if err := writeCapabilitiesResponse(&unknown, binder.ProtocolCapabilities{}); err != nil {
 		t.Fatal(err)

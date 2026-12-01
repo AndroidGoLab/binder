@@ -25,7 +25,7 @@ const graphicBufferMagic uint32 = 0x47423031
 //
 // Example: decode a GraphicBuffer while preserving its parcel's FD semantics.
 func ReadGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, false)
+	return readGraphicBuffer(p, graphicBufferPreserveOwnership)
 }
 
 // ReadOwnedGraphicBuffer returns a buffer whose descriptors the caller owns.
@@ -34,15 +34,43 @@ func ReadGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
 //
 // Example: decode a capture result that can outlive its source parcel.
 func ReadOwnedGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
-	return readGraphicBuffer(p, true)
+	return readGraphicBuffer(p, graphicBufferOwnDescriptors)
 }
+
+// ReadOwnedNativeGraphicBuffer imports a received GraphicBuffer through Android
+// so its pixels can be read without interpreting a vendor's native handle.
+//
+// Example: decode a modern SurfaceFlinger capture after its producer transfers the buffer.
+func ReadOwnedNativeGraphicBuffer(p *parcel.Parcel) (*Buffer, error) {
+	return readGraphicBuffer(p, graphicBufferImport)
+}
+
+// graphicBufferMode specifies how to acquire and interpret received descriptors.
+//
+// Example: import a capture buffer instead of decoding its vendor-private layout.
+type graphicBufferMode uint8
+
+const (
+	// graphicBufferPreserveOwnership leaves borrowed descriptors borrowed.
+	//
+	// Example: decode a parcel without duplicating a caller-owned descriptor.
+	graphicBufferPreserveOwnership graphicBufferMode = iota
+	// graphicBufferOwnDescriptors transfers received or duplicates borrowed descriptors.
+	//
+	// Example: retain a buffer after recycling its source parcel.
+	graphicBufferOwnDescriptors
+	// graphicBufferImport obtains owned descriptors and imports the native buffer.
+	//
+	// Example: let Android's mapper interpret a captured handle.
+	graphicBufferImport
+)
 
 // readGraphicBuffer decodes a native buffer with the requested FD ownership.
 //
 // Example: an owned decode duplicates borrowed FDs before returning.
 func readGraphicBuffer(
 	p *parcel.Parcel,
-	owned bool,
+	mode graphicBufferMode,
 ) (*Buffer, error) {
 	flattenedSize, err := p.ReadInt32()
 	if err != nil {
@@ -96,7 +124,7 @@ func readGraphicBuffer(
 	for i := range fds {
 		var fd int32
 		var transferred bool
-		if owned {
+		if mode != graphicBufferPreserveOwnership {
 			fd, err = p.ReadOwnedFileDescriptor()
 			transferred = err == nil
 		} else {
@@ -123,6 +151,11 @@ func readGraphicBuffer(
 	b.Height = height
 	b.Format = format
 	b.Usage = uint64(usageHigh)<<32 | uint64(usageLow)
+	if mode == graphicBufferImport {
+		if err := importNativeGraphicBuffer(b, raw); err != nil {
+			return nil, errors.Join(err, b.Close())
+		}
+	}
 	return b, nil
 }
 
